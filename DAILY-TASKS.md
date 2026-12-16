@@ -12,6 +12,7 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 - [x] Brand-blue redesign, single WhatsApp button and confirmed-save contact form published with today's pricing work. Notes: `CONVERSION-REDESIGN-2026-12.md`, `COMPONENT-AUDIT-2026-12.md`, `LEAD-FLOW-REVIEW-2026-12.md`. To undo only the redesign: `git revert -m 1 <merge commit>`.
 - [ ] Send one real test enquiry from `/contact` and check it reaches the Sheet. The suites mock the backend.
+- [x] Tablet header fixed: the quote button ran off the right edge from 721 to about 810px. The phone menu now covers up to 860px (`css/refinement.css` and `js/main.v2.js` share that number). Also fixed on phones: opening the menu after scrolling hid the close button.
 - [x] Homepage H1 has its search wording back: "Industrial & commercial cold stores built around your business." The redesign had shortened it to "Cold storage built around your business."
 - [ ] `_kr_scrape/verify-wa-split.mjs` still expects the removed chat widget and crashes there; update sections 3 and 3b.
 

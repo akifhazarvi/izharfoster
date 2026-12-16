@@ -176,7 +176,9 @@
     // On desktop the nav must stay inline inside <header>.
     const anchor = document.createComment('nav-center-anchor');
     menu.parentNode.insertBefore(anchor, menu);
-    const mqMobile = window.matchMedia('(max-width: 720px)');
+    // 860px, not 720px: the full menu and the quote button don't fit an upright iPad.
+    // Keep in step with the tablet block in css/refinement.css.
+    const mqMobile = window.matchMedia('(max-width: 860px)');
     const syncTeleport = (m) => {
       const matches = m.matches !== undefined ? m.matches : mqMobile.matches;
       if (matches && menu.parentElement !== document.body) {
@@ -210,7 +212,8 @@
         b.style.right = '';
         b.style.width = '';
         b.style.overflow = '';
-        if (savedScrollY) window.scrollTo(0, savedScrollY);
+        // Instant: the site's smooth scrolling would otherwise replay the page from the top.
+        if (savedScrollY) window.scrollTo({ top: savedScrollY, behavior: 'instant' });
       }
     };
     toggle.setAttribute('aria-expanded', 'false');
@@ -231,7 +234,7 @@
       }
     });
     // Auto-close if viewport grows past mobile breakpoint
-    const mq = window.matchMedia('(min-width: 721px)');
+    const mq = window.matchMedia('(min-width: 861px)');
     mq.addEventListener('change', (e) => { if (e.matches) setOpen(false); });
   }
 
