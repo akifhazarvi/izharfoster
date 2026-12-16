@@ -37,6 +37,16 @@
     if (raw) project = JSON.parse(raw);
   } catch (e) {}
 
+  window.IzharProjectBrief = function () {
+    const lines = ['Project quote request'];
+    ['proj-name', 'proj-site', 'proj-customer'].forEach(id => {
+      const value = $(id).value.trim();
+      if (value) lines.push(({ 'proj-name':'Project', 'proj-site':'Site', 'proj-customer':'Customer' })[id] + ': ' + value);
+    });
+    (project.systems || []).forEach((system, index) => lines.push('System ' + (index + 1) + ': ' + (system.title || system.tool || '') + ' — ' + (system.summary || '')));
+    return lines.join('\n');
+  };
+
   function persist() {
     project.updatedAt = new Date().toISOString();
     try { localStorage.setItem(KEY, JSON.stringify(project)); } catch (e) {}

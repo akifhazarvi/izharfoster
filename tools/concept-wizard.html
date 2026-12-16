@@ -307,14 +307,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <fieldset class="wiz-step-panel" data-step="done">
         <legend style="color:#0A1F3D">
           <span style="font-size:2rem;display:block;margin-bottom:8px">&#10003;</span>
-          Sent. Engineer is on WhatsApp.
+          Your brief is ready.
         </legend>
-        <p style="font-size:1.05rem;color:var(--ink-2);line-height:1.6">Your brief just landed at our engineering desk. We respond within 24 working hours with:</p>
+        <p style="font-size:1.05rem;color:var(--ink-2);line-height:1.6">Tap Send in WhatsApp to deliver your brief. Opening WhatsApp does not send it automatically. Once received, our team will review your request for:</p>
         <ul style="margin-top:12px;color:var(--ink-2);line-height:1.8">
           <li>A sized concept design (refrigeration kW, panel U-value, dimensions).</li>
           <li>An indicative PKR or SAR budget band.</li>
           <li>Next-step recommendations: site visit, detailed quote, or research material.</li>
         </ul>
+        <div class="btns" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+          <a id="wiz-send-whatsapp" href="https://wa.me/923215383544" target="_blank" rel="noopener" class="btn btn-primary">Open WhatsApp to send</a>
+          <a id="wiz-send-form" href="../contact#quote" class="btn btn-outline">Send through our website</a>
+          <button type="button" id="wiz-edit" class="btn btn-outline">Edit brief</button>
+        </div>
         <p style="margin-top:18px;color:var(--ink-2)">In the meantime &mdash; if you want to <strong>play with cost numbers yourself</strong>:</p>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px">
           <a href="roi-payback" class="btn btn-primary">Open the ROI calculator</a>
@@ -443,8 +448,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </style>
 
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-<script src="../js/main.v2.js?v=20261215" defer></script>
-<script src="../js/track.js" defer></script>
-<script src="../js/tools/concept-wizard.js?v=20260924" defer></script>
+<script src="../js/main.v2.js?v=20261215flows" defer></script>
+<script src="../js/track.js?v=20261215flows" defer></script>
+<script src="../js/tools/concept-wizard.js?v=20261215flows" defer></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body></html>

@@ -81,7 +81,7 @@
   // In-place variant for anchors. Doing it here means all 77 pages of
   // hard-coded wa.me links inherit the ref without touching the markup.
   function stampWhatsAppRef(a) {
-    if (!clickRef() || a.getAttribute('data-ref-stamped')) return;
+    if (!clickRef()) return;
     try {
       a.href = withRef(a.href);
       a.setAttribute('data-ref-stamped', '1');
@@ -96,7 +96,8 @@
   function safeHref(url) {
     try {
       var u = new URL(url, location.origin);
-      u.searchParams.delete('text');
+      u.search = '';
+      u.hash = '';
       return u.toString();
     } catch (e) { return String(url).split('?')[0]; }
   }
@@ -150,6 +151,8 @@
       ts: Date.now()
     }, props || {});
 
+    ['href', 'url'].forEach(function (key) { if (payload[key]) payload[key] = safeHref(payload[key]); });
+
     // GTM dataLayer push (active if a tag manager is ever added).
     try { window.dataLayer.push(Object.assign({ event: event }, payload)); } catch (e) { /* noop */ }
 
@@ -191,7 +194,7 @@
       : a.closest('form') ? 'form'
       : 'body';
 
-    if (/^https?:\/\/(api\.)?wa\.me\//i.test(href) || /^https?:\/\/(www\.)?whatsapp\.com\//i.test(href)) {
+    if (/^https?:\/\/(api\.)?wa\.me\//i.test(href) || /^https?:\/\/((www|api)\.)?whatsapp\.com\//i.test(href)) {
       stampWhatsAppRef(a);
       // Read the href off the element, not the captured `href` above: the
       // routing layer in js/main.v2.js may have rewritten it to the visitor's
@@ -213,7 +216,7 @@
     }
     // "Get a quote" / contact / wizard / ROI calc CTA — top-of-funnel intent
     // (not a lead yet). Recognises the new conversion artefacts shipped 2026-05-14.
-    if (/contact(\.html)?($|[?#])/.test(href) || /(quote|contact|get in touch|talk to|consult)/i.test(label)) {
+    if (/contact(\.html)?($|[?#])/.test(href) ) {
       track('cta_quote_click', { href: href, label: label, location: location_id, destination: 'contact' });
     } else if (/\/tools\/concept-wizard/.test(href) || /(wizard|5\s*[-\s]?question|sized concept)/i.test(label)) {
       track('cta_wizard_click', { href: href, label: label, location: location_id });
@@ -235,7 +238,7 @@
     var args = Array.prototype.slice.call(arguments);
     try {
       if (typeof url === 'string' &&
-          (/^https?:\/\/(api\.)?wa\.me\//i.test(url) || /^https?:\/\/(www\.)?whatsapp\.com\//i.test(url))) {
+          (/^https?:\/\/(api\.)?wa\.me\//i.test(url) || /^https?:\/\/((www|api)\.)?whatsapp\.com\//i.test(url))) {
         args[0] = withRef(url);
         track('whatsapp_click', { href: safeHref(url), label: '', location: 'window.open', wa_line: waLine() });
         emitLead('whatsapp', { location: 'window.open', wa_line: waLine() });
@@ -255,7 +258,7 @@
 
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!f || f.id !== 'quote-form') return;
+    if (!f || f.id !== 'quote-form' || f.dataset.persistLead === 'true') return;
     // Form sends to WhatsApp on success (see contact.html). Fire after
     // checkValidity() would have passed — replicate the gate.
     if (typeof f.checkValidity === 'function' && !f.checkValidity()) {
@@ -296,7 +299,7 @@
     bindClick('job-open', 'tool_open_json');
     bindClick('job-print', 'tool_print_pdf');
     bindClick('cta-email', 'tool_email_quote');
-    bindClick('cta-quote', 'tool_quote_whatsapp');
+    bindClick('cta-quote', 'tool_quote_request');
     bindClick('proj-sess-attach', 'tool_attach_to_project');
 
     // First successful calculation (we don't know the exact button across
@@ -497,7 +500,7 @@
     // NOT `session_start` — that is a GA4 reserved automatic event name. Firing
     // it as a custom event meant GA4 recorded two per session (its own plus
     // ours), roughly doubling every session count in reporting.
-    track('izhar_session_start', {
+    _origTrack('izhar_session_start', {
       izhar_source: fresh.source,
       izhar_medium: fresh.medium,
       izhar_campaign: fresh.campaign,
@@ -542,6 +545,7 @@
     return _origTrack(event, enriched);
   };
   window.IzharTrack.track = track;
+  window.IzharTrack.attribution = function () { return _attribution || (_attribution = getOrSetSession()); };
 
   // ----------------------------------------------- Page load + visibility
   // Note: pageviews are auto-tracked by Vercel Web Analytics — no custom
@@ -661,7 +665,7 @@
     var href = a.getAttribute('href') || '';
     // Skip the ones already tracked + same-origin + anchors
     if (!/^https?:/i.test(href)) return;
-    if (/^https?:\/\/(api\.)?wa\.me\//i.test(href) || /^https?:\/\/(www\.)?whatsapp\.com\//i.test(href)) return;
+    if (/^https?:\/\/(api\.)?wa\.me\//i.test(href) || /^https?:\/\/((www|api)\.)?whatsapp\.com\//i.test(href)) return;
     if (/^tel:|^mailto:/i.test(href)) return;
     try {
       var u = new URL(href);

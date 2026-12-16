@@ -363,7 +363,7 @@
   }
 
   function handoff(){
-    track('chat_submit', state.answers);
+    track('chat_submit', { channel: 'whatsapp', step: state.step });
     state.step = 'done';
     persist();
     addBot('Building your brief...', { typing: true, delay: 800, then: function(){

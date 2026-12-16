@@ -62,3 +62,5 @@ scripts/check-conversion.cjs
 scripts/audit-components.cjs
 scripts/check-component-states.cjs
 COMPONENT-AUDIT-*.md
+LEAD-FLOW-REVIEW-*.md
+scripts/check-lead-flows.cjs

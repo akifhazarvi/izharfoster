@@ -78,20 +78,23 @@ const Izhar = (() => {
   // ---------- CTA helpers ----------
   // Build a quote URL with form state pre-filled
   function quoteUrl(toolName, summary) {
-    const url = new URL('../contact.html', location.href);
-    url.searchParams.set('tool', toolName);
-    url.searchParams.set('summary', summary.slice(0, 500));
-    return url.toString();
+    if (window.IzharQuoteUrl) return window.IzharQuoteUrl(toolName, summary);
+    const url = new URL('/contact', location.origin);
+    url.searchParams.set('tool', toolName); url.hash = 'quote';
+    summary = String(summary || '').slice(0, 3000);
+    try { sessionStorage.setItem('izhar_quote_brief_v1:' + toolName, JSON.stringify({summary, time:Date.now()})); }
+    catch (_) { url.hash = 'quote&summary=' + encodeURIComponent(summary); }
+    return url.href;
   }
   function whatsappUrl(message) {
     // Two sales lines share the WhatsApp load — see waRouting() in js/main.v2.js.
     const phone = (window.IzharWA && window.IzharWA.number()) || '923215383544';
-    const tagged = `${message}\n\n— Sent via izharfoster.com (${location.href})`;
+    const tagged = `${message}\n\n— Sent via izharfoster.com (${location.origin + location.pathname})`;
     return `https://wa.me/${phone}?text=${encodeURIComponent(tagged)}`;
   }
   function mailtoUrl(toolName, summary, body) {
     const subject = `[Izhar Tool · ${toolName}] ${summary.slice(0, 80)}`;
-    const fullBody = `Hello Izhar Foster engineering team,\n\n${body || summary}\n\n— Sent from ${location.href}`;
+    const fullBody = `Hello Izhar Foster engineering team,\n\n${body || summary}\n\n— Sent from ${location.origin + location.pathname}`;
     return `mailto:info@izharfoster.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
   }
   function copyShareLink() {
@@ -535,7 +538,7 @@ ${sourcesHtml}
       const update = () => {
         try {
           const url = new URL(ctaQuote.href, location.href);
-          const summary = url.searchParams.get('summary') || `${opts.toolName} calculation`;
+          const summary = (window.IzharQuoteSummary ? window.IzharQuoteSummary(url.href) : (new URLSearchParams(url.hash.slice(1)).get('summary') || JSON.parse(sessionStorage.getItem('izhar_quote_brief_v1:' + url.searchParams.get('tool')) || '{}').summary)) || `${opts.toolName} calculation`;
           ctaEmail.href = mailtoUrl(opts.toolName, summary, summary);
         } catch (e) { ctaEmail.href = mailtoUrl(opts.toolName, opts.toolName, opts.toolName); }
       };

@@ -2,6 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+// Capture legacy and storage-blocked briefs before analytics reads the URL.
+(function () {
+  var url = new URL(location.href);
+  window.IzharContactBrief = url.searchParams.get('summary') || url.searchParams.get('note') || new URLSearchParams(url.hash.slice(1)).get('summary') || '';
+  if (window.IzharContactBrief) {
+    url.searchParams.delete('summary'); url.searchParams.delete('note'); url.hash = 'quote';
+    history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
+})();
+</script>
   <!-- Consent Mode v2 defaults - MUST precede every Google tag on the page.
        EEA/UK/CH default to denied; every other region (incl. PK) granted.
        If a cookie banner is added later, call gtag('consent','update',{...}). -->
@@ -379,8 +390,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </div></div>
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-<script src="js/main.v2.js?v=20261215" defer></script>
-<script src="js/track.js?v=20260924" defer></script>
+<script src="js/main.v2.js?v=20261215flows" defer></script>
+<script src="js/track.js?v=20261215flows" defer></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-<script src="js/contact-lead.js?v=20261215" defer></script>
+<script src="js/contact-lead.js?v=20261215flows" defer></script>
 </body></html>

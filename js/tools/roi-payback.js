@@ -353,9 +353,11 @@
     // double-firing if updateWhatsApp() is called multiple times (it is, on
     // every input change). Bound on first call only; subsequent calls just
     // refresh the href.
+    a._roiResult = r;
     if (!a.dataset.tracked){
       a.dataset.tracked = '1';
       a.addEventListener('click', function(){
+        var r = a._roiResult;
         track('roi_whatsapp_click', {
           commodity: r.comm.id,
           city: state.cityId,

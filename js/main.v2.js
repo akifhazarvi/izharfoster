@@ -533,7 +533,7 @@
       }
       syncWa();
       waEl.addEventListener('pointerdown', syncWa);
-      waEl.addEventListener('click', (e) => { syncWa(); e.stopPropagation(); });
+      waEl.addEventListener('click', (e) => { e.stopPropagation(); });
       sheet._syncWa = syncWa;
 
       handleEl.appendChild(left);
@@ -791,7 +791,7 @@
       a.setAttribute('data-track-section', 'tool-quick-wa');
       a.innerHTML = ICO + '<span>' + label + '</span>';
       const sync = () => { const h = src() && src().getAttribute('href'); a.href = (h && /wa\.me/.test(h)) ? h : waLink('Hi Izhar Foster — I was using: ' + PAGE.subject); };
-      sync(); a.addEventListener('pointerdown', sync); a.addEventListener('focus', sync); a.addEventListener('click', sync, true);
+      sync(); a.addEventListener('pointerdown', sync); a.addEventListener('focus', sync);
       return a;
     };
     const head = document.querySelector('.calc-result-head');
@@ -810,6 +810,43 @@
       const subject = (document.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 180);
       url.searchParams.set('interest', subject);
       a.href = url.pathname + url.search + url.hash;
+    }
+  }, true);
+})();
+
+(function () {
+  function key(tool) { return 'izhar_quote_brief_v1:' + tool; }
+  window.IzharQuoteUrl = function (tool, summary) {
+    var url = new URL('/contact', location.origin);
+    url.searchParams.set('tool', tool);
+    url.hash = 'quote';
+    summary = String(summary || '').slice(0, 3000);
+    try { sessionStorage.setItem(key(tool), JSON.stringify({summary:summary, time:Date.now()})); }
+    catch (_) { url.hash = 'quote&summary=' + encodeURIComponent(summary); }
+    return url.href;
+  };
+  window.IzharQuoteSummary = function (href) {
+    try {
+      var url = new URL(href, location.href);
+      var legacy = url.searchParams.get('summary') || new URLSearchParams(url.hash.slice(1)).get('summary');
+      if (legacy) return legacy.slice(0, 3000);
+      var brief = JSON.parse(sessionStorage.getItem(key(url.searchParams.get('tool'))) || 'null');
+      return brief && Date.now() - brief.time < 86400000 ? brief.summary : '';
+    } catch (_) { return ''; }
+  };
+  // Prepare shared shortcuts before document-level attribution and click tracking.
+  window.addEventListener('click', function (event) {
+    var a = event.target.closest && event.target.closest('a[href]');
+    if (!a) return;
+    var source = document.querySelector('#cta-wa, #wib-wa, #cta-whatsapp');
+    if (window.IzharProjectBrief && a.matches('.engineer-contact, .mact-wa')) a.href = window.IzharWA.link(window.IzharProjectBrief());
+    if (source && a.matches('.engineer-contact, .mact-wa, .tool-quick-wa, .tool-title-wa, .calc-result-sheet-wa')) a.href = source.href;
+    var url = new URL(a.href, location.href);
+    if (url.origin === location.origin && /^\/contact(?:\.html)?$/.test(url.pathname) && /\/tools\//.test(location.pathname)) {
+      if (window.IzharProjectBrief) { a.href = window.IzharQuoteUrl(location.pathname.split('/').pop().replace('.html', ''), window.IzharProjectBrief()); return; }
+      var primary = document.querySelector('#cta-quote');
+      if (primary && primary !== a) a.href = primary.href;
+      else if (!primary && source) a.href = window.IzharQuoteUrl(location.pathname.split('/').pop().replace('.html',''), new URL(source.href).searchParams.get('text') || '');
     }
   }, true);
 })();
