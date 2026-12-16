@@ -18,10 +18,11 @@
 
 (async function () {
   if (!window.Izhar) await new Promise(r => setTimeout(r, 50));
-  const { fmt, getData, readState, writeState, quoteUrl, whatsappUrl } = Izhar;
+  const { fmt, readState, writeState, quoteUrl, whatsappUrl } = Izhar;
 
   // ---------- load pricing data + apply user overrides ----------
-  const pricingDefault = await getData('data-pricing');
+  // Versioned URL: the JSON is browser-cached for a day, so bump v when rates change.
+  const pricingDefault = await (await fetch('../js/tools/data-pricing.json?v=20261215')).json();
   const OVERRIDES_KEY = 'izhar_cost_overrides';
 
   function getOverrides() {
@@ -174,7 +175,8 @@
     // 3) Refrigeration cost
     const refrigPkrPerHp = pricingValue(`refrigeration_pkr_per_HP.${state.refrigArchitecture}`)
                         || pricingValue('refrigeration_pkr_per_HP.cdu');
-    let refrigCost = refrigHp * refrigPkrPerHp;
+    const refrigBase = pricingValue('refrigeration_pkr_per_HP.plant_base') || 0;
+    let refrigCost = refrigBase + refrigHp * refrigPkrPerHp;
     if (state.isCAStore) refrigCost += refrigHp * pricingValue('refrigeration_pkr_per_HP.ca_store_extra');
 
     // 4) Doors

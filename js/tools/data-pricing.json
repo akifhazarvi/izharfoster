@@ -1,12 +1,12 @@
 {
   "$comment_status": "INDICATIVE bands — Pakistan-realistic 2026 estimates from public benchmarks. Replace with current Izhar Foster pricing before public launch. ±20% band applied to every output. Users can edit any value inline; values persist via localStorage.izhar_cost_overrides.",
-  "$last_updated": "2026-05-01",
+  "$last_updated": "2026-12-15",
   "$source_notes": [
     "Tariffs: LESCO + K-Electric + IESCO + MEPCO commercial rates 2025-26 published schedules, weighted-average for B-3 industrial connection",
     "Diesel: OGRA HSD ex-depot 2026 average, adjusted for retail markup",
     "Civil: regional cold-store benchmarks (Pakistan EPC quotes 2024-25), Punjab and Sindh",
     "PIR panel: Izhar Foster historic order book 2023-25 (sales team reference) ±20%",
-    "Refrigeration HP: weighted CDU vs ammonia plant capex from Bitzer + Heatcraft + Zanotti packages installed in PK 2023-25",
+    "Refrigeration: capacity bands published in the 2026 cold storage cost guide, confirmed by the owner 2026-12-15",
     "Solar capex: NEPRA-approved IPP rates 2025 for industrial rooftop",
     "Door cost: insulated cold-store door supplier quotations 2024-25, Pakistan delivered",
     "All values in PKR unless otherwise noted. ±20% band applied at output."
@@ -41,12 +41,13 @@
   },
 
   "refrigeration_pkr_per_HP": {
-    "$comment": "Refrigeration plant supply + installation cost per nominal HP. CDU = single condensing unit (small/medium). Rack = multi-compressor parallel for retail/3PL. NH3-glycol = ammonia primary with glycol indirect for safety. NH3-DX = direct expansion ammonia (largest plants).",
-    "cdu": 295000,
-    "rack": 365000,
-    "nh3_glycol": 510000,
-    "nh3_dx": 460000,
-    "ca_store_extra": 180000
+    "$comment": "Fitted 2026-12-15 to the capacity bands in the cost guide (blog/cold-storage-cost-pakistan-2026-buyers-guide, confirmed by the owner): cost = plant_base + HP x rate. Rack and ammonia keep their earlier premium over CDU. ca_store_extra covers atmosphere equipment and keeps CA totals inside the guide's CA band. Refrigeration plant supply + installation cost per nominal HP. CDU = single condensing unit (small/medium). Rack = multi-compressor parallel for retail/3PL. NH3-glycol = ammonia primary with glycol indirect for safety. NH3-DX = direct expansion ammonia (largest plants).",
+    "plant_base": 450000,
+    "cdu": 130000,
+    "rack": 161000,
+    "nh3_glycol": 225000,
+    "nh3_dx": 203000,
+    "ca_store_extra": 340000
   },
 
   "door_pkr": {
