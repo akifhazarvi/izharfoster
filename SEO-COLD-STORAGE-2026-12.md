@@ -157,6 +157,8 @@ industrial/commercial/large cold stores."*
 
 ### Step 3 — Deepen /services/cold-stores to beat KoldKraft
 
+**Status 2026-12-15:** done. Prices follow the cost guide, confirmed by the owner.
+
 - Add a price-range table (from the cost guide) and a "how we build it" section.
 - Link named projects by sector: Sharaf, Emirates Logistics, HAC Agri, Gourmet, Iceland.
 - Add FAQs, in copy and schema, from Google's own questions:
