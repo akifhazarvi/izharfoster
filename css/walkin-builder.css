@@ -184,7 +184,7 @@
   font-family: var(--font-mono);
   font-size: 1.4rem;
   font-weight: 700;
-  color: var(--t-warm);
+  color:var(--accent-text);
   line-height: 1.1;
 }
 .wib-bar-num span { font-size: .68rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -439,7 +439,7 @@
   color: #EAF3F7;
   font-weight: 600;
 }
-.r3d-chip-warm { color: var(--t-warm); border-color: rgba(227, 106, 30, .4); }
+.r3d-chip-warm { color:var(--accent-text); border-color: rgba(227, 106, 30, .4); }
 
 .r3d-hint {
   align-self: flex-end;
@@ -549,7 +549,7 @@
 .r3d-stepidx {
   font-family: var(--font-mono);
   font-size: .68rem;
-  color: var(--t-warm);
+  color:var(--accent-text);
   font-weight: 600;
 }
 .r3d-stepname {

@@ -188,10 +188,10 @@ const Izhar = (() => {
 body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; color: #0A1F3D; line-height: 1.5; margin: 0; padding: 0; font-size: 11pt; }
 .rep-head { border-bottom: 3px solid #E36A1E; padding-bottom: 12px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; }
 .rep-brand { font-size: 22pt; font-weight: 700; letter-spacing: -.02em; color: #0A1F3D; }
-.rep-tag { font-size: 8.5pt; color: #4FC3D9; letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; font-weight: 600; }
+.rep-tag { font-size: 8.5pt; color:var(--signal-text); letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; font-weight: 600; }
 .rep-meta { font-size: 9pt; color: #555; text-align: right; line-height: 1.55; font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .rep-title { font-size: 16pt; font-weight: 600; margin: 18px 0 6px; }
-.rep-eyebrow { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #E36A1E; font-weight: 600; }
+.rep-eyebrow { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color:var(--accent-text); font-weight: 600; }
 .rep-project { font-size: 10pt; color: #444; margin: 0 0 24px; }
 .rep-section { margin-bottom: 18px; page-break-inside: avoid; }
 .rep-section h2 { font-size: 11pt; font-weight: 600; color: #0A1F3D; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin: 0 0 10px; }
@@ -455,7 +455,7 @@ ${sourcesHtml}
             <div style="font-family:var(--font-display); font-weight:600; font-size:.95rem; color:var(--ink);">${prof.name}</div>
             <div style="font-size:.78rem; color:var(--muted); margin-top:2px;">${prof.description}</div>
           </div>
-          <span style="font-family:var(--font-mono); color:var(--t-warm); font-size:1rem;" data-arrow>▶</span>
+          <span style="font-family:var(--font-mono); color:var(--accent-text); font-size:1rem;" data-arrow>▶</span>
         </button>
         <div data-tier-list style="display:none; padding:0 14px 12px; gap:6px; flex-direction:column;"></div>
       `;
@@ -478,7 +478,7 @@ ${sourcesHtml}
         tierBtn.innerHTML = `
           <strong style="color:${isHinted ? 'var(--t-warm)' : 'var(--ink)'};">${t.label}</strong>
           <span style="color:var(--ink-2);">${t.capacityKwLow}–${t.capacityKwHigh} kW · ${refList}</span>
-          <span style="color:var(--t-warm); font-weight:500;">${opts.kind === 'evaporators' ? `${t.pumpdownKg} kg pumpdown` : `${t.factoryChargeKg} kg pre-charge`}</span>
+          <span style="color:var(--accent-text); font-weight:500;">${opts.kind === 'evaporators' ? `${t.pumpdownKg} kg pumpdown` : `${t.factoryChargeKg} kg pre-charge`}</span>
         `;
         tierBtn.onclick = () => {
           const picked = {
@@ -594,7 +594,7 @@ ${sourcesHtml}
       </div>
       <div style="display:flex; gap:8px; flex-shrink:0;">
         <button type="button" id="proj-sess-cancel" class="btn btn-sm" style="background:rgba(255,255,255,.15); color:white; border:1px solid rgba(255,255,255,.3);">Cancel</button>
-        <button type="button" id="proj-sess-attach" class="btn btn-sm" style="background:white; color:var(--t-warm); border:0; font-weight:600;">Attach &amp; return to project →</button>
+        <button type="button" id="proj-sess-attach" class="btn btn-sm" style="background:white; color:var(--accent-text); border:0; font-weight:600;">Attach &amp; return to project →</button>
       </div>
     `;
     titlebar.parentNode.insertBefore(banner, titlebar.nextSibling);
@@ -630,7 +630,7 @@ ${sourcesHtml}
     det.style.cssText = 'margin-top:18px; padding:14px 16px; background:var(--paper-2); border:1px solid var(--line-2); border-radius:4px;';
     det.innerHTML = `
       <summary style="cursor:pointer; font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); list-style:none;">
-        <span style="color:var(--t-warm); font-weight:600;">▸</span> Methodology &amp; citations
+        <span style="color:var(--accent-text); font-weight:600;">▸</span> Methodology &amp; citations
       </summary>
       <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line-2);">
         <p style="font-size:.84rem; color:var(--muted); margin:0 0 10px; line-height:1.6;">This calculator implements the following standards. Each result is reproducible from public sources.</p>

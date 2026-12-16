@@ -70,8 +70,8 @@ function makeHandler({ env = process.env, fetchImpl = globalThis.fetch, now = Da
     const ip = String(req.headers['x-vercel-forwarded-for'] || 'unknown').split(',')[0].trim();
     const rateKey = createHmac('sha256', secret).update(new Date(now()).toISOString().slice(0, 10) + ':' + ip).digest('hex');
     const payload = JSON.stringify({ lead, rate_key: rateKey });
-    // The visitor is already told "received" (contact-lead.js), so spend the
-    // function's full 30 s making sure the row lands: one retry on failure.
+    // The visitor sees a pending state until this write is acknowledged.
+    // Use the function's 30 s budget with one retry on failure.
     // Re-sending the same lead_id is safe — the script dedupes on it.
     const started = now();
     for (let attempt = 1; attempt <= 2; attempt++) {

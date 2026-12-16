@@ -166,8 +166,9 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/refinement.css?v=20261215b">
 </head>
-<body>
+<body class="contact-page">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBNZLVC7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -184,19 +185,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header"><div class="nav">
       <a href="/" class="brand" aria-label="Izhar Foster home"><img src="images/logo.svg" alt="Izhar Foster" class="brand-logo"></a>
       <ul class="nav-center" id="nav">
-        <li><a href="/">Home</a></li>
         <li><a href="solutions">Products</a></li>
         <li><a href="projects">Projects</a></li>
         <li><a href="tools">Tools</a></li>
-        <li><a href="about">Story</a></li>
-        <li><a href="clients">Clients</a></li>
-        <li><a href="blog">Blog</a></li>
+        <li><a href="about">About</a></li>
+        <li><a href="blog">Guides</a></li>
         <li><a href="contact" class="active">Contact</a></li>
       </ul>
       <div class="nav-cta">
         <a href="tel:+924235383543" class="nav-phone"><span class="live"></span>+92 42 3538 3543</a>
           <a href="tel:+923004842467" class="nav-phone nav-phone-alt"><span class="live"></span>+92 300 4842467</a>
-        <a href="contact#quote" class="btn btn-primary btn-sm">Request quote <span class="arr">→</span></a>
+        <a href="/contact#quote" class="btn btn-primary btn-sm">Get a project quote <span class="arr" aria-hidden="true">→</span></a>
         <button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div></header>
@@ -204,15 +203,71 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="container">
     <div>
       <div class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>Contact</span></div>
-      <h1>Tell us your <em>temperature.</em> We'll engineer the room.</h1>
-      <p class="lead">Share capacity, temperature, and location — our engineers respond within one working day with a sized concept and indicative budget. No pressure, no obligation.</p>
+      <h1>Let’s plan <em>your project.</em></h1>
+      <p class="lead">Tell us what you need and how to reach you. An engineer will follow up within one working day. Not sure about size or temperature? We’ll help you work it out.</p>
     </div>
   </div>
 </section>
 
 <section class="section" data-temp="0">
   <div class="contact-grid">
+    <div class="form-card" id="quote">
+      <span class="eyebrow">Talk to the engineering team</span><h2>Get a project quote</h2>
+      <p class="sub">Two required fields · Reply within one working day</p>
+      <form id="quote-form" data-persist-lead="true" novalidate>
+        <!-- Three fields, not ten. GA4 18 Aug–1 Sep 2026: 54 mobile form_starts
+             produced 3 form_submits (5.6%). Everything below the fold here is a
+             question a sales engineer asks in the first two minutes of the call
+             anyway, so it moved behind an optional disclosure. The fields still
+             exist in the DOM and still post — <details> hides, it does not remove
+             — so the handoff() serialiser below is unchanged. Both `required`
+             fields stay visible: a required field inside a closed <details>
+             fails validation invisibly. -->
+        <div class="form-group"><label for="n">Full name</label><input id="n" name="name" minlength="2" maxlength="120" autocomplete="name" required></div>
+        <div class="form-group"><label for="p">Phone / WhatsApp</label><input id="p" name="phone" maxlength="40" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required></div>
+        <div class="form-group"><label for="m">What do you need? <span class="field-optional">(optional)</span></label><textarea id="m" name="notes" maxlength="3000" placeholder="e.g. 500 m³ cold store at −20 °C near Multan — or just name the product you're storing and we'll size it."></textarea></div>
+
+        <details class="form-more" id="form-more">
+          <summary>Add project details <small>— optional, gets you a sharper number</small></summary>
+          <div class="form-more-body">
+            <div class="form-row">
+              <div class="form-group"><label for="c">Company</label><input id="c" name="company" maxlength="180" autocomplete="organization"></div>
+              <div class="form-group"><label for="e">Email</label><input id="e" name="email" maxlength="254" type="email" inputmode="email" autocomplete="email"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="loc">Project location</label><input id="loc" name="location" maxlength="180" placeholder="City / area"></div>
+              <div class="form-group"><label for="ind">Industry</label>
+                <select id="ind" name="industry"><option value="">Select if known</option><option>Pharma</option><option>Dairy</option><option>Meat &amp; Poultry</option><option>Fruits &amp; Vegetables</option><option>Seafood</option><option>Logistics</option><option>Retail / Food service</option><option>Other</option></select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="prod">Product</label>
+                <select id="prod" name="product"><option value="">Select if known</option><option>Cold Store</option><option>PIR Sandwich Panels</option><option>Refrigeration System</option><option>CA Store</option><option>Prefab Structure</option><option>Insulated Doors</option><option>Full turnkey</option></select>
+              </div>
+              <div class="form-group"><label for="cap">Capacity / size</label><input id="cap" name="capacity" maxlength="120" placeholder="e.g. 500 m³"></div>
+            </div>
+            <div class="form-group"><label for="t">Required temperature</label><input id="t" name="temperature" maxlength="80" placeholder="e.g. −20°C / +2 to +8°C"></div>
+          </div>
+        </details>
+        <!-- Optional details stay collapsed at every width (2026-09-24). Opened
+             on desktop they pushed Callback/WhatsApp to ~1,440px at 1366x768,
+             below the fold; desktop sent 4 form leads in 28 days. -->
+        <div hidden aria-hidden="true"><label for="lead-website">Leave this field empty</label><input id="lead-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <!-- Two ways out, always side by side: save the request (we call back),
+             or take the same details straight to WhatsApp for a faster reply.
+             #form-whatsapp is rebuilt from the fields on every tap by
+             js/contact-lead.js?v=20261215, so it carries whatever the buyer has typed. -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-lg">Send my project request <span class="arr" aria-hidden="true">→</span></button>
+          <a id="form-whatsapp" class="btn btn-lg form-wa" href="https://wa.me/923215383544" target="_blank" rel="noopener">WhatsApp now <small>fastest</small></a>
+        </div>
+        <div class="note" id="form-note" role="status" aria-live="polite">Callback: we save your request and an engineer calls within one working day. WhatsApp: opens with your details filled in — just tap Send.</div>
+        <p class="note">No WhatsApp? <a id="form-email" href="mailto:info@izharfoster.com">Email info@izharfoster.com</a>.</p>
+        <p class="note">We use your details to respond to this enquiry. <a href="privacy">Privacy policy</a>.</p>
+      </form>
+    </div>
     <div class="contact-info">
+      <div class="next-steps"><span class="eyebrow">What happens next</span><h2>From a question to a clear plan.</h2><ol><li><strong>Tell us the essentials</strong><span>Your product, location and any capacity you have in mind.</span></li><li><strong>Discuss it with an engineer</strong><span>We clarify the temperature, space and system requirements.</span></li><li><strong>Agree on the next step</strong><span>A concept, indicative budget or site discussion, depending on your project.</span></li></ol></div>
       <span class="eyebrow">Channels</span>
       <h2>Pick whichever suits you.</h2>
       <p>Most buyers reach us first by WhatsApp or phone. The quote form is for sending specs in writing.</p>
@@ -220,7 +275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <a href="tel:+924235383543"><span class="k">Phone · Lahore</span><span class="v">+92 42 3538 3543</span><span class="arrow">→</span></a>
         <a href="tel:+923004842467"><span class="k">Phone · Sales</span><span class="v">+92 300 4842467</span><span class="arrow">→</span></a>
         <!-- Both WhatsApp lines are listed here on purpose, so data-wa-fixed opts
-             them out of the 50/50 rewrite in waRouting() (js/main.v2.js). Every
+             them out of the 50/50 rewrite in waRouting() (js/main.v2.js?v=20261215). Every
              other wa.me link on the site rotates; this row is the one place a
              buyer sees — and picks between — both numbers. -->
         <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" target="_blank" rel="noopener" data-wa-fixed><span class="k">WhatsApp · Line 1</span><span class="v">+92 321 5383544</span><span class="arrow">→</span></a>
@@ -253,68 +308,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           title="Izhar Foster manufacturing plant — 36-KM Multan Road, Lahore"></iframe>
       </div>
     </div>
-    <div class="form-card" id="quote">
-      <h3>Request a quote</h3>
-      <p class="sub">Engineering reply · within one working day</p>
-      <form id="quote-form" data-persist-lead="true" novalidate>
-        <!-- Three fields, not ten. GA4 18 Aug–1 Sep 2026: 54 mobile form_starts
-             produced 3 form_submits (5.6%). Everything below the fold here is a
-             question a sales engineer asks in the first two minutes of the call
-             anyway, so it moved behind an optional disclosure. The fields still
-             exist in the DOM and still post — <details> hides, it does not remove
-             — so the handoff() serialiser below is unchanged. Both `required`
-             fields stay visible: a required field inside a closed <details>
-             fails validation invisibly. -->
-        <div class="form-group"><label for="n">Full name</label><input id="n" name="name" maxlength="120" autocomplete="name" required></div>
-        <div class="form-group"><label for="p">Phone / WhatsApp</label><input id="p" name="phone" maxlength="40" type="tel" inputmode="tel" autocomplete="tel" placeholder="0300 1234567" required></div>
-        <div class="form-group"><label for="m">What do you need?</label><textarea id="m" name="notes" maxlength="3000" placeholder="e.g. 500 m³ cold store at −20 °C near Multan — or just name the product you're storing and we'll size it."></textarea></div>
-
-        <details class="form-more" id="form-more">
-          <summary>Add project details <small>— optional, gets you a sharper number</small></summary>
-          <div class="form-more-body">
-            <div class="form-row">
-              <div class="form-group"><label for="c">Company</label><input id="c" name="company" maxlength="180" autocomplete="organization"></div>
-              <div class="form-group"><label for="e">Email</label><input id="e" name="email" maxlength="254" type="email" inputmode="email" autocomplete="email"></div>
-            </div>
-            <div class="form-row">
-              <div class="form-group"><label for="loc">Project location</label><input id="loc" name="location" maxlength="180" placeholder="City / area"></div>
-              <div class="form-group"><label for="ind">Industry</label>
-                <select id="ind" name="industry"><option value="">Select if known</option><option>Pharma</option><option>Dairy</option><option>Meat &amp; Poultry</option><option>Fruits &amp; Vegetables</option><option>Seafood</option><option>Logistics</option><option>Retail / Food service</option><option>Other</option></select>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="form-group"><label for="prod">Product</label>
-                <select id="prod" name="product"><option value="">Select if known</option><option>Cold Store</option><option>PIR Sandwich Panels</option><option>Refrigeration System</option><option>CA Store</option><option>Prefab Structure</option><option>Insulated Doors</option><option>Full turnkey</option></select>
-              </div>
-              <div class="form-group"><label for="cap">Capacity / size</label><input id="cap" name="capacity" maxlength="120" placeholder="e.g. 500 m³"></div>
-            </div>
-            <div class="form-group"><label for="t">Required temperature</label><input id="t" name="temperature" maxlength="80" placeholder="e.g. −20°C / +2 to +8°C"></div>
-          </div>
-        </details>
-        <!-- Optional details stay collapsed at every width (2026-09-24). Opened
-             on desktop they pushed Callback/WhatsApp to ~1,440px at 1366x768,
-             below the fold; desktop sent 4 form leads in 28 days. -->
-        <div hidden aria-hidden="true"><label for="lead-website">Leave this field empty</label><input id="lead-website" name="website" tabindex="-1" autocomplete="off"></div>
-        <!-- Two ways out, always side by side: save the request (we call back),
-             or take the same details straight to WhatsApp for a faster reply.
-             #form-whatsapp is rebuilt from the fields on every tap by
-             js/contact-lead.js, so it carries whatever the buyer has typed. -->
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary btn-lg">Request a callback <span class="arr">→</span></button>
-          <a id="form-whatsapp" class="btn btn-lg form-wa" href="https://wa.me/923215383544" target="_blank" rel="noopener">WhatsApp now <small>fastest</small></a>
-        </div>
-        <div class="note" id="form-note" role="status" aria-live="polite">Callback: we save your request and an engineer calls within one working day. WhatsApp: opens with your details filled in — just tap Send.</div>
-        <p class="note">No WhatsApp? <a id="form-email" href="mailto:info@izharfoster.com">Email info@izharfoster.com</a>.</p>
-        <p class="note">We use your details to respond to this enquiry. <a href="privacy">Privacy policy</a>.</p>
-      </form>
-    </div>
   </div>
 </section>
-<section class="cta-banner">
+<section class="cta-banner contact-repeat-cta">
       <div class="grid">
         <div>
           <span class="eyebrow" style="color:rgba(245,242,236,.6)">Get in touch</span>
-          <h2>Tell us your product and your temperature — we'll quote it in <em>24 hours</em>.</h2>
+          <h2>Tell us your product and your temperature — we'll help you <em>plan the next step</em>.</h2>
           <p>Share capacity, temperature, and location. Our engineers come back with a sized concept design and indicative budget — no pressure, no obligation.</p>
         </div>
         <div class="btns">
@@ -329,12 +329,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <div class="footer-brand-name">Izhar&nbsp;Foster</div>
           <p>Cold-chain division of Izhar Group. Engineered cold across the temperature spectrum — for Pakistan's food, medicine, and harvests.</p>
-          <p class="mono" style="font-size:.78rem;color:rgba(245,242,236,.4);letter-spacing:.06em">A division of <a href="about">Izhar Group</a> · 12 engineering companies</p>
+          <p class="mono" style="font-size:.78rem;color:rgba(245,242,236,.72);letter-spacing:.06em">A division of <a href="about">Izhar Group</a> · 12 engineering companies</p>
         </div>
         <div>
           <h4>Products</h4>
           <ul>
-            <li><a href="services/cold-stores">Industrial &amp; Commercial Refrigeration</a></li>
+            <li><a href="services/cold-stores">Industrial &amp; Commercial Cold Stores</a></li>
             <li><a href="services/pir-sandwich-panels">PIR Sandwich Panels</a></li>
             <li><a href="services/refrigeration-systems">Refrigeration Systems</a></li>
             <li><a href="services/ca-stores">Controlled Atmospheric Stores</a></li>
@@ -367,7 +367,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li class="mono"><a href="tel:+923004842467">+92 300 4842467 · Sales</a></li>
             <li class="mono"><a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com">+92 321 5383544 · WhatsApp</a></li>
             <li class="mono"><a href="mailto:info@izharfoster.com">info@izharfoster.com</a></li>
-            <li style="margin-top:14px;color:rgba(245,242,236,.5);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
+            <li style="margin-top:14px;color:rgba(245,242,236,.72);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
           </ul>
         </div>
       </div>
@@ -379,9 +379,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </div></div>
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-<script src="js/main.v2.js?v=20260924h" defer></script>
-<script src="/js/chat-widget.js?v=20260924" defer></script>
+<script src="js/main.v2.js?v=20261215" defer></script>
 <script src="js/track.js?v=20260924" defer></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-<script src="js/contact-lead.js?v=20260926b" defer></script>
+<script src="js/contact-lead.js?v=20261215" defer></script>
 </body></html>

@@ -390,7 +390,7 @@
         </div>
       </div>
       <div style="display:flex; justify-content:flex-end; margin-top:8px;">
-        <button type="button" data-prole="remove" class="btn-ghost" style="font-family:var(--font-mono);font-size:.78rem;color:var(--t-warm);padding:4px 8px;">✕ Remove</button>
+        <button type="button" data-prole="remove" class="btn-ghost" style="font-family:var(--font-mono);font-size:.78rem;color:var(--accent-text);padding:4px 8px;">✕ Remove</button>
       </div>
     `;
     // Wire events
@@ -776,7 +776,7 @@
   function showError(msg) {
     els.bigNum.textContent = '—';
     els.subNum.textContent = msg;
-    els.subNum.style.color = 'var(--t-warm)';
+    els.subNum.style.color = 'var(--accent-text)';
   }
 
   // ---------- Result rendering ----------

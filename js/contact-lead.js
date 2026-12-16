@@ -7,6 +7,7 @@
   var note = document.getElementById('form-note');
   var whatsapp = document.getElementById('form-whatsapp');
   var sending = false, saved = false, pending = null;
+  var initialButton = button.innerHTML;
 
   function val(key) { var el = form.elements[key]; return el ? String(el.value || '').trim() : ''; }
   function track(event, props) { if (window.IzharTrack) window.IzharTrack.track(event, props); }
@@ -45,6 +46,7 @@
     if (e.target.closest && e.target.closest('#form-whatsapp')) setWhatsApp(saved && pending ? pending.id : '');
   }, true);
   form.elements.phone.addEventListener('input', phoneValid);
+  form.elements.name.addEventListener('input', function () { this.setCustomValidity(''); });
   // Wake the Sheet's Apps Script as soon as the visitor starts typing: it
   // cold-starts in ~10 s, typing a request takes longer, so the save that
   // follows lands on a warm script (~2 s instead of 13+ s).
@@ -54,6 +56,7 @@
   });
   var params = new URLSearchParams(location.search);
   if (params.get('summary') && !val('notes')) form.elements.notes.value = params.get('summary').slice(0, 3000);
+  else if (params.get('interest') && !val('notes')) form.elements.notes.value = 'I would like to discuss: ' + params.get('interest').slice(0, 180);
 
   function fields() {
     var data = {};
@@ -76,25 +79,26 @@
     e.preventDefault();
     if (sending || saved) return;
     phoneValid();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
+    form.elements.name.setCustomValidity(val('name').length >= 2 ? '' : 'Please enter your name (at least two characters).');
+    if (!form.checkValidity()) {
+      var invalid = form.querySelector(':invalid');
+      var disclosure = invalid && invalid.closest('details');
+      if (disclosure) disclosure.open = true;
+      form.reportValidity(); return;
+    }
     var data = fields();
-    pending = { id: crypto.randomUUID() };
+    // Keep the same id when retrying an uncertain write: the server deduplicates it.
+    if (!pending) pending = { id: crypto.randomUUID() };
     data.lead_id = pending.id;
-    saved = true;
-
-    // Instant confirmation (2026-09-26). The Sheet's Apps Script cold-starts
-    // in ~10 s, and making a buyer watch a spinner for that is not
-    // acceptable. The request is validated here exactly as the server
-    // validates it, so the visitor is told "received" at once and the save
-    // finishes in the background: keepalive lets it complete even if they
-    // close the page, and the server keeps going regardless of the client.
-    button.textContent = 'Request received ✓';
+    sending = true;
+    button.textContent = 'Sending your request…';
     button.disabled = true;
-    message('Request received — an engineer will call you within one working day. Want a faster reply? Send it on WhatsApp too.');
-    setWhatsApp(pending.id);
-    whatsapp.innerHTML = 'Also send on WhatsApp <small>faster</small>';
+    form.setAttribute('aria-busy', 'true');
+    message('Sending securely. This can take up to 30 seconds. You can also contact us on WhatsApp below.');
+    setWhatsApp('');
     Array.from(form.elements).forEach(function (el) { el.disabled = true; });
 
+    function recordReceived() {
     // Ads conversion + Enhanced Conversions. Only allowlisted, non-personal
     // fields reach analytics; user_data rides only on this plain dataLayer
     // push (GTM hashes it in the browser), never on track(), so GA4 never
@@ -107,21 +111,32 @@
         address: { first_name: nameParts[0] || '', last_name: nameParts.slice(1).join(' ') } } });
     if (window.IzharTrack && window.IzharTrack.markLead) window.IzharTrack.markLead();
 
+    }
+
     fetch('/api/leads', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data), keepalive: true })
+      body: JSON.stringify(data), keepalive: true, signal: AbortSignal.timeout(35000) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
-        if (!res.ok || res.j.ok !== true || res.j.saved !== true) throw new Error('unconfirmed');
+        if (!res.ok || res.j.ok !== true || res.j.saved !== true || res.j.lead_id !== pending.id) throw new Error('unconfirmed');
+        saved = true;
+        button.textContent = 'Request received ✓';
+        message('Your request is saved. An engineer will contact you within one working day. You can also send your details on WhatsApp.');
+        setWhatsApp(pending.id);
+        whatsapp.textContent = 'Also send on WhatsApp';
+        recordReceived();
         track('lead_received', { form: 'quote', lead_id: pending.id, channel: 'website_form' });
       })
       .catch(function () {
-        // Rare (Google down). If they're still on the page, don't let the
-        // request vanish: ask for the one tap that guarantees we get it.
         track('form_submit_error', { form: 'quote', reason: 'save_not_confirmed' });
+        Array.from(form.elements).forEach(function (el) { el.disabled = false; });
+        button.innerHTML = initialButton;
         setWhatsApp('');
         whatsapp.classList.add('is-primary');
         whatsapp.innerHTML = 'Send on WhatsApp <small>details filled in</small>';
-        message('One more tap, please: our system didn\'t confirm your request. Tap “Send on WhatsApp” — your details are already filled in.');
+        message('We could not confirm your request. Your details are still here. Please retry, or send them on WhatsApp.');
+      }).finally(function () {
+        sending = false;
+        form.removeAttribute('aria-busy');
       });
   });
 })();

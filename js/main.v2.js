@@ -116,108 +116,24 @@
   // page (see vercel.json + page templates). Do not inject here — the prior
   // fallback double-loaded the script (~12 KB wasted per visit).
 
-  // --- Live chat widget (single FAB → expanding contact panel)
-  (function buildLiveChat() {
-    if (document.querySelector('.lc-root')) return;
-    // Path prefix for the Quote link based on directory depth
-    const inSubdir = /\/(services|blog|tools)\//.test(location.pathname);
-    const quoteHref = inSubdir ? '../contact.html#quote' : 'contact.html#quote';
-
-    // Replace any legacy .fab-wa first
-    const legacy = document.querySelector('.fab-wa');
-    if (legacy) legacy.remove();
-
-    const root = document.createElement('div');
-    root.className = 'lc-root';
-    root.innerHTML = `
-      <div class="lc-panel" role="dialog" aria-label="Contact options" aria-hidden="true">
-        <div class="lc-head">
-          <span class="lc-head-eyebrow">Live · We reply fast</span>
-          <h3>How can we help?</h3>
-          <p>Engineering reply within 24 hours. Pick the channel that suits you.</p>
-        </div>
-        <div class="lc-options">
-          <a href="${window.IzharWA.link("Hi Izhar Foster — I'd like to discuss a cold-chain project.\n\n— Sent via izharfoster.com")}" target="_blank" rel="noopener" class="lc-opt lc-opt-wa" data-track-section="live-chat-wa">
-            <span class="lc-opt-ico"><svg viewBox="0 0 32 32"><path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.4-.545-.489-1.09-1.07-1.52-1.652-.043-.067-.087-.124-.13-.198l-.13-.198a.602.602 0 0 1-.13-.272c0-.196.39-.35.532-.45a3.038 3.038 0 0 0 .7-.778c.097-.187.13-.418.066-.62-.064-.207-.49-1.235-.665-1.673-.176-.422-.422-.844-.99-.844-.27 0-.539-.063-.81-.063-.43 0-.879.095-1.219.41-.39.358-.81 1.057-.81 2.275 0 1.183.85 2.32 1.55 3.14 1.286 1.7 2.74 3.022 4.55 3.96.628.336 1.301.616 2.014.812.547.142 1.115.236 1.679.247.547 0 1.135-.246 1.5-.66.224-.272.32-.598.32-.953 0-.157-.063-.305-.13-.46-.16-.295-.694-.495-.69-.495z"/><path d="M16.005 2.07C8.351 2.07 2.137 8.276 2.137 15.93c0 2.45.624 4.853 1.808 6.969L2 30l7.272-1.91a13.96 13.96 0 0 0 6.733 1.722c7.654 0 13.868-6.215 13.868-13.882C29.873 8.275 23.659 2.07 16.005 2.07zm0 25.392a11.534 11.534 0 0 1-5.85-1.598l-.42-.252-4.366 1.146 1.166-4.27-.273-.443A11.477 11.477 0 0 1 4.512 15.93c0-6.34 5.156-11.49 11.493-11.49 6.337 0 11.493 5.15 11.493 11.49 0 6.34-5.156 11.532-11.493 11.532z"/></svg></span>
-            <div class="lc-opt-body">
-              <div class="lc-opt-title">Chat on WhatsApp</div>
-              <div class="lc-opt-sub">${window.IzharWA.display()} · fastest reply</div>
-            </div>
-            <span class="lc-opt-arrow">→</span>
-          </a>
-          <a href="tel:+924235383543" class="lc-opt lc-opt-call" data-track-section="live-chat-call">
-            <span class="lc-opt-ico"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div class="lc-opt-body">
-              <div class="lc-opt-title">Call us</div>
-              <div class="lc-opt-sub">+92 42 3538 3543 · Lahore</div>
-            </div>
-            <span class="lc-opt-arrow">→</span>
-          </a>
-          <a href="${quoteHref}" class="lc-opt lc-opt-quote" data-track-section="live-chat-quote">
-            <span class="lc-opt-ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="14 2 14 8 20 8" stroke-linecap="round" stroke-linejoin="round"/><line x1="9" y1="13" x2="15" y2="13" stroke-linecap="round"/><line x1="9" y1="17" x2="15" y2="17" stroke-linecap="round"/></svg></span>
-            <div class="lc-opt-body">
-              <div class="lc-opt-title">Request a written quote</div>
-              <div class="lc-opt-sub">Form · 24-hour engineering reply</div>
-            </div>
-            <span class="lc-opt-arrow">→</span>
-          </a>
-          <a href="mailto:info@izharfoster.com" class="lc-opt lc-opt-email" data-track-section="live-chat-email">
-            <span class="lc-opt-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div class="lc-opt-body">
-              <div class="lc-opt-title">Email us</div>
-              <div class="lc-opt-sub">info@izharfoster.com</div>
-            </div>
-            <span class="lc-opt-arrow">→</span>
-          </a>
-        </div>
-        <div class="lc-social-row">
-          <span class="lc-social-label">Follow us</span>
-          <div class="lc-social-icons">
-            <a href="https://www.facebook.com/izharfosterofficial" target="_blank" rel="noopener" aria-label="Facebook" class="lc-social lc-social-fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94z"/></svg></a>
-            <a href="https://www.instagram.com/izharfosterofficial" target="_blank" rel="noopener" aria-label="Instagram" class="lc-social lc-social-ig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.34 4.14.63a5.86 5.86 0 0 0-2.13 1.38A5.86 5.86 0 0 0 .63 4.14C.34 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.27 2.15.56 2.91.3.78.7 1.45 1.38 2.13a5.86 5.86 0 0 0 2.13 1.38c.76.29 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.27 2.91-.56a5.86 5.86 0 0 0 2.13-1.38 5.86 5.86 0 0 0 1.38-2.13c.29-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.27-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.13A5.86 5.86 0 0 0 19.86.63c-.76-.29-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zM19.85 5.6a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
-            <a href="https://www.youtube.com/@izharfoster" target="_blank" rel="noopener" aria-label="YouTube" class="lc-social lc-social-yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.6 3.6 12 3.6 12 3.6s-7.6 0-9.4.5A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.8.5 9.4.5 9.4.5s7.6 0 9.4-.5a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a>
-            <a href="https://www.linkedin.com/company/izhar-foster" target="_blank" rel="noopener" aria-label="LinkedIn" class="lc-social lc-social-li"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
-          </div>
-        </div>
-        <div class="lc-foot">
-          <span class="lc-foot-hours">Mon–Sat · 9am–6pm PKT</span>
-          <a href="${quoteHref}">All channels →</a>
-        </div>
-      </div>
-      <button class="lc-trigger" type="button" aria-label="Open contact options" aria-expanded="false">
-        <span class="lc-trigger-pulse" aria-hidden="true"></span>
-        <svg class="lc-trigger-ico chat" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-        </svg>
-        <svg class="lc-trigger-ico close" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
-          <line x1="6" y1="6" x2="18" y2="18"/>
-          <line x1="18" y1="6" x2="6" y2="18"/>
-        </svg>
-      </button>
-    `;
-    document.body.appendChild(root);
-
-    const backdrop = document.createElement('div');
-    backdrop.className = 'lc-backdrop';
-    document.body.appendChild(backdrop);
-
-    const trigger = root.querySelector('.lc-trigger');
-    const panel = root.querySelector('.lc-panel');
-    const setOpen = (open) => {
-      root.classList.toggle('is-open', open);
-      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      panel.setAttribute('aria-hidden', open ? 'false' : 'true');
-      document.body.classList.toggle('lc-open', open);
-    };
-    trigger.addEventListener('click', () => setOpen(!root.classList.contains('is-open')));
-    backdrop.addEventListener('click', () => setOpen(false));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && root.classList.contains('is-open')) setOpen(false);
-    });
-    // Close after a tap on any contact option (so the user sees the panel collapse)
-    panel.addEventListener('click', (e) => {
-      if (e.target.closest('.lc-opt')) setTimeout(() => setOpen(false), 150);
-    });
+  // A direct channel, with no duplicate chat flow or animated prompts.
+  (function contactShortcut() {
+    const subject = (document.querySelector('h1')?.textContent || document.title).replace(/\s+/g, ' ').trim().slice(0, 120);
+    const a = document.createElement('a');
+    a.className = 'engineer-contact';
+    a.href = window.IzharWA.link('Hi Izhar Foster — I would like to discuss: ' + subject);
+    a.target = '_blank'; a.rel = 'noopener';
+    a.dataset.trackSection = 'engineer-shortcut';
+    a.textContent = 'WhatsApp an engineer';
+    document.body.appendChild(a);
+    const main = document.querySelector('main, .hp-hero, .page-hero, .ifx-hero, .calc-shell, .shell-content');
+    if (main) {
+      if (!main.id) main.id = 'main-content';
+      main.tabIndex = -1;
+      const skip = document.createElement('a');
+      skip.className = 'skip-link'; skip.href = '#' + main.id; skip.textContent = 'Skip to content';
+      document.body.prepend(skip);
+    }
   })();
 
   // --- Footer social row (injected on every page that has .site-footer)
@@ -277,6 +193,7 @@
       menu.classList.toggle('open', open);
       toggle.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
       const b = document.body;
       if (open) {
         savedScrollY = window.scrollY;
@@ -297,6 +214,7 @@
       }
     };
     toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', menu.id || 'nav');
     toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
     // Close on link tap (drawer should not linger after navigating)
     menu.addEventListener('click', (e) => {
@@ -304,7 +222,13 @@
     });
     // Close on escape
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.classList.contains('open')) setOpen(false);
+      if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); toggle.focus(); }
+      if (e.key === 'Tab' && menu.classList.contains('open')) {
+        const focusable = [toggle, ...menu.querySelectorAll('a[href], button')];
+        const index = focusable.indexOf(document.activeElement);
+        if (e.shiftKey && index <= 0) { e.preventDefault(); focusable[focusable.length - 1].focus(); }
+        else if (!e.shiftKey && (index === focusable.length - 1 || index < 0)) { e.preventDefault(); toggle.focus(); }
+      }
     });
     // Auto-close if viewport grows past mobile breakpoint
     const mq = window.matchMedia('(min-width: 721px)');
@@ -724,7 +648,7 @@
     // with none once its skip box scrolled away. One tap out, everywhere.
 
     const inSub = /\/(services|blog|tools|projects)\//.test(location.pathname);
-    const quoteHref = (inSub ? '../' : '') + 'contact.html#quote';
+    const quoteHref = '/contact#quote';
 
     // Carry the page subject into the message so sales opens with context and
     // the buyer never has to restate what they were reading. Falls back to the
@@ -757,93 +681,6 @@
     document.body.appendChild(bar);
   })();
 
-  /* ── Contact nudge (2026-09-24) ─────────────────────────────────────────
-     Guides and tools are where research happens — the cost guide alone gets
-     1,671 impressions a month — but nothing on them asked for the enquiry
-     once the reader was engaged. One sticky bar, copy matched to the page
-     type, shown after real engagement (35% scrolled, or a calculator input),
-     dismissible for the session. Desktop: bottom bar clear of the WhatsApp
-     FAB. Mobile: slim strip above the action bar. WhatsApp taps are counted
-     by track.js like any other wa.me link. */
-  (function buildNudge() {
-    const path = location.pathname;
-    if (/\/(contact|concept-wizard|roi-payback|privacy)(\.html)?\/?$/.test(path)) return;
-    try { if (sessionStorage.getItem('izhar_nudge_closed') === '1') return; } catch (_) {}
-    const mobile = window.matchMedia('(max-width: 720px)').matches;
-    // Mobile calculators already carry WhatsApp in the result sheet.
-    if (mobile && document.querySelector('.calc-result')) return;
-
-    const type = /\/blog\//.test(path) ? 'guide'
-      : /\/tools\//.test(path) ? 'tool'
-      : /\/projects\//.test(path) ? 'project'
-      : /\/services\//.test(path) ? 'service'
-      : /\/cold-storage-[a-z]+/.test(path) ? 'city' : 'other';
-    const cm = path.match(/cold-storage-([a-z]+)/);
-    const city = cm && !/near|saudi|dairy|fruit|meat|pakistan/.test(cm[1]) ? cm[1][0].toUpperCase() + cm[1].slice(1) : '';
-    const COPY = {
-      guide:   ['Planning this for real?', 'Send your product, size and city — an engineer replies with a sized price, usually the same day.'],
-      tool:    ['Want an engineer to check these numbers?', 'Send your result on WhatsApp — free, no obligation.'],
-      service: ['Get a price for your project', 'Share size, temperature and city on WhatsApp — usually answered the same day.'],
-      project: ['Want a result like this?', 'Tell us what you store and where — an engineer replies on WhatsApp, usually the same day.'],
-      city:    [city ? 'Planning a cold store in ' + city + '?' : 'Planning a cold store near you?', 'Share the site, product and size on WhatsApp — usually answered the same day.'],
-      other:   ['Planning a cold store or panel order?', 'Talk to an engineer on WhatsApp — usually answered the same day.']
-    }[type];
-
-    const inSub = /\/(services|blog|tools|projects|industries)\//.test(path);
-    const h1 = document.querySelector('h1');
-    const subject = ((h1 && (h1.innerText || h1.textContent)) || document.title || '').replace(/\s+/g, ' ').trim().slice(0, 72);
-    function waHref() {
-      // On a calculator, reuse the tool's own WhatsApp link: it carries the result.
-      const src = document.querySelector('#cta-wa, #wib-wa');
-      const h = src && src.getAttribute('href');
-      if (h && /wa\.me/.test(h)) return h;
-      const msg = 'Hi Izhar Foster — I was reading: ' + subject + '\nI\'d like a price for my project.\n\n— Sent from izharfoster.com';
-      return window.IzharWA ? window.IzharWA.link(msg) : 'https://wa.me/923215383544?text=' + encodeURIComponent(msg);
-    }
-
-    const el = document.createElement('aside');
-    el.className = 'nudge nudge-' + type;
-    el.setAttribute('aria-label', 'Contact an engineer');
-    el.setAttribute('data-track-section', 'nudge');
-    el.innerHTML =
-      '<div class="nudge-copy"><strong>' + COPY[0] + '</strong><span>' + COPY[1] + '</span></div>' +
-      '<div class="nudge-actions">' +
-        '<a class="nudge-wa" target="_blank" rel="noopener" href="#">WhatsApp an engineer</a>' +
-        '<a class="nudge-quote" href="' + (inSub ? '../' : '') + 'contact.html#quote">Get a quote</a>' +
-      '</div>' +
-      '<button type="button" class="nudge-close" aria-label="Dismiss">&times;</button>';
-    const wa = el.querySelector('.nudge-wa');
-    const refresh = () => { wa.href = waHref(); };
-    refresh();
-    wa.addEventListener('pointerdown', refresh);
-    wa.addEventListener('focus', refresh);
-    el.querySelector('.nudge-close').addEventListener('click', () => {
-      el.classList.remove('is-in');
-      try { sessionStorage.setItem('izhar_nudge_closed', '1'); } catch (_) {}
-      if (window.IzharTrack) window.IzharTrack.track('nudge_dismiss', { page_kind: type });
-    });
-
-    let shown = false;
-    function show() {
-      if (shown) return;
-      shown = true;
-      document.body.appendChild(el);
-      requestAnimationFrame(() => el.classList.add('is-in'));
-      if (window.IzharTrack) window.IzharTrack.track('nudge_view', { page_kind: type });
-      window.removeEventListener('scroll', onScroll);
-    }
-    function onScroll() {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (max > 0 && window.scrollY / max >= 0.35) show();
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    // Tools: using the calculator is the engagement signal.
-    const calc = document.querySelector('.calc-form, #wizard');
-    if (calc) calc.addEventListener('change', () => setTimeout(show, 1500), { once: true });
-    // Short pages that can't reach 35% still get it after a real read.
-    setTimeout(() => { if (document.documentElement.scrollHeight <= window.innerHeight * 1.6) show(); }, 20000);
-  })();
-
   /* ── In-content WhatsApp (2026-09-24) ───────────────────────────────────
      Product, case-study, city and guide pages run 6,000–16,000px with zero
      or one CTA inside the article body; the only asks were the header, the
@@ -861,7 +698,7 @@
     const cityM = p.match(/cold-storage-([a-z]+)/);
     const city = cityM && !/near|saudi|dairy|fruit|meat|pakistan/.test(cityM[1]) ? cityM[1][0].toUpperCase() + cityM[1].slice(1) : '';
     const inSub = /\/(services|blog|tools|projects|industries)\//.test(p);
-    return { kind, subject, city, quote: (inSub ? '../' : '') + 'contact.html#quote' };
+    return { kind, subject, city, quote: '/contact#quote' };
   })();
   function waLink(msg) {
     return window.IzharWA ? window.IzharWA.link(msg) : 'https://wa.me/923215383544?text=' + encodeURIComponent(msg);
@@ -873,11 +710,11 @@
     const body = document.querySelector('.prose, .ifx-prose, .post-content, article') || document.createElement('div');
     if (body.closest && body.closest('.calc-form')) return;
     const COPY = {
-      guide:   ['Planning a project like this?', 'Send your product, capacity and city — an engineer replies with a sized price, usually the same day.', 'I read your guide: ' + PAGE.subject + '\nI\'d like a price for my project.'],
+      guide:   ['Planning a project like this?', 'Send your product, capacity and city — an engineer replies with a sized price, within one working day.', 'I read your guide: ' + PAGE.subject + '\nI\'d like a price for my project.'],
       project: ['Want a result like this?', 'Tell us what you store and where — we\'ll share how we\'d build it, with an indicative budget.', 'I saw your project: ' + PAGE.subject + '\nI\'d like something similar.'],
-      service: ['Get a price for your project', 'Share size, temperature and city — usually answered the same day.', 'I\'d like a price for: ' + PAGE.subject],
-      city:    [PAGE.city ? 'Building in ' + PAGE.city + '?' : 'Building near you?', 'Tell us the site, product and size — our engineers reply the same day.', 'I\'m planning a cold store' + (PAGE.city ? ' in ' + PAGE.city : '') + '. ' + PAGE.subject],
-      other:   ['Talk to an engineer', 'Send your requirement on WhatsApp — usually answered the same day.', 'Enquiry from: ' + PAGE.subject]
+      service: ['Get a price for your project', 'Share size, temperature and city — reply within one working day.', 'I\'d like a price for: ' + PAGE.subject],
+      city:    [PAGE.city ? 'Building in ' + PAGE.city + '?' : 'Building near you?', 'Tell us the site, product and size — our engineers reply within one working day.', 'I\'m planning a cold store' + (PAGE.city ? ' in ' + PAGE.city : '') + '. ' + PAGE.subject],
+      other:   ['Talk to an engineer', 'Send your requirement on WhatsApp — reply within one working day.', 'Enquiry from: ' + PAGE.subject]
     }[PAGE.kind];
     const msg = 'Hi Izhar Foster — ' + COPY[2] + '\n\n— Sent from izharfoster.com';
     function card(where) {
@@ -964,4 +801,15 @@
     const wib = document.querySelector('.wib-bar-nav');
     if (wib) wib.insertBefore(mk('btn btn-sm tool-title-wa wib-bar-wa', 'WhatsApp'), wib.firstChild);
   })();
+  document.addEventListener('click', function (event) {
+    const a = event.target.closest && event.target.closest('a[href]');
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin !== location.origin || !/^\/contact(?:\.html)?$/.test(url.pathname) || /\/contact(?:\.html)?$/.test(location.pathname)) return;
+    if (!url.searchParams.has('summary')) {
+      const subject = (document.querySelector('h1')?.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+      url.searchParams.set('interest', subject);
+      a.href = url.pathname + url.search + url.hash;
+    }
+  }, true);
 })();

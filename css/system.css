@@ -73,7 +73,7 @@
 .ifx-hero__inner { width: 100%; max-width: 1120px; margin-inline: auto; padding-inline: var(--gutter); position: relative; z-index: 1; }
 .ifx-hero__crumb {
   font-family: var(--font-mono); font-size: var(--fs-mono); letter-spacing: var(--ls-mono);
-  text-transform: uppercase; color: rgba(245,242,236,.5);
+  text-transform: uppercase; color: rgba(245,242,236,.72);
   display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap;
   margin-bottom: var(--sp-5);
 }
@@ -98,7 +98,7 @@
 }
 .ifx-hero__meta {
   font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: .04em;
-  color: rgba(245,242,236,.55); margin-top: var(--sp-5);
+  color: rgba(245,242,236,.72); margin-top: var(--sp-5);
 }
 .ifx-hero__meta a { color: rgba(245,242,236,.8); }
 

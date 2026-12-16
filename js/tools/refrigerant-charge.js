@@ -90,10 +90,10 @@
       return;
     }
     if (condensingUnit.mode === 'class') {
-      els.cuPick.innerHTML = `${condensingUnit.profileName} · ${condensingUnit.tierLabel} (${condensingUnit.factoryChargeKg} kg + ${condensingUnit.receiverL} L receiver) <span style="margin-left:auto; color:var(--t-warm);">change →</span>`;
+      els.cuPick.innerHTML = `${condensingUnit.profileName} · ${condensingUnit.tierLabel} (${condensingUnit.factoryChargeKg} kg + ${condensingUnit.receiverL} L receiver) <span style="margin-left:auto; color:var(--accent-text);">change →</span>`;
       els.cuSummary.innerHTML = `Class-typical: <strong>${condensingUnit.factoryChargeKg} kg</strong> factory pre-charge + <strong>${condensingUnit.receiverL} L</strong> receiver. Capacity ${condensingUnit.capacityKwLow}–${condensingUnit.capacityKwHigh} kW.`;
     } else {
-      els.cuPick.innerHTML = `Manual: ${condensingUnit.factoryChargeKg ?? '?'} kg + ${condensingUnit.receiverL ?? 0} L <span style="margin-left:auto; color:var(--t-warm);">change →</span>`;
+      els.cuPick.innerHTML = `Manual: ${condensingUnit.factoryChargeKg ?? '?'} kg + ${condensingUnit.receiverL ?? 0} L <span style="margin-left:auto; color:var(--accent-text);">change →</span>`;
       els.cuSummary.innerHTML = `From datasheet${condensingUnit.notes ? ' (' + condensingUnit.notes + ')' : ''}.`;
     }
   }
@@ -104,10 +104,10 @@
       return;
     }
     if (evaporator.mode === 'class') {
-      els.evapPick.innerHTML = `${evaporator.profileName} · ${evaporator.tierLabel} (${evaporator.pumpdownKg} kg) <span style="margin-left:auto; color:var(--t-warm);">change →</span>`;
+      els.evapPick.innerHTML = `${evaporator.profileName} · ${evaporator.tierLabel} (${evaporator.pumpdownKg} kg) <span style="margin-left:auto; color:var(--accent-text);">change →</span>`;
       els.evapSummary.innerHTML = `Class-typical: <strong>${evaporator.pumpdownKg} kg</strong> pumpdown · ${evaporator.capacityKwLow}–${evaporator.capacityKwHigh} kW.`;
     } else {
-      els.evapPick.innerHTML = `Manual: ${evaporator.pumpdownKg ?? '?'} kg <span style="margin-left:auto; color:var(--t-warm);">change →</span>`;
+      els.evapPick.innerHTML = `Manual: ${evaporator.pumpdownKg ?? '?'} kg <span style="margin-left:auto; color:var(--accent-text);">change →</span>`;
       els.evapSummary.innerHTML = `From datasheet${evaporator.notes ? ' (' + evaporator.notes + ')' : ''}.`;
     }
   }

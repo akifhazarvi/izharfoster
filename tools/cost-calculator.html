@@ -390,7 +390,7 @@
   font-size: .66rem;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: rgba(245,242,236,.45);
+  color: rgba(245,242,236,.72);
   margin-bottom: 10px;
 }
 .cost-band-value {
@@ -405,7 +405,7 @@
 .cost-band-range {
   font-family: var(--font-mono);
   font-size: .78rem;
-  color: rgba(245,242,236,.5);
+  color: rgba(245,242,236,.72);
 }
 .cost-band-disclaimer {
   font-size: .75rem;
@@ -632,8 +632,9 @@ body[data-mode="detailed"] [data-mode-content="quick"] { display: none; }
 }
 </style>
 
+<link rel="stylesheet" href="/css/refinement.css?v=20261215b">
 </head>
-<body>
+<body class="tool-page">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBNZLVC7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -650,19 +651,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header"><div class="nav">
       <a href="/" class="brand" aria-label="Izhar Foster home"><img src="../images/logo.svg" alt="Izhar Foster" class="brand-logo"></a>
       <ul class="nav-center" id="nav">
-        <li><a href="/">Home</a></li>
         <li><a href="../services/cold-stores">Products</a></li>
         <li><a href="../projects">Projects</a></li>
         <li><a href="../tools" class="active">Tools</a></li>
-        <li><a href="../about">Story</a></li>
-        <li><a href="../clients">Clients</a></li>
-        <li><a href="../blog">Blog</a></li>
+        <li><a href="../about">About</a></li>
+        <li><a href="../blog">Guides</a></li>
         <li><a href="../contact">Contact</a></li>
       </ul>
       <div class="nav-cta">
         <a href="tel:+924235383543" class="nav-phone"><span class="live"></span>+92 42 3538 3543</a>
           <a href="tel:+923004842467" class="nav-phone nav-phone-alt"><span class="live"></span>+92 300 4842467</a>
-        <a href="../contact#quote" class="btn btn-primary btn-sm">Request quote <span class="arr">→</span></a>
+        <a href="/contact#quote" class="btn btn-primary btn-sm">Get a project quote <span class="arr" aria-hidden="true">→</span></a>
         <button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div></header>
@@ -675,7 +674,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Cold store cost estimator</h1>
       <p class="hero-tagline"><span class="badge-indicative">Rough estimate · exact cost will differ</span></p>
       <p class="lead">Sales-engineer tool for sizing and pricing cold-chain projects in Pakistan. Walk through four steps — project basics, envelope, refrigeration, results. <strong>Engineer validation required before any quote is issued to a customer.</strong></p>
-      <p style="background:rgba(240,168,0,.12); border-left:3px solid #F0A800; border-radius:0 var(--r-xs) var(--r-xs) 0; padding:12px 16px; margin-top:12px; font-size:.9rem; color:#664500; max-width:75ch"><strong>Rough estimate ±20%.</strong> Final pricing depends on site survey, refrigerant choice, component pricing on the day, and customer scope.</p>
+      <p style="background:rgba(240,168,0,.12); border-left:3px solid #F0A800; border-radius:0 var(--r-xs) var(--r-xs) 0; padding:12px 16px; margin-top:12px; font-size:.9rem; color:#ffe0a1; max-width:75ch"><strong>Rough estimate ±20%.</strong> Final pricing depends on site survey, refrigerant choice, component pricing on the day, and customer scope.</p>
     </div>
     <aside class="aside">
       <span class="label">For internal use</span>
@@ -790,7 +789,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
 
             <div class="wiz-field">
-              <label class="wiz-label">Capacity</label>
+              <label class="wiz-label" for="capacityM3">Capacity</label>
               <div class="wiz-capacity-row">
                 <input class="wiz-num" type="number" id="capacityM3" value="1000" min="20" step="10" style="width:130px; flex-shrink:0">
                 <div class="wiz-seg" id="capacityUnit-seg" style="flex:1; min-width:180px">
@@ -827,7 +826,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span></span>
             <div style="display:flex; gap:10px; flex-wrap:wrap">
               <button class="btn-next" data-next-step="2" data-mode-content="detailed">Continue to Envelope</button>
-              <button class="btn-next" data-next-step="4" data-mode-content="quick" style="background:var(--t-warm)">See estimate</button>
+              <button class="btn-next" data-next-step="4" data-mode-content="quick" style="background:var(--action)">See estimate</button>
             </div>
           </div>
         </div>
@@ -938,7 +937,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <div class="step-nav">
             <button class="step-nav-back" data-prev-step="2">Back</button>
-            <button class="btn-next" data-next-step="4" style="background:var(--t-warm)">See full estimate</button>
+            <button class="btn-next" data-next-step="4" style="background:var(--action)">See full estimate</button>
           </div>
         </div>
       </div>
@@ -1164,6 +1163,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="section" data-temp="0">
   <div class="section-head">
     <div><span class="eyebrow">Frequently asked</span><h2>Questions buyers ask before scoping a cold storage in Pakistan.</h2></div>
+    <p>Building a store to rent out? Read our <a href="../blog/how-to-start-cold-storage-business-pakistan-cost-roi">cold storage business plan guide: cost, rent and ROI</a>.</p>
   </div>
   <div class="faq-list">
     <details class="faq-item" open><summary><span class="num">01</span><span>How much does a cold storage cost in Pakistan?</span></summary><div class="answer">Cold storage capex in Pakistan typically runs PKR 25,000–60,000 per cubic metre of net storage (approximately USD 90–215/m³), depending on temperature, panel thickness, refrigeration architecture, and site class. A 1,000 m³ cold store at +0°C with 100 mm FireSafe PIR and a CDU refrigeration system on a greenfield site costs roughly PKR 3.5–4.5 crore. Larger blast freezers, ammonia plants, multi-zone 3PL warehouses, and CA stores cost more. The calculator above gives you a free indicative band for your specific scope.</div></details>
@@ -1203,12 +1203,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div>
       <div class="footer-brand-name">Izhar&nbsp;Foster</div>
       <p>Cold-chain division of Izhar Group. Engineered cold across the temperature spectrum — for Pakistan's food, medicine, and harvests.</p>
-      <p class="mono" style="font-size:.78rem;color:rgba(245,242,236,.4);letter-spacing:.06em">A division of <a href="../about">Izhar Group</a> · 12 engineering companies</p>
+      <p class="mono" style="font-size:.78rem;color:rgba(245,242,236,.72);letter-spacing:.06em">A division of <a href="../about">Izhar Group</a> · 12 engineering companies</p>
     </div>
     <div>
       <h4>Products</h4>
       <ul>
-        <li><a href="../services/cold-stores">Industrial &amp; Commercial Refrigeration</a></li>
+        <li><a href="../services/cold-stores">Industrial &amp; Commercial Cold Stores</a></li>
         <li><a href="../services/pir-sandwich-panels">PIR Sandwich Panels</a></li>
         <li><a href="../services/refrigeration-systems">Refrigeration Systems</a></li>
         <li><a href="../services/ca-stores">Controlled Atmospheric Stores</a></li>
@@ -1237,7 +1237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li class="mono"><a href="tel:+923004842467">+92 300 4842467 · Sales</a></li>
         <li class="mono"><a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com">+92 321 5383544 · WhatsApp</a></li>
         <li class="mono"><a href="mailto:info@izharfoster.com">info@izharfoster.com</a></li>
-        <li style="margin-top:14px;color:rgba(245,242,236,.5);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
+        <li style="margin-top:14px;color:rgba(245,242,236,.72);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
       </ul>
     </div>
   </div>
@@ -1251,8 +1251,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
 <script src="../js/tools/_shared.js" defer></script>
 <script src="../js/tools/cost-calculator.js?v=20260924" defer></script>
-<script src="../js/main.v2.js?v=20260924h" defer></script>
-<script src="/js/chat-widget.js?v=20260924" defer></script>
+<script src="../js/main.v2.js?v=20261215" defer></script>
 <script src="../js/track.js" defer></script>
 <script>
   document.getElementById('y').textContent = new Date().getFullYear();

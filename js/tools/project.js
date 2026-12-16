@@ -91,7 +91,7 @@
         <div style="font-size:.82rem; color:var(--muted); font-family:var(--font-mono);">${tool.name} · ${sys.summary || 'no summary'}</div>
       </div>
       <button type="button" class="btn btn-outline btn-sm" data-edit="${idx}">Edit</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-remove="${idx}" style="color:var(--t-warm);">Remove</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-remove="${idx}" style="color:var(--accent-text);">Remove</button>
     `;
     row.querySelector('[data-edit]').addEventListener('click', () => {
       // Open the tool with the saved hash AND mark this zone as the editing target

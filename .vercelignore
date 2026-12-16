@@ -54,3 +54,8 @@ _audit/
 
 # Internal SEO analyses
 SEO-ORGANIC-DROP-*.md
+SEO-COLD-STORAGE-*.md
+
+# Internal conversion audit and browser checks
+CONVERSION-REDESIGN-*.md
+scripts/check-conversion.cjs
