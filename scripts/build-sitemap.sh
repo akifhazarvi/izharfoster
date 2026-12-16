@@ -18,7 +18,9 @@ TODAY=$(date +%F)
 
 # Manifest: file_path|url_path
 # Order: core hubs → city pages → services → tools → projects → blog
-# Add new pages here; this is the single source of truth.
+# Order only. Pages missing from this list are appended automatically below, so a
+# new page can never drop out of the live sitemap. Do not hand-edit sitemap.xml:
+# every Vercel deploy overwrites it with this script's output.
 MANIFEST=(
   "index.html|/"
   "about.html|/about"
@@ -33,6 +35,8 @@ MANIFEST=(
 
   "cold-storage-lahore.html|/cold-storage-lahore"
   "cold-storage-karachi.html|/cold-storage-karachi"
+  "cold-storage-islamabad.html|/cold-storage-islamabad"
+  "cold-storage-near-me.html|/cold-storage-near-me"
 
   "services/cold-stores.html|/services/cold-stores"
   "services/pir-sandwich-panels.html|/services/pir-sandwich-panels"
@@ -47,6 +51,14 @@ MANIFEST=(
   "services/cold-storage-dairy.html|/services/cold-storage-dairy"
   "services/banana-ripening-rooms.html|/services/banana-ripening-rooms"
   "services/potato-onion-cold-storage.html|/services/potato-onion-cold-storage"
+  "services/walk-in-cold-rooms.html|/services/walk-in-cold-rooms"
+  "services/blast-freezers.html|/services/blast-freezers"
+  "services/industrial-refrigeration-ammonia-glycol.html|/services/industrial-refrigeration-ammonia-glycol"
+  "services/commercial-refrigeration-rack-systems.html|/services/commercial-refrigeration-rack-systems"
+  "services/cdu-refrigeration-systems.html|/services/cdu-refrigeration-systems"
+  "services/industrial-commercial-ca-stores.html|/services/industrial-commercial-ca-stores"
+  "services/marine-boat-cold-storage.html|/services/marine-boat-cold-storage"
+  "services/cold-storage-saudi-arabia.html|/services/cold-storage-saudi-arabia"
 
   "tools.html|/tools"
   "tools/cost-calculator.html|/tools/cost-calculator"
@@ -57,6 +69,10 @@ MANIFEST=(
   "tools/refrigerant-charge.html|/tools/refrigerant-charge"
   "tools/a2l-room-area.html|/tools/a2l-room-area"
   "tools/ca-atmosphere.html|/tools/ca-atmosphere"
+  "tools/panel-price.html|/tools/panel-price"
+  "tools/roi-payback.html|/tools/roi-payback"
+  "tools/walkin-builder.html|/tools/walkin-builder"
+  "tools/concept-wizard.html|/tools/concept-wizard"
 
   "projects/tccec-coca-cola-lahore.html|/projects/tccec-coca-cola-lahore"
   "projects/naubahar-bottling-gujranwala.html|/projects/naubahar-bottling-gujranwala"
@@ -84,10 +100,26 @@ MANIFEST=(
   "blog/green-refrigeration-energy-carbon-footprint.html|/blog/green-refrigeration-energy-carbon-footprint"
   "blog/prefabricated-structures-smart-construction-pakistan.html|/blog/prefabricated-structures-smart-construction-pakistan"
   "blog/insulated-industrial-doors-types-benefits-guide.html|/blog/insulated-industrial-doors-types-benefits-guide"
+  "blog/how-to-start-cold-storage-business-pakistan-cost-roi.html|/blog/how-to-start-cold-storage-business-pakistan-cost-roi"
+  "blog/cold-room-design-build-guide-pakistan.html|/blog/cold-room-design-build-guide-pakistan"
+  "blog/puf-vs-eps-vs-pir-sandwich-panels-pakistan.html|/blog/puf-vs-eps-vs-pir-sandwich-panels-pakistan"
+  "blog/refrigerated-truck-sizing-pakistan-zanotti-thermo-king.html|/blog/refrigerated-truck-sizing-pakistan-zanotti-thermo-king"
+  "blog/solar-cold-storage-fishing-boats-pakistan.html|/blog/solar-cold-storage-fishing-boats-pakistan"
+  "blog/stop-losing-your-catch-boat-cold-storage.html|/blog/stop-losing-your-catch-boat-cold-storage"
 
   "team/muhammad-anwar.html|/team/muhammad-anwar"
   "team/muhammad-musa.html|/team/muhammad-musa"
 )
+
+# Append any page not listed above (the noindex check in the loop still applies).
+LISTED=" "
+for entry in "${MANIFEST[@]}"; do LISTED="$LISTED${entry%|*} "; done
+for file in *.html services/*.html tools/*.html projects/*.html blog/*.html team/*.html; do
+  [ -f "$file" ] || continue
+  case "$file" in google*.html) continue ;; esac
+  case "$LISTED" in *" $file "*) continue ;; esac
+  MANIFEST+=("$file|/${file%.html}")
+done
 
 OUT=sitemap.xml
 COUNT=0
