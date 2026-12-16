@@ -20,6 +20,9 @@ Full analysis: [SEO-COLD-STORAGE-2026-12.md](SEO-COLD-STORAGE-2026-12.md). Pakis
 - [x] **`/services/cold-stores` deepened and live.** 2026 price table, 9 named projects by sector, a six-step build process, 12 FAQs (5 new or rewritten, copy and schema), lead time 6–24 weeks by size.
 - [x] **Build prices standardised on the cost guide** (owner confirmed 2026-12-15): chiller PKR 18,000–28,000, freezer 25,000–38,000, blast 35,000–55,000, pharma 28,000–42,000, CA 45,000–80,000 per m³, before civil works. Corrected in the business guide and the demand-rising blog. The business guide's payback table was also wrong (18.8 crore ÷ 1.6 crore a year is about 12 years, not 5–6); it is now 9.5 crore and about 6 years.
 - [x] `blog/puf-vs-eps-vs-pir-sandwich-panels-pakistan.html` project prices corrected to the cost guide too (owner OK 2026-12-15).
+- [x] Cost calculator FAQ #1 now gives the cost guide's rates and says why the calculator's own estimate is higher (owner OK 2026-12-15).
+- [ ] **The calculator prices stores well above the cost guide.** 1,000 m³ chiller: PKR 3.6–5.4 crore against about 2.4–3.4 crore with civil works. Main cause is refrigeration (PKR 2.08 crore for 60 kW, guide band 0.65–1.6 crore), set by `refrigeration_pkr_per_HP` in `js/tools/data-pricing.json`. Owner to confirm the real price per HP.
+- [ ] Calculator FAQ #2 says about 29% is added for engineering and margin; the tool adds 17%, then 18% margin (about 38% in total). Owner to decide the wording.
 - [ ] Rent: the guides say PKR 6–12 per kg per month chilled and a 4–6 year payback, but the business guide's model needs PKR 4 to reach about 6 years. At PKR 6 it pays back in about 3. Owner to confirm real rents.
 - [ ] **Owner:** Google reviews (21 vs KoldKraft's 100); two-week exact-negative test on cold storage cost terms.
 - [ ] Re-pull around 2027-01-12, or two weeks after the December core update finishes.
