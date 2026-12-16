@@ -1,10 +1,24 @@
 # Izhar Foster — Daily Task List
 
-**Last updated:** 2026-10-18
+**Last updated:** 2026-12-15
 **Score baseline:** 78/100 (ACTION-PLAN.md, 2026-05-02)
 **Canonical roadmap:** [GROWTH-PLAN.md](GROWTH-PLAN.md) | Resolved conflicts: [DECISIONS.md](DECISIONS.md)
 
 Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWTH-PLAN section it implements.
+
+---
+
+## 2026-12-15 — GP§6: cold storage ranking review; sitemap build fixed
+
+Full analysis: [SEO-COLD-STORAGE-2026-12.md](SEO-COLD-STORAGE-2026-12.md). Pakistan cold storage clicks 32 → 14 (28 days, peak vs now) on flat impressions. Live position is #4 for both "manufacturers" terms, behind KoldKraft and Kooltech, although our link profile is stronger than theirs.
+
+- [x] **Live sitemap was missing 20 pages.** `scripts/build-sitemap.sh` runs on every deploy and overwrote the hand-edited `sitemap.xml` from an old list. Pages added (61 → 81 URLs), and unlisted pages are now appended automatically. **Do not hand-edit `sitemap.xml`.**
+- [x] **`/services/cold-stores` says what it is again** (owner approved 2026-12-15). Title `Cold Store Manufacturers in Pakistan | Izhar Foster`, matching H1, description, OG title and `Service` schema; label changed from "Industrial & Commercial Refrigeration" to **"Industrial & Commercial Cold Stores"** in 85 places plus 4 inline links. After the 16 Aug rename, organic visits to the page had gone 13 → 0 while paid went 85 → 377. Reverses the naming decision recorded under 2026-08-16.
+- [x] Business guide had **zero internal links** at 1,050 impressions a month; now linked from 11 pages, including a card on the blog index.
+- [ ] Near-me page body links 2 → 8. The cost guide and the PUF vs EPS vs PIR guide also have no card on the blog index.
+- [ ] Deepen `/services/cold-stores`: price table, named projects, FAQs from Google's own questions.
+- [ ] **Owner:** Google reviews (21 vs KoldKraft's 100); two-week exact-negative test on cold storage cost terms.
+- [ ] Re-pull around 2027-01-12, or two weeks after the December core update finishes.
 
 ---
 
