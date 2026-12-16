@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.v2.css?v=20260924i">
-<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/style.v2.css?v=20261215blue">
+<link rel="stylesheet" href="css/system.css?v=20261215blue">
 <style>
   body { background: var(--paper); color: var(--ink); font-family: var(--font-body); }
   .sg-wrap { max-width: 1120px; margin: 0 auto; padding: 48px var(--gutter) 120px; }
@@ -33,7 +33,7 @@
   .sg-component a { display:inline-flex; min-height:44px; align-items:center; color:var(--brand-600); margin-top:12px; text-decoration:underline; }
   @media(max-width:720px) { .sg-component-grid { grid-template-columns:1fr; } }
 </style>
-<link rel="stylesheet" href="/css/refinement.css?v=20261215b">
+<link rel="stylesheet" href="/css/refinement.css?v=20261215blue">
 </head>
 <body>
 
@@ -51,18 +51,18 @@
 
   <p class="sg-title" style="margin-top:40px">Living design system · component layer on locked tokens</p>
   <h1 style="font-size:var(--fs-hero);line-height:var(--lh-tight);letter-spacing:var(--ls-hero);max-width:16ch">The design system, on one page.</h1>
-  <p class="sg-note" style="font-size:var(--fs-lead);margin-top:16px">Navy for structure, orange for primary actions, and readable text on every surface. Shared type, spacing and control rules connect the marketing pages, guides and engineering tools.</p>
+  <p class="sg-note" style="font-size:var(--fs-lead);margin-top:16px">Navy for structure, royal blue for primary actions, and readable text on every surface. Shared type, spacing and control rules connect the marketing pages, guides and engineering tools.</p>
 
   <section aria-labelledby="sg-actions">
     <h2 class="sg-h" id="sg-actions">Actions &amp; contrast</h2>
     <p class="sg-note">One primary action per decision. At least 44 px for compact controls; 48 px for forms and main buttons. Body copy uses a 17 px reading size. These examples use the live shared classes.</p>
     <div class="sg-demo-row"><a href="contact#quote" class="btn btn-primary">Get a project quote <span aria-hidden="true">→</span></a><a href="projects" class="btn btn-outline">See completed projects</a><button class="btn btn-primary" disabled>Unavailable</button></div>
     <div class="sg-swatches" style="margin-top:24px">
-      <div class="sg-sw"><div class="sg-contrast" style="background:#b9460b;color:white">Primary action · 5.32:1</div><div class="cap">#FFFFFF on #B9460B</div></div>
-      <div class="sg-sw"><div class="sg-contrast" style="background:#963808;color:white">Hover · 7.33:1</div><div class="cap">#FFFFFF on #963808</div></div>
-      <div class="sg-sw"><div class="sg-contrast" style="background:#ece7dc;color:#536276">Supporting text · 5.04:1</div><div class="cap">#536276 on #ECE7DC</div></div>
+      <div class="sg-sw"><div class="sg-contrast" style="background:#084595;color:white">Primary action · 9.15:1</div><div class="cap">#FFFFFF on #084595</div></div>
+      <div class="sg-sw"><div class="sg-contrast" style="background:#073a83;color:white">Hover · 10.81:1</div><div class="cap">#FFFFFF on #073a83</div></div>
+      <div class="sg-sw"><div class="sg-contrast" style="background:#eaf0f7;color:#536276">Supporting text · 5.42:1</div><div class="cap">#536276 on #eaf0f7</div></div>
       <div class="sg-sw"><div class="sg-contrast" style="background:#071b3a;color:#b8c7db">Dark surface · 9.97:1</div><div class="cap">#B8C7DB on #071B3A</div></div>
-      <div class="sg-sw"><div class="sg-contrast" style="background:#f5f2ec;color:#126579">Data text · 5.94:1</div><div class="cap">#126579 on #F5F2EC</div></div>
+      <div class="sg-sw"><div class="sg-contrast" style="background:#f5f8fc;color:#126579">Data text · 6.23:1</div><div class="cap">#126579 on #f5f8fc</div></div>
     </div>
   </section>
   <section aria-labelledby="sg-components">
@@ -92,14 +92,14 @@
 
   <!-- COLOR -->
   <h2 class="sg-h">Palette</h2>
-  <p class="sg-note"><strong>Brand blue (from the logo) is the primary color</strong> — hero grounds, headings, links, eyebrows. <strong>Ember is action-only</strong> — buttons and CTAs, nothing else. Paper is the ground.</p>
+  <p class="sg-note"><strong>Brand blue (from the logo) is the primary color</strong> — hero grounds, headings, links, eyebrows. <strong>Royal blue is used for primary actions</strong> — buttons and CTAs, nothing else. Paper is the ground.</p>
   <div class="sg-swatches">
     <div class="sg-sw"><div class="chip" style="background:var(--brand-500)"></div><div class="cap">--brand-500 · #084595 · LOGO</div></div>
     <div class="sg-sw"><div class="chip" style="background:var(--brand-700)"></div><div class="cap">--brand-700 · headings</div></div>
     <div class="sg-sw"><div class="chip" style="background:var(--brand-ink)"></div><div class="cap">--brand-ink · hero ground</div></div>
     <div class="sg-sw"><div class="chip" style="background:var(--brand-100)"></div><div class="cap">--brand-100 · tint</div></div>
-    <div class="sg-sw"><div class="chip" style="background:var(--action)"></div><div class="cap">--action · #B9460B · ACTION</div></div>
-    <div class="sg-sw"><div class="chip" style="background:var(--paper)"></div><div class="cap">--paper · #F5F2EC · ground</div></div>
+    <div class="sg-sw"><div class="chip" style="background:var(--action)"></div><div class="cap">--action · #084595 · ACTION</div></div>
+    <div class="sg-sw"><div class="chip" style="background:var(--paper)"></div><div class="cap">--paper · #f5f8fc · ground</div></div>
   </div>
 
   <!-- SPACING -->

@@ -1,3 +1,5 @@
+> **Brand update · 15 December 2026:** Orange is retired from the website UI at the owner’s direction. Use royal blue `#084595` for primary actions, `#073A83` for hover, deep navy `#071B3A` for structure, ice-blue surfaces `#F5F8FC` / `#EAF0F7`, and teal `#126579` for data on light surfaces. Dark-surface data uses `#7DD8E4`. The live implementation is `css/refinement.css`; see `styleguide.html` for examples and dimensions. Historical references to orange or ember below are superseded. Legacy token names remain as compatibility aliases with blue values.
+
 # Izhar Foster — Design System
 
 > **Remodel underway.** This design system remains the visual backbone, but the homepage and priority service pages are being restructured to lead with the cold-store funnel per [GROWTH-PLAN.md](GROWTH-PLAN.md) §13. The temperature rail, palette, and type scale below stay unchanged. What changes: block ordering, hero composition, trust band placement, calculator embeds, and visual demotion of off-strategy products.

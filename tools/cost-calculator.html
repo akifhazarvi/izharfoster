@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="../css/style.v2.css?v=20260924i">
+<link rel="stylesheet" href="../css/style.v2.css?v=20261215blue">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cold Store Cost Estimator — Izhar Foster","description":"Pakistan-tuned cold-store cost estimator for sales engineers and buyers. Produces rough cost estimates (±20% indicative band) — exact pricing varies by site survey, day-of component pricing, and customer-specific scope. Engineer validation required before any quote is issued. Combines refrigeration heat-load sizing with civil, panel, refrigeration, electrical, doors, controls, EPC uplift, and editable Izhar margin.","applicationCategory":"EngineeringApplication","operatingSystem":"Web","url":"https://izharfoster.com/tools/cost-calculator","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"creator":{"@type":"Organization","name":"Izhar Foster (Pvt) Limited","url":"https://izharfoster.com/"},"featureList":["Heat-load kW estimation","Pakistan city tariff database (LESCO, K-Electric, IESCO, MEPCO, FESCO, PESCO, QESCO, HESCO, SEPCO, GEPCO)","FireSafe PIR sandwich panel sizing 50–200 mm","Civil cost per site class (greenfield / inside-shed / multi-zone)","Refrigeration architecture choice (CDU / rack / NH3-glycol / NH3-DX)","Diesel vs Solar OPEX comparison","PEB vs RCC envelope economics","Cost per ton, cost per pallet, cost per m³","Inline-editable cost cells","Editable Izhar margin slider","Rough estimate output — engineer validation required"]}
@@ -390,7 +390,7 @@
   font-size: .66rem;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: rgba(245,242,236,.72);
+  color: rgba(245,248,252,.72);
   margin-bottom: 10px;
 }
 .cost-band-value {
@@ -405,15 +405,15 @@
 .cost-band-range {
   font-family: var(--font-mono);
   font-size: .78rem;
-  color: rgba(245,242,236,.72);
+  color: rgba(245,248,252,.72);
 }
 .cost-band-disclaimer {
   font-size: .75rem;
-  color: rgba(245,242,236,.38);
+  color: rgba(245,248,252,.38);
   font-style: italic;
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid rgba(245,242,236,.1);
+  border-top: 1px solid rgba(245,248,252,.1);
   line-height: 1.4;
 }
 
@@ -569,9 +569,9 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: rgba(240,168,0,.14);
-  color: #F0C86A;
-  border: 1px solid rgba(240,168,0,.35);
+  background: rgba(82,133,190,.14);
+  color: #a8d2ff;
+  border: 1px solid rgba(82,133,190,.35);
   padding: 6px 14px;
   border-radius: 999px;
   font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
@@ -586,7 +586,7 @@
 .badge-indicative::before {
   content: "";
   width: 6px; height: 6px; border-radius: 50%;
-  background: #F0A800; flex-shrink: 0;
+  background: #5285be; flex-shrink: 0;
 }
 
 .lead-cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
@@ -632,7 +632,7 @@ body[data-mode="detailed"] [data-mode-content="quick"] { display: none; }
 }
 </style>
 
-<link rel="stylesheet" href="/css/refinement.css?v=20261215b">
+<link rel="stylesheet" href="/css/refinement.css?v=20261215blue">
 </head>
 <body class="tool-page">
 <!-- Google Tag Manager (noscript) -->
@@ -674,7 +674,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Cold store cost estimator</h1>
       <p class="hero-tagline"><span class="badge-indicative">Rough estimate · exact cost will differ</span></p>
       <p class="lead">Sales-engineer tool for sizing and pricing cold-chain projects in Pakistan. Walk through four steps — project basics, envelope, refrigeration, results. <strong>Engineer validation required before any quote is issued to a customer.</strong></p>
-      <p style="background:rgba(240,168,0,.12); border-left:3px solid #F0A800; border-radius:0 var(--r-xs) var(--r-xs) 0; padding:12px 16px; margin-top:12px; font-size:.9rem; color:#ffe0a1; max-width:75ch"><strong>Rough estimate ±20%.</strong> Final pricing depends on site survey, refrigerant choice, component pricing on the day, and customer scope.</p>
+      <p style="background:rgba(82,133,190,.12); border-left:3px solid #5285be; border-radius:0 var(--r-xs) var(--r-xs) 0; padding:12px 16px; margin-top:12px; font-size:.9rem; color:#c5e0ff; max-width:75ch"><strong>Rough estimate ±20%.</strong> Final pricing depends on site survey, refrigerant choice, component pricing on the day, and customer scope.</p>
     </div>
     <aside class="aside">
       <span class="label">For internal use</span>
@@ -994,7 +994,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <tr><td>Controls / SCADA</td><td id="cb-controls">PKR —</td></tr>
               <tr style="font-weight:600; background:rgba(10,31,61,.04)"><td>Direct subtotal</td><td id="cb-direct">PKR —</td></tr>
               <tr><td>EPC uplift (engineering 4.5% + PM 3% + commissioning 2.5% + contingency 7%)</td><td id="cb-epc-pct">—</td></tr>
-              <tr style="background:#FFF8E1">
+              <tr style="background:#eef4fc">
                 <td>
                   <strong>Izhar margin</strong>
                   <div class="margin-editor">
@@ -1012,7 +1012,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <tr><td>High estimate (+20%)</td><td id="cb-high">PKR —</td></tr>
             </tfoot>
           </table>
-          <p style="font-size:.83rem; color:#664500; background:#FFF3CD; padding:12px 16px; border-radius:var(--r-md); margin-top:16px"><strong>Rough estimate.</strong> Final pricing depends on day-of refrigeration component pricing, current panel coil rates, civil scope refinement after a site survey, and customer-specific commercial terms.</p>
+          <p style="font-size:.83rem; color:#193f73; background:#eaf2fd; padding:12px 16px; border-radius:var(--r-md); margin-top:16px"><strong>Rough estimate.</strong> Final pricing depends on day-of refrigeration component pricing, current panel coil rates, civil scope refinement after a site survey, and customer-specific commercial terms.</p>
         </div>
 
         <div class="result-section" data-mode-content="detailed">
@@ -1123,12 +1123,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h4>Architecture choice</h4>
       <p>CDU / multi-DX rack / NH₃-glycol indirect / NH₃-DX. Each architecture has a different PKR-per-HP rate. We integrate Bitzer compressors, Heatcraft racks, LU-VE evaporators.</p>
     </div>
-    <div class="ind-cell" style="--dot:#E36A1E">
+    <div class="ind-cell" style="--dot:#084595">
       <span class="num">04</span><span class="temp-tag mono"><span class="dot"></span>Doors</span>
       <h4>Sized to room</h4>
       <p>Sliding insulated doors for chillers and cold stores; high-speed Hörmann-class doors for high-traffic 3PL docks; heated-frame blast freezer doors for sub-zero.</p>
     </div>
-    <div class="ind-cell" style="--dot:#F59E0B">
+    <div class="ind-cell" style="--dot:#3778b8">
       <span class="num">05</span><span class="temp-tag mono"><span class="dot"></span>Power</span>
       <h4>Diesel vs Solar</h4>
       <p>Per-city load-shed defaults, OGRA diesel rate, NEPRA-approved rooftop solar capex. We show OPEX both ways and compute solar payback in years.</p>
@@ -1179,7 +1179,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cta-banner">
   <div class="grid">
     <div>
-      <span class="eyebrow" style="color:rgba(245,242,236,.6)">Beyond the calculator</span>
+      <span class="eyebrow" style="color:rgba(245,248,252,.6)">Beyond the calculator</span>
       <h2>Need a precise quote for a real project? <em>24-hour</em> turnaround.</h2>
       <p>Coca-Cola, Pepsi, Nestlé, Engro, K&amp;N's, Pakistan Army, USAID and 2,100+ other Pakistani cold-chain installations trust Izhar Foster. Share your project, get a sized concept and indicative budget within one working day.</p>
     </div>
@@ -1203,7 +1203,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div>
       <div class="footer-brand-name">Izhar&nbsp;Foster</div>
       <p>Cold-chain division of Izhar Group. Engineered cold across the temperature spectrum — for Pakistan's food, medicine, and harvests.</p>
-      <p class="mono" style="font-size:.78rem;color:rgba(245,242,236,.72);letter-spacing:.06em">A division of <a href="../about">Izhar Group</a> · 12 engineering companies</p>
+      <p class="mono" style="font-size:.78rem;color:rgba(245,248,252,.72);letter-spacing:.06em">A division of <a href="../about">Izhar Group</a> · 12 engineering companies</p>
     </div>
     <div>
       <h4>Products</h4>
@@ -1237,7 +1237,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li class="mono"><a href="tel:+923004842467">+92 300 4842467 · Sales</a></li>
         <li class="mono"><a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com">+92 321 5383544 · WhatsApp</a></li>
         <li class="mono"><a href="mailto:info@izharfoster.com">info@izharfoster.com</a></li>
-        <li style="margin-top:14px;color:rgba(245,242,236,.72);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
+        <li style="margin-top:14px;color:rgba(245,248,252,.72);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
       </ul>
     </div>
   </div>
@@ -1249,7 +1249,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </div></div>
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-<script src="../js/tools/_shared.js" defer></script>
+<script src="../js/tools/_shared.js?v=20261215blue" defer></script>
 <script src="../js/tools/cost-calculator.js?v=20260924" defer></script>
 <script src="../js/main.v2.js?v=20261215" defer></script>
 <script src="../js/track.js" defer></script>

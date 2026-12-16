@@ -60,4 +60,5 @@ for(const width of [390,1440]) {
 }
 fs.writeFileSync('_audit/components-2026-12-15/states.json',JSON.stringify(results,null,2));
 await browser.close();
+if(results.some(r=>r.overflow || (r.violations && r.violations.length))) process.exitCode=1;
 })();

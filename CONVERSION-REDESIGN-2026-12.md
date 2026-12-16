@@ -2,6 +2,8 @@
 
 Implemented locally across 85 HTML pages. This is a shared design and enquiry-flow redesign, with deeper homepage and contact-page changes. Existing uncommitted SEO work was retained. Nothing was deployed and no real enquiry was submitted.
 
+See `COMPONENT-AUDIT-2026-12.md` for the subsequent colour, contrast, dimension, blog and tool review. The current primary colour is the existing royal blue; orange UI accents have been retired.
+
 ## Findings and changes
 
 | Finding | Implemented change | Intended outcome |
@@ -27,7 +29,7 @@ Implemented locally across 85 HTML pages. This is a shared design and enquiry-fl
 
 ## Performance evidence and limits
 
-The shared main script plus the formerly loaded chat widget totalled 81,574 uncompressed bytes. The revised main script is approximately 43 KB and the chat-widget request has been removed from all 85 pages: about **38 KB less shared JavaScript per page before compression**. The new shared design stylesheet adds approximately 10 KB, cached across pages. The existing large base stylesheet remains; this is not a full stylesheet rewrite.
+The shared main script plus the formerly loaded chat widget totalled 81,574 uncompressed bytes. The revised main script is approximately 43 KB and the chat-widget request has been removed from all 85 pages: about **38 KB less shared JavaScript per page before compression**. The shared design stylesheet, including the subsequent component and brand-blue refinements, adds approximately 19 KB, cached across pages. The existing large base stylesheet remains; this is not a full stylesheet rewrite.
 
 These are source-byte improvements, not measured production LCP/INP/CLS gains. External fonts, analytics, production hosting and the real lead backend were blocked or mocked during local verification. After deployment, compare mobile field performance and qualified lead rates using comparable traffic cohorts.
 

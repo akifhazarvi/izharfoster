@@ -13,13 +13,13 @@
 const IzharViz = (() => {
   // Brand tokens (sync with css/style.css :root)
   const COLOR = {
-    paper:   [0.96, 0.95, 0.92],   // --paper      #F5F2EC
-    paper2:  [0.93, 0.91, 0.86],   // --paper-2    #ECE7DC
-    paper3:  [0.88, 0.86, 0.80],   // --paper-3    #E2DCCC
+    paper:   [0.96, 0.95, 0.92],   // --paper      #f5f8fc
+    paper2:  [0.93, 0.91, 0.86],   // --paper-2    #eaf0f7
+    paper3:  [0.88, 0.86, 0.80],   // --paper-3    #dde6f1
     ink:     [0.05, 0.06, 0.07],   // --ink        #0E0F11
     cold:    [0.04, 0.12, 0.24],   // --t-cold     #0A1F3D
     mid:     [0.31, 0.76, 0.85],   // --t-mid      #4FC3D9
-    warm:    [0.89, 0.42, 0.12],   // --t-warm     #E36A1E
+    warm:    [0.89, 0.42, 0.12],   // --t-warm     #084595
   };
 
   let viewer = null;          // <model-viewer> element

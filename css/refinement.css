@@ -1,5 +1,5 @@
 /* Shared conversion design, December 2026. Loaded after page styles. */
-:root { --action: #b9460b; --action-hover: #963808; --reading: 66ch; }
+:root { --action: var(--brand-500); --action-hover: var(--brand-600); --reading: 66ch; }
 html { scroll-padding-top: 112px; }
 :focus-visible { outline: 3px solid #1686bb; outline-offset: 4px; }
 .skip-link { position: fixed; left: 16px; top: -100px; z-index: 20000; padding: 14px 22px; background: var(--brand-ink); color: white; border-radius: 8px; }
@@ -35,7 +35,7 @@ p { text-wrap: pretty; }
 .hp-hero-note::before { animation: none; background: #78c7aa; }
 .hp-hero .hp-hero-ctas { gap: 12px; }
 .hp-hero .hp-hero-cta-secondary { display: inline-flex; }
-.project-paths { padding: 48px var(--gutter); border-bottom: 1px solid var(--line); background: #f8f6f1; }
+.project-paths { padding: 48px var(--gutter); border-bottom: 1px solid var(--line); background: #f7f9fc; }
 .project-paths-intro { max-width: 1320px; margin-inline: auto; margin-bottom: 26px; }
 .project-paths h2 { font-size: clamp(1.65rem, 2.5vw, 2.3rem); letter-spacing: -.035em; margin: 10px 0; }
 .project-paths-intro p { color: var(--ink-2); }
@@ -136,8 +136,8 @@ p { text-wrap: pretty; }
 @media (max-width: 360px) { .nav-cta .btn.btn-primary { font-size: .68rem; padding-inline: 8px; } }
 
 /* Component audit: surface-aware text, controls, directories and reading views. */
-:root { --muted: #536276; --accent-text: #a83c08; --signal-text: #126579; --control-border: #7f8c9d; }
-:is(.hp-hero,.page-hero,.ifx-hero,.cta-banner,.site-footer,.cost-band,.dl-card-feature,.inline-cta,.cred-band,.roi-capex) { --muted: #b8c7db; --accent-text: #ffb17c; --signal-text: #7dd8e4; }
+:root { --muted: #536276; --accent-text: #073a83; --signal-text: #126579; --control-border: #7f8c9d; }
+:is(.hp-hero,.page-hero,.ifx-hero,.cta-banner,.site-footer,.cost-band,.dl-card-feature,.inline-cta,.cred-band,.roi-capex) { --muted: #b8c7db; --accent-text: #a8d2ff; --signal-text: #7dd8e4; }
 .site-footer .footer-grid h4, .site-footer .footer-bottom { color: #b8c7db; }
 .site-footer .footer-bottom a { color: inherit; }
 .post-meta, .ifx-hero__meta, .breadcrumb, .ifx-hero__crumb { color: var(--muted); }
@@ -151,7 +151,7 @@ body .cm-stat-u { color: #536276; }
 body .roi-result-card.roi-payback { background: #123d48; border-color: #123d48; }
 body .roi-result-card.roi-payback :is(.roi-result-label,.roi-sub,.roi-unit) { color: #e4f2f4; }
 body .roi-currency-switch button.is-active { background: var(--action); color: white; }
-body .roi-caveat, body .roi-caveat strong { color: #765000; }
+body .roi-caveat, body .roi-caveat strong { color: #193f73; }
 body .cost-band-eyebrow, body #result-summary { color: #c4cfdd; }
 .csg-chip .mono, .csg-unit.mono { opacity: 1; }
 .dl-card-feature p { color: #c4cfdd; }
@@ -224,7 +224,7 @@ body .roi-currency-tabs button.is-active { background: var(--action); }
 .tool-page button { min-width: 44px; min-height: 44px; }
 .tool-page .calc-breakdown-head .calc-eyebrow { color: #536276 !important; }
 @media (max-width: 720px) {
-  .calc-titlebar, .calc-result-head { --muted: #b8c7db; --accent-text: #ffb17c; --signal-text: #7dd8e4; }
+  .calc-titlebar, .calc-result-head { --muted: #b8c7db; --accent-text: #a8d2ff; --signal-text: #7dd8e4; }
 }
 .cert-card-scope { color: var(--signal-text); }
 .prose a.ifx-btn:not(.ifx-btn--ghost) { color: white; text-decoration: none; }
@@ -239,7 +239,12 @@ body .temp-strip .temp-strip-marks span, body .temp-strip .temp-strip-marks span
   body .temp-strip .temp-strip-mark { color: #c7d4e6 !important; opacity: 1; }
   body .temp-strip .temp-strip-mark.is-live { color: white !important; font-weight: 700; }
 }
-.tool-page button:disabled { opacity: 1; color: #536276; background: #e4e8ee; border-color: #9aa7b7; cursor: not-allowed; }
+.tool-page button:disabled { opacity: 1; color: #536276; background: #e4ebf4; border-color: #9aa7b7; cursor: not-allowed; }
 body .btn:focus-visible, body .ifx-btn:focus-visible { outline: 3px solid #1686bb; outline-offset: 4px; }
-/* The final action colour wins over legacy hero-specific button rules. */
+/* Primary actions use the logo blue across legacy and current components. */
 body .btn.btn-primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
+/* Blue on navy needs a visible boundary as well as high-contrast button text. */
+:is(.hp-hero,.page-hero,.ifx-hero,.cta-banner) .btn.btn-primary { border: 1px solid #9ab7e0; }
+
+.tool-page .calc-compare-head .calc-eyebrow { color: #536276 !important; }
+@media (min-width: 1101px) { #planning .tools-grid, #design .tools-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
