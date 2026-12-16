@@ -273,7 +273,7 @@
     } else if (cuRecommendation) {
       els.recommended.textContent = `${cuRecommendation.profileName} · ${cuRecommendation.tierLabel}`;
       els.recommended.style.color = 'var(--ink)';
-      els.recommendedExplain.innerHTML = `Class-typical fit for ${Q_evap} kW · ${app}. <button id="auto-pick-cu" class="btn-ghost" style="font-family:var(--font-mono);font-size:.78rem;color:var(--t-warm);padding:0;border:0;background:none;cursor:pointer;">Use this →</button>`;
+      els.recommendedExplain.innerHTML = `Class-typical fit for ${Q_evap} kW · ${app}. <button id="auto-pick-cu" class="btn-ghost" style="font-family:var(--font-mono);font-size:.78rem;color:var(--accent-text);padding:0;border:0;background:none;cursor:pointer;">Use this →</button>`;
       const apb = document.getElementById('auto-pick-cu');
       if (apb) apb.onclick = () => {
         condensingUnit = cuRecommendation;
@@ -374,8 +374,8 @@
     lastBig = Q_evap_servable;
     els.big.textContent = fmt(Q_evap_servable, 1) + ' kW';
     els.sub.innerHTML = ok
-      ? `<span style="color:var(--t-mid);">✓ Sufficient — ${fmt(headroomPct, 0)}% headroom over your ${Q_actual} kW load</span>`
-      : `<span style="color:var(--t-warm);">⚠ Undersized by ${fmt(-headroomPct, 0)}% — needs a larger unit</span>`;
+      ? `<span style="color:var(--signal-text);">✓ Sufficient — ${fmt(headroomPct, 0)}% headroom over your ${Q_actual} kW load</span>`
+      : `<span style="color:var(--accent-text);">⚠ Undersized by ${fmt(-headroomPct, 0)}% — needs a larger unit</span>`;
 
     els.qcond.textContent = fmt(Q_derated, 1) + ' kW';
     els.qcondExplain.textContent = `Nominal ${fmt(Q_nominal, 1)} kW × ${(ambientDerate * 100).toFixed(0)}% ambient derate (${ambient}°C vs 35°C ref)`;
@@ -383,7 +383,7 @@
     els.thr.textContent = thr.toFixed(2);
     els.thrExplain.textContent = `${ref.name} ${app}, COP ${cop}`;
     els.recommended.innerHTML = ok ? `✓ Pass · ${fmt(headroomPct, 0)}% headroom` : `⚠ Fail · undersized by ${fmt(-headroomPct, 0)}%`;
-    els.recommended.style.color = ok ? 'var(--t-mid)' : 'var(--t-warm)';
+    els.recommended.style.color = ok ? 'var(--signal-text)' : 'var(--accent-text)';
     els.recommendedExplain.textContent = ok
       ? `Unit can serve ${fmt(Q_evap_servable, 1)} kW at site ambient ${ambient}°C (you need ${Q_actual} kW).`
       : `Unit can only serve ${fmt(Q_evap_servable, 1)} kW at site ambient ${ambient}°C — you need ${Q_actual} kW. Consider larger model, evaporative condensing, or staging.`;

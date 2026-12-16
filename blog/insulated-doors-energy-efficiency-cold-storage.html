@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="../css/style.v2.css?v=20260924i">
+<link rel="stylesheet" href="../css/style.v2.css?v=20261215blue">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,8 +125,9 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/refinement.css?v=20261215blue">
 </head>
-<body>
+<body class="article-page">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBNZLVC7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -143,19 +144,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header"><div class="nav">
       <a href="/" class="brand" aria-label="Izhar Foster home"><img src="../images/logo.svg" alt="Izhar Foster" class="brand-logo"></a>
       <ul class="nav-center" id="nav">
-        <li><a href="/">Home</a></li>
         <li><a href="../solutions">Products</a></li>
         <li><a href="../projects">Projects</a></li>
         <li><a href="../tools">Tools</a></li>
-        <li><a href="../about">Story</a></li>
-        <li><a href="../clients">Clients</a></li>
-        <li><a href="../blog" class="active">Blog</a></li>
+        <li><a href="../about">About</a></li>
+        <li><a href="../blog" class="active">Guides</a></li>
         <li><a href="../contact">Contact</a></li>
       </ul>
       <div class="nav-cta">
         <a href="tel:+924235383543" class="nav-phone"><span class="live"></span>+92 42 3538 3543</a>
           <a href="tel:+923004842467" class="nav-phone nav-phone-alt"><span class="live"></span>+92 300 4842467</a>
-        <a href="../contact#quote" class="btn btn-primary btn-sm">Request quote <span class="arr">→</span></a>
+        <a href="/contact#quote" class="btn btn-primary btn-sm">Get a project quote <span class="arr" aria-hidden="true">→</span></a>
         <button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div></header>
@@ -172,9 +171,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="section" data-temp="0">
   <div class="post-content">
+<details class="article-toc"><summary>In this guide</summary><nav aria-label="Article contents"><ol><li><a href="#guide-1">How door losses actually accumulate</a></li><li><a href="#guide-2">The five-year economics for a 1,000 m³ freezer</a></li><li><a href="#guide-3">Where retrofit beats new-build</a></li><li><a href="#guide-4">Frequently asked questions</a></li><li><a href="#guide-5">Quantifying the door load: a Pakistan blast-freezer worked example</a></li></ol></nav></details>
+
 <p>Most facility managers we meet can quote their refrigeration system's nominal energy draw to the kilowatt — and have no idea what their door losses are costing them per year. That blind spot is expensive. On a typical 1,000 m³ Pakistani freezer running PKR 45/kWh tariffs, the gap between a well-specified <a href="../services/insulated-doors">insulated door package</a> and a marginal one routinely works out to <strong>PKR 800,000–1,400,000 per year</strong> in avoidable electricity. Over a 25-year facility life, that's the second compressor you didn't need to buy. To estimate door losses for your specific facility, our <a href="../tools/load-calculator">cold-storage heat load calculator</a> models infiltration explicitly as one of its five components per ASHRAE Handbook Ch. 24.</p>
 
-<h2>How door losses actually accumulate</h2>
+<h2 id="guide-1">How door losses actually accumulate</h2>
 <p>There are five physical pathways through which a poorly-specified door bleeds energy, and they compound rather than add:</p>
 <ol>
   <li><strong>Air infiltration during operation.</strong> Every door cycle exchanges roughly 0.5–1.5 m³ of warm humid air for cold dry air, depending on opening size and dwell time. Slow doors hold open longer; fast doors don't.</li>
@@ -184,7 +185,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <li><strong>Defrost overhead.</strong> All of the moisture migrating through the door pathway eventually accumulates on evaporator coils, demanding additional defrost cycles. Each defrost dumps heat into the room and costs compressor energy to re-extract.</li>
 </ol>
 
-<h2>The five-year economics for a 1,000 m³ freezer</h2>
+<h2 id="guide-2">The five-year economics for a 1,000 m³ freezer</h2>
 <p>To put a number on it, here is a side-by-side calculation we've used on Pakistani retrofit projects (PKR 45/kWh, ~14,000 hours/year compressor runtime, 30-cycle/hour forklift access):</p>
 <table style="width:100%;border-collapse:collapse;margin:24px 0;font-size:.92rem">
   <thead style="background:rgba(0,0,0,.04)"><tr><th style="text-align:left;padding:8px;border-bottom:2px solid var(--ink-2)">Door specification</th><th style="text-align:right;padding:8px;border-bottom:2px solid var(--ink-2)">Annual loss (kWh)</th><th style="text-align:right;padding:8px;border-bottom:2px solid var(--ink-2)">Annual cost (PKR)</th><th style="text-align:right;padding:8px;border-bottom:2px solid var(--ink-2)">5-year cost</th></tr></thead>
@@ -196,10 +197,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </table>
 <p>Capital cost differential between row 1 and row 3 is typically PKR 1.5–2.0 million. <strong>Payback against the worst-case baseline lands at 14–18 months</strong> — and from there it's pure savings.</p>
 
-<h2>Where retrofit beats new-build</h2>
+<h2 id="guide-3">Where retrofit beats new-build</h2>
 <p>If you operate a facility built before 2015, there is a high probability that your insulated doors are due for upgrade — and it's almost always more cost-effective than re-engineering the refrigeration plant to compensate. The retrofit workflow is well-understood: site survey to verify opening dimensions and operating cycle, off-site door manufacture (3–4 weeks), then a single-shift planned shutdown for installation. We've replaced doors on operating Nestlé, K&N's, and Engro sites with under 12-hour facility downtime per opening. For a fuller treatment of door types, applications, and selection criteria across Pakistan's food and pharma cold chain, see our <a href="insulated-industrial-doors-types-benefits-guide">insulated industrial doors guide</a>.</p>
 
-<h2>Frequently asked questions</h2>
+<h2 id="guide-4">Frequently asked questions</h2>
 
 <h3>How much can a single insulated-door upgrade reduce my facility's annual energy bill?</h3>
 <p>Crop-specific and depending on existing door condition, but a typical 1,000 m³ freezer with a worn or under-specified door sees 8–15% of total refrigeration energy go through the door pathway. Properly upgrading typically recovers 60–80% of that loss.</p>
@@ -216,13 +217,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <h3>Are heated frames really necessary below −20 °C?</h3>
 <p>Yes — and the cost of retrofitting heated frames after a facility is built is dramatically higher than specifying them at design time. We default to heated frames on every door specification at −20 °C and below.</p>
 
-<h2>Quantifying the door load: a Pakistan blast-freezer worked example</h2>
+<h2 id="guide-5">Quantifying the door load: a Pakistan blast-freezer worked example</h2>
 
 <p>To make the economics concrete: consider a −30 °C blast-freezer cell in Lahore, 10 m × 6 m floor area, 4 m clear height. Ambient outside: 38 °C DB (ASHRAE 0.4 % design for Lahore with +2 K uplift). The single loading door is 1.2 m wide × 2.5 m tall, rated at 24 open cycles per day — typical for a busy blast-freezer dock taking product from a hot-fill production line.</p>
 
 <p>Using the ASHRAE Refrigeration Handbook Chapter 24 Gosney–Olama method with the buoyancy correction factor F<sub>m</sub> = 1.55 for ≤ −30 °C (the ASHRAE empirical value) and a strip-curtain protection factor F<sub>protection</sub> = 0.10 (90 % infiltration reduction when the strip curtain is intact and correctly cut), the infiltration load component from the door alone is approximately:</p>
 
-<p style="font-family:var(--mono);background:var(--bg-soft,#f5f2ec);border-radius:6px;padding:.75rem 1rem;font-size:.88rem;margin:1rem 0;">
+<p style="font-family:var(--mono);background:var(--bg-soft,#f5f8fc);border-radius:6px;padding:.75rem 1rem;font-size:.88rem;margin:1rem 0;">
   Strip-curtain in good condition: ~2.4 kW infiltration load<br>
   Worn/removed strip curtain: ~24 kW infiltration load<br>
   Difference: 21.6 kW — on a cell whose total design load may be 35–40 kW
@@ -239,8 +240,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="cta-banner">
       <div class="grid">
         <div>
-          <span class="eyebrow" style="color:rgba(245,242,236,.6)">Get in touch</span>
-          <h2>Tell us your product and your temperature — we'll quote it in <em>24 hours</em>.</h2>
+          <span class="eyebrow" style="color:rgba(245,248,252,.6)">Get in touch</span>
+          <h2>Tell us your product and your temperature — we'll help you <em>plan the next step</em>.</h2>
           <p>Share capacity, temperature, and location. Our engineers come back with a sized concept design and indicative budget — no pressure, no obligation.</p>
         </div>
         <div class="btns">
@@ -255,7 +256,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <div class="footer-brand-name">Izhar&nbsp;Foster</div>
           <p>Cold-chain division of Izhar Group. Engineered cold across the temperature spectrum — for Pakistan's food, medicine, and harvests.</p>
-          <p class="mono" style="font-size:.78rem;color:rgba(245,242,236,.4);letter-spacing:.06em">A division of <a href="../about">Izhar Group</a> · 12 engineering companies</p>
+          <p class="mono" style="font-size:.78rem;color:rgba(245,248,252,.72);letter-spacing:.06em">A division of <a href="../about">Izhar Group</a> · 12 engineering companies</p>
         </div>
         <div>
           <h4>Products</h4>
@@ -292,7 +293,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li class="mono"><a href="tel:+923004842467">+92 300 4842467 · Sales</a></li>
             <li class="mono"><a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com">+92 321 5383544 · WhatsApp</a></li>
             <li class="mono"><a href="mailto:info@izharfoster.com">info@izharfoster.com</a></li>
-            <li style="margin-top:14px;color:rgba(245,242,236,.5);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
+            <li style="margin-top:14px;color:rgba(245,248,252,.72);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
           </ul>
         </div>
       </div>
@@ -304,8 +305,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </div></div>
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-<script src="../js/main.v2.js?v=20260924h" defer></script>
-<script src="/js/chat-widget.js?v=20260924" defer></script>
-<script src="../js/track.js" defer></script>
+<script src="../js/main.v2.js?v=20261215flows" defer></script>
+<script src="../js/track.js?v=20261215flows" defer></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body></html>

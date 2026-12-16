@@ -37,6 +37,16 @@
     if (raw) project = JSON.parse(raw);
   } catch (e) {}
 
+  window.IzharProjectBrief = function () {
+    const lines = ['Project quote request'];
+    ['proj-name', 'proj-site', 'proj-customer'].forEach(id => {
+      const value = $(id).value.trim();
+      if (value) lines.push(({ 'proj-name':'Project', 'proj-site':'Site', 'proj-customer':'Customer' })[id] + ': ' + value);
+    });
+    (project.systems || []).forEach((system, index) => lines.push('System ' + (index + 1) + ': ' + (system.title || system.tool || '') + ' — ' + (system.summary || '')));
+    return lines.join('\n');
+  };
+
   function persist() {
     project.updatedAt = new Date().toISOString();
     try { localStorage.setItem(KEY, JSON.stringify(project)); } catch (e) {}
@@ -91,7 +101,7 @@
         <div style="font-size:.82rem; color:var(--muted); font-family:var(--font-mono);">${tool.name} · ${sys.summary || 'no summary'}</div>
       </div>
       <button type="button" class="btn btn-outline btn-sm" data-edit="${idx}">Edit</button>
-      <button type="button" class="btn btn-ghost btn-sm" data-remove="${idx}" style="color:var(--t-warm);">Remove</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-remove="${idx}" style="color:var(--accent-text);">Remove</button>
     `;
     row.querySelector('[data-edit]').addEventListener('click', () => {
       // Open the tool with the saved hash AND mark this zone as the editing target

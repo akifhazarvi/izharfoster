@@ -294,10 +294,10 @@
     pathPos += ' L' + xFor(120) + ',' + yFor(Math.max(0, minCash)) + ' Z';
 
     // line
-    var line = el('path', { d: 'M' + r.months.map(function(p){return xFor(p.m) + ',' + yFor(p.cash);}).join(' L'), fill: 'none', stroke: '#E36A1E', 'stroke-width': '2.5' });
+    var line = el('path', { d: 'M' + r.months.map(function(p){return xFor(p.m) + ',' + yFor(p.cash);}).join(' L'), fill: 'none', stroke: '#084595', 'stroke-width': '2.5' });
 
     // area
-    var area = el('path', { d: pathPos, fill: 'rgba(227,106,30,.12)' });
+    var area = el('path', { d: pathPos, fill: 'rgba(8,69,149,.12)' });
 
     svg.appendChild(area);
     svg.appendChild(line);
@@ -309,7 +309,7 @@
       marker.appendChild(el('line', { x1: px, y1: PAD_T, x2: px, y2: H - PAD_B, stroke: '#0A1F3D', 'stroke-width': '1.5', 'stroke-dasharray': '4 3' }));
       var labelBg = el('rect', { x: px + 4, y: PAD_T + 4, width: '110', height: '24', rx: '4', fill: '#0A1F3D' });
       marker.appendChild(labelBg);
-      marker.appendChild(el('text', { x: px + 10, y: PAD_T + 20, 'font-size': '11', 'font-weight': '600', 'font-family': "var(--font-mono,'JetBrains Mono',ui-monospace,monospace)", fill: '#F5F2EC' }, 'Payback: ' + fmtMonths(r.paybackMonths) + ' mo'));
+      marker.appendChild(el('text', { x: px + 10, y: PAD_T + 20, 'font-size': '11', 'font-weight': '600', 'font-family': "var(--font-mono,'JetBrains Mono',ui-monospace,monospace)", fill: '#f5f8fc' }, 'Payback: ' + fmtMonths(r.paybackMonths) + ' mo'));
       svg.appendChild(marker);
     }
   }
@@ -353,9 +353,11 @@
     // double-firing if updateWhatsApp() is called multiple times (it is, on
     // every input change). Bound on first call only; subsequent calls just
     // refresh the href.
+    a._roiResult = r;
     if (!a.dataset.tracked){
       a.dataset.tracked = '1';
       a.addEventListener('click', function(){
+        var r = a._roiResult;
         track('roi_whatsapp_click', {
           commodity: r.comm.id,
           city: state.cityId,

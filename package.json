@@ -2,14 +2,18 @@
   "name": "izharfoster-com",
   "version": "1.0.0",
   "private": true,
-  "description": "Izhar Foster (Pvt) Limited — cold-chain division of Izhar Group. Static marketing site + 5-tool engineering calculator suite. Pure HTML/CSS/JS, no framework, no build step.",
+  "description": "Izhar Foster (Pvt) Limited \u2014 cold-chain division of Izhar Group. Static marketing site + 5-tool engineering calculator suite. Pure HTML/CSS/JS, no framework, no build step.",
   "homepage": "https://izharfoster.com",
   "scripts": {
     "dev": "python3 -m http.server 8090",
     "start": "python3 -m http.server 8090",
     "preview": "python3 -m http.server 8090",
     "build:sitemap": "bash scripts/build-sitemap.sh",
-    "vercel-build": "bash scripts/build-sitemap.sh"
+    "vercel-build": "bash scripts/build-sitemap.sh",
+    "test:conversion": "node scripts/check-conversion.cjs",
+    "test:components": "ALL_PAGES=1 node scripts/audit-components.cjs",
+    "test:component-states": "node scripts/check-component-states.cjs",
+    "test:lead-flows": "node scripts/check-lead-flows.cjs"
   },
   "engines": {
     "node": ">=18"

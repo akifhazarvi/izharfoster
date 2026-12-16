@@ -78,20 +78,23 @@ const Izhar = (() => {
   // ---------- CTA helpers ----------
   // Build a quote URL with form state pre-filled
   function quoteUrl(toolName, summary) {
-    const url = new URL('../contact.html', location.href);
-    url.searchParams.set('tool', toolName);
-    url.searchParams.set('summary', summary.slice(0, 500));
-    return url.toString();
+    if (window.IzharQuoteUrl) return window.IzharQuoteUrl(toolName, summary);
+    const url = new URL('/contact', location.origin);
+    url.searchParams.set('tool', toolName); url.hash = 'quote';
+    summary = String(summary || '').slice(0, 3000);
+    try { sessionStorage.setItem('izhar_quote_brief_v1:' + toolName, JSON.stringify({summary, time:Date.now()})); }
+    catch (_) { url.hash = 'quote&summary=' + encodeURIComponent(summary); }
+    return url.href;
   }
   function whatsappUrl(message) {
     // Two sales lines share the WhatsApp load — see waRouting() in js/main.v2.js.
     const phone = (window.IzharWA && window.IzharWA.number()) || '923215383544';
-    const tagged = `${message}\n\n— Sent via izharfoster.com (${location.href})`;
+    const tagged = `${message}\n\n— Sent via izharfoster.com (${location.origin + location.pathname})`;
     return `https://wa.me/${phone}?text=${encodeURIComponent(tagged)}`;
   }
   function mailtoUrl(toolName, summary, body) {
     const subject = `[Izhar Tool · ${toolName}] ${summary.slice(0, 80)}`;
-    const fullBody = `Hello Izhar Foster engineering team,\n\n${body || summary}\n\n— Sent from ${location.href}`;
+    const fullBody = `Hello Izhar Foster engineering team,\n\n${body || summary}\n\n— Sent from ${location.origin + location.pathname}`;
     return `mailto:info@izharfoster.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
   }
   function copyShareLink() {
@@ -186,25 +189,25 @@ const Izhar = (() => {
 @page { size: A4; margin: 18mm 16mm; }
 * { box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif; color: #0A1F3D; line-height: 1.5; margin: 0; padding: 0; font-size: 11pt; }
-.rep-head { border-bottom: 3px solid #E36A1E; padding-bottom: 12px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; }
+.rep-head { border-bottom: 3px solid #084595; padding-bottom: 12px; margin-bottom: 22px; display: flex; justify-content: space-between; align-items: flex-end; }
 .rep-brand { font-size: 22pt; font-weight: 700; letter-spacing: -.02em; color: #0A1F3D; }
-.rep-tag { font-size: 8.5pt; color: #4FC3D9; letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; font-weight: 600; }
+.rep-tag { font-size: 8.5pt; color:var(--signal-text); letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; font-weight: 600; }
 .rep-meta { font-size: 9pt; color: #555; text-align: right; line-height: 1.55; font-family: 'JetBrains Mono', ui-monospace, monospace; }
 .rep-title { font-size: 16pt; font-weight: 600; margin: 18px 0 6px; }
-.rep-eyebrow { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: #E36A1E; font-weight: 600; }
+.rep-eyebrow { font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color:var(--accent-text); font-weight: 600; }
 .rep-project { font-size: 10pt; color: #444; margin: 0 0 24px; }
 .rep-section { margin-bottom: 18px; page-break-inside: avoid; }
 .rep-section h2 { font-size: 11pt; font-weight: 600; color: #0A1F3D; border-bottom: 1px solid #ddd; padding-bottom: 4px; margin: 0 0 10px; }
 .rep-kv { width: 100%; border-collapse: collapse; font-size: 10pt; }
 .rep-kv th { text-align: left; font-weight: 500; color: #555; padding: 5px 12px 5px 0; width: 38%; vertical-align: top; }
 .rep-kv td { padding: 5px 0; font-family: 'JetBrains Mono', ui-monospace, monospace; color: #0A1F3D; vertical-align: top; }
-.rep-math pre { background: #F5F2EC; padding: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5pt; white-space: pre-wrap; line-height: 1.4; border-left: 3px solid #4FC3D9; margin: 0; }
+.rep-math pre { background: #f5f8fc; padding: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 8.5pt; white-space: pre-wrap; line-height: 1.4; border-left: 3px solid #4FC3D9; margin: 0; }
 .rep-sources ul { padding-left: 18px; font-size: 9pt; color: #555; }
 .rep-sources li { margin-bottom: 4px; }
 .rep-footer { border-top: 1px solid #ddd; margin-top: 30px; padding-top: 12px; font-size: 8pt; color: #777; display: flex; justify-content: space-between; }
 .rep-disclaimer { font-size: 8pt; color: #888; font-style: italic; margin-top: 14px; line-height: 1.5; }
 @media print { .rep-noprint { display: none; } }
-.rep-noprint { position: fixed; top: 12px; right: 12px; background: #E36A1E; color: white; border: 0; padding: 10px 18px; cursor: pointer; font-family: inherit; font-weight: 600; border-radius: 4px; font-size: 10pt; }
+.rep-noprint { position: fixed; top: 12px; right: 12px; background: #084595; color: white; border: 0; padding: 10px 18px; cursor: pointer; font-family: inherit; font-weight: 600; border-radius: 4px; font-size: 10pt; }
 </style></head><body>
 <button class="rep-noprint" onclick="window.print()">Save as PDF / Print</button>
 <header class="rep-head">
@@ -455,7 +458,7 @@ ${sourcesHtml}
             <div style="font-family:var(--font-display); font-weight:600; font-size:.95rem; color:var(--ink);">${prof.name}</div>
             <div style="font-size:.78rem; color:var(--muted); margin-top:2px;">${prof.description}</div>
           </div>
-          <span style="font-family:var(--font-mono); color:var(--t-warm); font-size:1rem;" data-arrow>▶</span>
+          <span style="font-family:var(--font-mono); color:var(--accent-text); font-size:1rem;" data-arrow>▶</span>
         </button>
         <div data-tier-list style="display:none; padding:0 14px 12px; gap:6px; flex-direction:column;"></div>
       `;
@@ -473,12 +476,12 @@ ${sourcesHtml}
         tierBtn.type = 'button';
         const isHinted = opts.capacityKwHint && opts.capacityKwHint >= t.capacityKwLow && opts.capacityKwHint <= t.capacityKwHigh;
         if (isHinted) autoExpand = true;
-        tierBtn.style.cssText = `text-align:left; padding:10px 14px; background:${isHinted ? 'rgba(227,106,30,.08)' : 'var(--paper-2)'}; border:1px solid ${isHinted ? 'var(--t-warm)' : 'var(--line-2)'}; border-radius:3px; cursor:pointer; font-family:var(--font-mono); font-size:.82rem; color:var(--ink); display:grid; grid-template-columns: 90px 1fr auto; gap:14px; align-items:center;`;
+        tierBtn.style.cssText = `text-align:left; padding:10px 14px; background:${isHinted ? 'rgba(8,69,149,.08)' : 'var(--paper-2)'}; border:1px solid ${isHinted ? 'var(--t-warm)' : 'var(--line-2)'}; border-radius:3px; cursor:pointer; font-family:var(--font-mono); font-size:.82rem; color:var(--ink); display:grid; grid-template-columns: 90px 1fr auto; gap:14px; align-items:center;`;
         const refList = (t.refrigerants || []).join(' · ');
         tierBtn.innerHTML = `
           <strong style="color:${isHinted ? 'var(--t-warm)' : 'var(--ink)'};">${t.label}</strong>
           <span style="color:var(--ink-2);">${t.capacityKwLow}–${t.capacityKwHigh} kW · ${refList}</span>
-          <span style="color:var(--t-warm); font-weight:500;">${opts.kind === 'evaporators' ? `${t.pumpdownKg} kg pumpdown` : `${t.factoryChargeKg} kg pre-charge`}</span>
+          <span style="color:var(--accent-text); font-weight:500;">${opts.kind === 'evaporators' ? `${t.pumpdownKg} kg pumpdown` : `${t.factoryChargeKg} kg pre-charge`}</span>
         `;
         tierBtn.onclick = () => {
           const picked = {
@@ -535,7 +538,7 @@ ${sourcesHtml}
       const update = () => {
         try {
           const url = new URL(ctaQuote.href, location.href);
-          const summary = url.searchParams.get('summary') || `${opts.toolName} calculation`;
+          const summary = (window.IzharQuoteSummary ? window.IzharQuoteSummary(url.href) : (new URLSearchParams(url.hash.slice(1)).get('summary') || JSON.parse(sessionStorage.getItem('izhar_quote_brief_v1:' + url.searchParams.get('tool')) || '{}').summary)) || `${opts.toolName} calculation`;
           ctaEmail.href = mailtoUrl(opts.toolName, summary, summary);
         } catch (e) { ctaEmail.href = mailtoUrl(opts.toolName, opts.toolName, opts.toolName); }
       };
@@ -583,7 +586,7 @@ ${sourcesHtml}
 
     const banner = document.createElement('div');
     banner.id = 'izhar-proj-session';
-    banner.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 18px; background:linear-gradient(90deg, var(--t-warm) 0%, #f08544 100%); color:white; font-family:var(--font-mono); font-size:.86rem;';
+    banner.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 18px; background:linear-gradient(90deg, var(--t-warm) 0%, var(--brand-700) 100%); color:white; font-family:var(--font-mono); font-size:.86rem;';
     const editingLabel = Number.isInteger(sess.editingZoneIndex)
       ? `Editing zone ${sess.editingZoneIndex + 1} of`
       : 'Adding zone to';
@@ -594,7 +597,7 @@ ${sourcesHtml}
       </div>
       <div style="display:flex; gap:8px; flex-shrink:0;">
         <button type="button" id="proj-sess-cancel" class="btn btn-sm" style="background:rgba(255,255,255,.15); color:white; border:1px solid rgba(255,255,255,.3);">Cancel</button>
-        <button type="button" id="proj-sess-attach" class="btn btn-sm" style="background:white; color:var(--t-warm); border:0; font-weight:600;">Attach &amp; return to project →</button>
+        <button type="button" id="proj-sess-attach" class="btn btn-sm" style="background:white; color:var(--accent-text); border:0; font-weight:600;">Attach &amp; return to project →</button>
       </div>
     `;
     titlebar.parentNode.insertBefore(banner, titlebar.nextSibling);
@@ -630,7 +633,7 @@ ${sourcesHtml}
     det.style.cssText = 'margin-top:18px; padding:14px 16px; background:var(--paper-2); border:1px solid var(--line-2); border-radius:4px;';
     det.innerHTML = `
       <summary style="cursor:pointer; font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); list-style:none;">
-        <span style="color:var(--t-warm); font-weight:600;">▸</span> Methodology &amp; citations
+        <span style="color:var(--accent-text); font-weight:600;">▸</span> Methodology &amp; citations
       </summary>
       <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--line-2);">
         <p style="font-size:.84rem; color:var(--muted); margin:0 0 10px; line-height:1.6;">This calculator implements the following standards. Each result is reproducible from public sources.</p>

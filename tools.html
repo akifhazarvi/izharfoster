@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="css/style.v2.css?v=20260924i">
+<link rel="stylesheet" href="css/style.v2.css?v=20261215blue">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -94,6 +94,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/refinement.css?v=20261215blue">
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -112,19 +113,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header"><div class="nav">
       <a href="/" class="brand" aria-label="Izhar Foster home"><img src="images/logo.svg" alt="Izhar Foster" class="brand-logo"></a>
       <ul class="nav-center" id="nav">
-        <li><a href="/">Home</a></li>
         <li><a href="solutions">Products</a></li>
         <li><a href="projects">Projects</a></li>
         <li><a href="tools" class="active">Tools</a></li>
-        <li><a href="about">Story</a></li>
-        <li><a href="clients">Clients</a></li>
-        <li><a href="blog">Blog</a></li>
+        <li><a href="about">About</a></li>
+        <li><a href="blog">Guides</a></li>
         <li><a href="contact">Contact</a></li>
       </ul>
       <div class="nav-cta">
         <a href="tel:+924235383543" class="nav-phone"><span class="live"></span>+92 42 3538 3543</a>
           <a href="tel:+923004842467" class="nav-phone nav-phone-alt"><span class="live"></span>+92 300 4842467</a>
-        <a href="contact#quote" class="btn btn-primary btn-sm">Request quote <span class="arr">→</span></a>
+        <a href="/contact#quote" class="btn btn-primary btn-sm">Get a project quote <span class="arr" aria-hidden="true">→</span></a>
         <button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div></header>
@@ -132,162 +131,152 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="tools-hero">
       <span class="eyebrow">Engineering tools</span>
       <h1>Calculate, validate, <em>decide.</em></h1>
-      <p class="lead">Ten free calculators for cold-chain decision-making, sized to ASHRAE Refrigeration Handbook Ch. 24 and cross-validated against eight industry tools (Heatcraft, Copeland, Coolselector, Bitzer, K-RP). Defaults match Pakistan ambient and Izhar PIR panel SKUs. New: ROI & Payback Calculator (Tool 10) and the 5-question Concept Wizard.</p>
+      <p class="lead">Plan your budget, size a system or check a specification. These free tools give you a starting point for an engineering discussion—not a final design or quotation.</p>
     </section>
 
-    <section class="tools-grid">
-
-      <a href="tools/concept-wizard" class="tools-card" style="border-color: var(--t-warm,#E36A1E); background: linear-gradient(135deg, #FFF3EC 0%, #FFE0CB 100%);">
-        <span class="num" style="color: var(--t-warm,#E36A1E);">Wizard · ★ NEW</span>
+    <nav class="directory-jumps" aria-label="Choose a tool category"><a href="#planning">Plan your project <span aria-hidden="true">↓</span></a><a href="#design">Size your system <span aria-hidden="true">↓</span></a><a href="#checks">Check the details <span aria-hidden="true">↓</span></a></nav>
+    <section class="tool-directory-group" id="planning" aria-labelledby="planning-title"><div class="directory-heading"><h2 id="planning-title">Plan your project</h2><p>Start with the brief, budget and business case.</p></div><div class="tools-grid">
+<a href="tools/concept-wizard" class="tools-card">
+        <span class="num">Plan your project</span>
         <h3>5-Question Concept Wizard</h3>
-        <p>Not sure exactly what you need? Answer five questions about your product, capacity, location, timeline, and contact. The structured brief lands on an engineer's WhatsApp in seconds &mdash; sized concept and indicative budget back within 24 hours. No login. No email gate.</p>
+        <p>Answer five questions to prepare a project brief. Send it to an engineer on WhatsApp when you’re ready.</p>
         <div class="meta">
           <span class="tag pk">PK + KSA + GCC</span>
           <span class="tag">~60 seconds</span>
           <span class="tag">WhatsApp handoff</span>
         </div>
-        <span class="arr">&rarr;</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-      <a href="tools/walkin-builder" class="tools-card" style="border-color: var(--t-warm,#E36A1E); background: linear-gradient(135deg, #FFF3EC 0%, #FFE0CB 100%);">
-        <span class="num" style="color: var(--t-warm,#E36A1E);">Builder &middot; &#9733; NEW</span>
+<a href="tools/cost-calculator" class="tools-card">
+        <span class="num">Plan your project</span>
+        <h3>Cold Store Cost Estimator</h3>
+        <p>Explore an indicative cold-store budget from capacity, location and system choices. Have an engineer review the result.</p>
+        <div class="meta">
+          <span class="tag pk">Internal use</span>
+          <span class="tag">Rough estimate</span>
+          <span class="tag">Editable margin</span>
+        </div>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+<a href="tools/roi-payback" class="tools-card">
+        <span class="num">Plan your project</span>
+        <h3>Cold Store ROI &amp; Payback</h3>
+        <p>Compare investment, operating costs and potential savings. See how your assumptions affect the payback estimate.</p>
+        <div class="meta">
+          <span class="tag pk">PK + KSA</span>
+          <span class="tag">PKR &middot; &plusmn;25% band</span>
+          <span class="tag">10-year cash chart</span>
+        </div>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+<a href="tools/project" class="tools-card">
+        <span class="num">Plan your project</span>
+        <h3>Multi-System Project</h3>
+        <p>Keep your calculator inputs and project details together as you work through a design.</p>
+        <div class="meta">
+          <span class="tag">.json save / load</span>
+          <span class="tag">Multi-zone</span>
+        </div>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+</div></section>
+    <section class="tool-directory-group" id="design" aria-labelledby="design-title"><div class="directory-heading"><h2 id="design-title">Size your system</h2><p>Turn your requirements into a room layout, load or panel estimate.</p></div><div class="tools-grid">
+<a href="tools/walkin-builder" class="tools-card">
+        <span class="num">Size your system</span>
         <h3>3D Cold Room Builder</h3>
-        <p>Configure a walk-in chiller or freezer the way you would spec a car &mdash; temperature, size, panel thickness, door, floor, refrigeration &mdash; and <strong>watch the room assemble in 3D</strong> through all eight stages of a real build. Returns heat load, compressor duty, annual energy, panel schedule and a printable spec sheet. <strong>No price gate and no email required.</strong></p>
+        <p>Explore a cold room in 3D. Choose its size, panels, door and system, then review the specification.</p>
         <div class="meta">
           <span class="tag pk">Live 3D &middot; no plugin</span>
           <span class="tag">6&times;6 ft &rarr; 20 ft</span>
           <span class="tag">Chiller &amp; freezer</span>
           <span class="tag">Panel schedule</span>
         </div>
-        <span class="arr">&rarr;</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-      <a href="tools/roi-payback" class="tools-card" style="border-color: var(--t-warm,#E36A1E); background: linear-gradient(135deg, var(--paper-2) 0%, rgba(227,106,30,.08) 100%);">
-        <span class="num" style="color: var(--t-warm,#E36A1E);">Tool &middot; 10 &#9733; NEW</span>
-        <h3>Cold Store ROI &amp; Payback</h3>
-        <p>What is spoilage costing you right now? What does a cold store cost? When does it pay back? Four inputs, three numbers, a 10-year cash chart. Math grounded in FAO postharvest losses, ASHRAE Ch. 24, and Pakistan + Saudi published tariffs. The payback number nobody else publishes.</p>
+<a href="tools/load-calculator" class="tools-card">
+        <span class="num">Size your system</span>
+        <h3>Cold Room Heat Load</h3>
+        <p>Estimate refrigeration load from the room, product and operating conditions. Review the load breakdown.</p>
         <div class="meta">
-          <span class="tag pk">PK + KSA</span>
-          <span class="tag">PKR &middot; &plusmn;25% band</span>
-          <span class="tag">10-year cash chart</span>
+          <span class="tag">ASHRAE Ch. 24</span>
+          <span class="tag">22 presets</span>
         </div>
-        <span class="arr">&rarr;</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-      <a href="tools/panel-price" class="tools-card" style="border-color: var(--t-warm,#E36A1E); background: linear-gradient(135deg, var(--paper-2) 0%, rgba(227,106,30,.06) 100%);">
-        <span class="num" style="color: var(--t-warm,#E36A1E);">Tool · 09</span>
+<a href="tools/capacity-planner" class="tools-card">
+        <span class="num">Size your system</span>
+        <h3>Capacity Planner</h3>
+        <p>Translate a storage requirement into an indicative room volume and layout allowance.</p>
+        <div class="meta">
+          <span class="tag pk">Pakistan-only</span>
+          <span class="tag">24 PK crops</span>
+        </div>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+<a href="tools/panel-price" class="tools-card">
+        <span class="num">Size your system</span>
         <h3>Sandwich Panel Price</h3>
-        <p>Indicative PKR per m² and per sqft for 4×8 ft FireSafe PIR sandwich panels in Pakistan. Pick thickness, facing, length, quantity, and city — get a defensible band in seconds. Q2 2026 market data.</p>
+        <p>Compare panel thicknesses and quantities to prepare an indicative material budget.</p>
         <div class="meta">
           <span class="tag pk">Pakistan-only</span>
           <span class="tag">PKR / m² + PKR / sqft</span>
           <span class="tag">Live estimate</span>
         </div>
-        <span class="arr">→</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-      <a href="tools/cost-calculator" class="tools-card" style="border-color: #0A1F3D; background: linear-gradient(135deg, var(--paper-2) 0%, rgba(10,31,61,.04) 100%);">
-        <span class="num" style="color: #0A1F3D;">Tool · 08 ★ NEW</span>
-        <h3>Cold Store Cost Estimator</h3>
-        <p>Sales-engineer tool. Rough cost estimate with editable Izhar margin line. Combines sizing engineering + civil + refrigeration + electrical + doors + controls. ±20% indicative band — exact cost will differ. Engineer validation required.</p>
-        <div class="meta">
-          <span class="tag pk">Internal use</span>
-          <span class="tag">Rough estimate</span>
-          <span class="tag">Editable margin</span>
-        </div>
-        <span class="arr">→</span>
-      </a>
-
-      <a href="tools/project" class="tools-card" style="border-color: var(--t-warm); background: linear-gradient(135deg, var(--paper-2) 0%, rgba(227,106,30,.04) 100%);">
-        <span class="num" style="color: var(--t-warm);">Project Shell</span>
-        <h3>Multi-System Project</h3>
-        <p>Plan a multi-zone facility — chiller + freezer + dock + pharma — under one project file. Save and reload as .json. Aggregate roll-up across all systems.</p>
-        <div class="meta">
-          <span class="tag">.json save / load</span>
-          <span class="tag">Multi-zone</span>
-        </div>
-        <span class="arr">→</span>
-      </a>
-
-      <a href="tools/load-calculator" class="tools-card">
-        <span class="num">Tool · 01</span>
-        <h3>Cold Room Heat Load</h3>
-        <p>Size the refrigeration capacity for your cold room — by application, geometry, panels, product, and Pakistan ambient. Live 3D visualisation.</p>
-        <div class="meta">
-          <span class="tag">ASHRAE Ch. 24</span>
-          <span class="tag">22 presets</span>
-        </div>
-        <span class="arr">→</span>
-      </a>
-
-      <a href="tools/energy-cost" class="tools-card">
-        <span class="num">Tool · 02</span>
+</div></section>
+    <section class="tool-directory-group" id="checks" aria-labelledby="checks-title"><div class="directory-heading"><h2 id="checks-title">Check the details</h2><p>Explore operating cost and specialist engineering inputs.</p></div><div class="tools-grid">
+<a href="tools/energy-cost" class="tools-card">
+        <span class="num">Check the details</span>
         <h3>Energy Cost &amp; Payback</h3>
-        <p>Compare two panel-thickness scenarios. Annual PKR cost, savings, payback period, 10-year NPV. The ROI tool nobody else has.</p>
+        <p>Explore how refrigeration demand, operating hours and electricity tariff affect annual cost.</p>
         <div class="meta">
           <span class="tag pk">Pakistan-only</span>
           <span class="tag">PKR / kWh</span>
         </div>
-        <span class="arr">→</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-      <a href="tools/a2l-room-area" class="tools-card">
-        <span class="num">Tool · 03</span>
-        <h3>A2L Min Room Area</h3>
-        <p>Verify minimum floor area for A2L refrigerants per IEC 60335-2-89:2019. Leakable-charge method, ASHRAE 15 occupancy classes.</p>
-        <div class="meta">
-          <span class="tag">IEC 60335-2-89</span>
-          <span class="tag">5 A2L refrigerants</span>
-        </div>
-        <span class="arr">→</span>
-      </a>
-
-      <a href="tools/refrigerant-charge" class="tools-card">
-        <span class="num">Tool · 04</span>
-        <h3>Refrigerant Charge</h3>
-        <p>Estimate total system charge from line lengths, climate, and equipment. 12 refrigerants — R-449A, R-454C, R-290, R-717.</p>
-        <div class="meta">
-          <span class="tag">12 refrigerants</span>
-          <span class="tag">NIST REFPROP</span>
-        </div>
-        <span class="arr">→</span>
-      </a>
-
-      <a href="tools/condenser-sizing" class="tools-card">
-        <span class="num">Tool · 05</span>
+<a href="tools/condenser-sizing" class="tools-card">
+        <span class="num">Check the details</span>
         <h3>Condenser Sizing</h3>
-        <p>Air-cooled condenser capacity from evaporator load + ambient + refrigerant. Pakistan ambient derate built in.</p>
+        <p>Check condenser duty against your refrigeration load and operating conditions.</p>
         <div class="meta">
           <span class="tag">THR factor</span>
           <span class="tag">ASHRAE Ch. 35</span>
         </div>
-        <span class="arr">→</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-      <a href="tools/capacity-planner" class="tools-card">
-        <span class="num">Tool · 06</span>
-        <h3>Capacity Planner</h3>
-        <p>"I have 50 tonnes of mangoes" → "you need a 200 m³ room with 380 m² of panels." 24 Pakistan crops with stacking densities. For non-engineer buyers.</p>
+<a href="tools/refrigerant-charge" class="tools-card">
+        <span class="num">Check the details</span>
+        <h3>Refrigerant Charge</h3>
+        <p>Estimate refrigerant charge from equipment and pipework assumptions.</p>
         <div class="meta">
-          <span class="tag pk">Pakistan-only</span>
-          <span class="tag">24 PK crops</span>
+          <span class="tag">12 refrigerants</span>
+          <span class="tag">NIST REFPROP</span>
         </div>
-        <span class="arr">→</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-      <a href="tools/ca-atmosphere" class="tools-card">
-        <span class="num">Tool · 07</span>
+<a href="tools/a2l-room-area" class="tools-card">
+        <span class="num">Check the details</span>
+        <h3>A2L Min Room Area</h3>
+        <p>Explore room-area requirements for an A2L refrigerant charge. Specialist design review is still required.</p>
+        <div class="meta">
+          <span class="tag">IEC 60335-2-89</span>
+          <span class="tag">5 A2L refrigerants</span>
+        </div>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
+      </a>
+<a href="tools/ca-atmosphere" class="tools-card">
+        <span class="num">Check the details</span>
         <h3>CA Atmosphere Designer</h3>
-        <p>Controlled atmosphere O₂ / CO₂ / N₂ recipe + chamber sizing + N₂ generator. 12 CA-storeable crops per USDA Handbook 66.</p>
+        <p>Explore controlled-atmosphere settings and calculations for stored produce.</p>
         <div class="meta">
           <span class="tag pk">Pakistan-only</span>
           <span class="tag">USDA Handbook 66</span>
         </div>
-        <span class="arr">→</span>
+        <span class="tool-open">Open tool <span aria-hidden="true">→</span></span>
       </a>
-
-    </section>
-
+</div></section>
     <section class="tools-trust">
       <div class="container">
         <div>
@@ -307,8 +296,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section class="cta-banner">
       <div class="grid">
         <div>
-          <span class="eyebrow" style="color:rgba(245,242,236,.6)">Get in touch</span>
-          <h2>Tell us your product and your temperature — we'll quote it in <em>24 hours</em>.</h2>
+          <span class="eyebrow" style="color:rgba(245,248,252,.6)">Get in touch</span>
+          <h2>Tell us your product and your temperature — we'll help you <em>plan the next step</em>.</h2>
           <p>Computed a load, sized a room, picked a panel — now let our engineers verify and quote.</p>
         </div>
         <div class="btns">
@@ -323,7 +312,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div>
           <div class="footer-brand-name">Izhar&nbsp;Foster</div>
           <p>Cold-chain division of Izhar Group. Engineered cold across the temperature spectrum — for Pakistan's food, medicine, and harvests.</p>
-          <p class="mono" style="font-size:.78rem;color:rgba(245,242,236,.4);letter-spacing:.06em">A division of <a href="about">Izhar Group</a> · 12 engineering companies</p>
+          <p class="mono" style="font-size:.78rem;color:rgba(245,248,252,.72);letter-spacing:.06em">A division of <a href="about">Izhar Group</a> · 12 engineering companies</p>
         </div>
         <div>
           <h4>Products</h4>
@@ -356,7 +345,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <li class="mono"><a href="tel:+923004842467">+92 300 4842467 · Sales</a></li>
             <li class="mono"><a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com">+92 321 5383544 · WhatsApp</a></li>
             <li class="mono"><a href="mailto:info@izharfoster.com">info@izharfoster.com</a></li>
-            <li style="margin-top:14px;color:rgba(245,242,236,.5);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
+            <li style="margin-top:14px;color:rgba(245,248,252,.72);font-size:.86rem">Izhar House, 35-Tipu Block,<br>New Garden Town, Lahore — Pakistan</li>
           </ul>
         </div>
       </div>
@@ -369,8 +358,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-<script src="js/main.v2.js?v=20260924h" defer></script>
-<script src="/js/chat-widget.js?v=20260924" defer></script>
-<script src="js/track.js" defer></script>
+<script src="js/main.v2.js?v=20261215flows" defer></script>
+<script src="js/track.js?v=20261215flows" defer></script>
 <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
 </body></html>

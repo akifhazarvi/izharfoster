@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-<link rel="stylesheet" href="../css/style.v2.css?v=20260924i">
+<link rel="stylesheet" href="../css/style.v2.css?v=20261215blue">
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sandwich Panel Price Calculator — Izhar Foster","description":"Pakistan-tuned indicative price estimator for FireSafe PIR sandwich panels. Inputs: core thickness (50–150 mm), facing gauge, panel length, order quantity (m² or sqft), delivery city. Outputs: indicative PKR/m² and PKR/sqft band, total order Rs band, breakdown by base + facing + length + volume discount + freight. Bands derived from current Pakistan market data and a steel-coil cost build. Premium positioning at market median +15-18% justified by FireSafe PIR specification (B1 fire class, λ 0.022 W/m·K aged BS EN 14509, eco-pentane).","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://izharfoster.com/tools/panel-price","offers":{"@type":"Offer","price":"0","priceCurrency":"PKR"},"creator":{"@id":"https://izharfoster.com#organization"},"featureList":["6 PIR core thicknesses (50–150 mm)","5 facing gauge options (light, standard, heavy, Galvalume, food-grade)","4 panel length tiers up to 50 ft","Quantity input in m² or sqft (auto-converts)","4 delivery zones across Pakistan","Volume-discount tiering (4 bands)","Live PKR/m² + PKR/sqft band display","Visual price-band bar","Step-by-step show-the-math breakdown","WhatsApp / Email / quote-form CTAs with auto-filled summary","URL state — share your estimate"]}
@@ -77,8 +77,9 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/css/refinement.css?v=20261215blue">
 </head>
-<body>
+<body class="tool-page">
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBNZLVC7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -95,19 +96,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header"><div class="nav">
       <a href="/" class="brand" aria-label="Izhar Foster home"><img src="../images/logo.svg" alt="Izhar Foster" class="brand-logo"></a>
       <ul class="nav-center" id="nav">
-        <li><a href="/">Home</a></li>
         <li><a href="../solutions">Products</a></li>
         <li><a href="../projects">Projects</a></li>
         <li><a href="../tools" class="active">Tools</a></li>
-        <li><a href="../about">Story</a></li>
-        <li><a href="../clients">Clients</a></li>
-        <li><a href="../blog">Blog</a></li>
+        <li><a href="../about">About</a></li>
+        <li><a href="../blog">Guides</a></li>
         <li><a href="../contact">Contact</a></li>
       </ul>
       <div class="nav-cta">
         <a href="tel:+924235383543" class="nav-phone"><span class="live"></span>+92 42 3538 3543</a>
           <a href="tel:+923004842467" class="nav-phone nav-phone-alt"><span class="live"></span>+92 300 4842467</a>
-        <a href="../contact#quote" class="btn btn-primary btn-sm">Request quote <span class="arr">→</span></a>
+        <a href="/contact#quote" class="btn btn-primary btn-sm">Get a project quote <span class="arr" aria-hidden="true">→</span></a>
         <button class="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
     </div></header>
@@ -226,7 +225,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <div>
                 <div style="font-size:.75rem;color:var(--ink-2);">Max</div>
-                <div class="calc-result-big" id="big-max" style="font-size:1.5rem;color:var(--t-warm,#E36A1E);">—</div>
+                <div class="calc-result-big" id="big-max" style="font-size:1.5rem;color:var(--accent-text);">—</div>
               </div>
             </div>
             <div class="calc-result-sub" style="margin-top:.5rem;">
@@ -260,11 +259,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </div>
               <div class="calc-compare-row">
                 <div class="calc-compare-label">
-                  <span class="calc-compare-dot" style="background:var(--t-warm,#E36A1E);"></span>
+                  <span class="calc-compare-dot" style="background:var(--t-warm,#084595);"></span>
                   <span>Max</span>
                 </div>
                 <div class="calc-compare-track">
-                  <div class="calc-compare-bar" id="bar-max" style="background:var(--t-warm,#E36A1E);"></div>
+                  <div class="calc-compare-bar" id="bar-max" style="background:var(--t-warm,#084595);"></div>
                 </div>
               </div>
             </div>
@@ -285,7 +284,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
           <p id="confidence-note" style="font-size:.78rem;color:var(--ink-2);margin-top:.75rem;">—</p>
 
-          <p id="publish-warning" style="display:none;background:rgba(227,106,30,.1);border-left:3px solid var(--t-warm,#E36A1E);padding:.75rem;font-size:.85rem;margin-top:.75rem;">—</p>
+          <p id="publish-warning" style="display:none;background:rgba(8,69,149,.1);border-left:3px solid var(--t-warm,#084595);padding:.75rem;font-size:.85rem;margin-top:.75rem;">—</p>
 
           <div class="calc-cta-pair" style="margin-top:1rem;">
             <a href="#" id="cta-quote" class="btn btn-primary">Request a quote <span class="arr">→</span></a>
@@ -350,10 +349,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 <a href="https://wa.me/923215383544?text=Hi%20Izhar%20Foster%20%E2%80%94%20sent%20via%20izharfoster.com" class="fab-wa" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
-<script src="../js/main.v2.js?v=20260924h" defer></script>
-<script src="/js/chat-widget.js?v=20260924" defer></script>
-<script src="../js/track.js" defer></script>
-<script src="../js/tools/_shared.js" defer></script>
+<script src="../js/main.v2.js?v=20261215flows" defer></script>
+<script src="../js/track.js?v=20261215flows" defer></script>
+<script src="../js/tools/_shared.js?v=20261215flows" defer></script>
 <script src="../js/tools/panel-price.js" defer></script>
 </body>
 </html>

@@ -75,10 +75,10 @@
       return;
     }
     if (evaporator.mode === 'class') {
-      els.evapPick.innerHTML = `${evaporator.profileName} · ${evaporator.tierLabel} (${evaporator.pumpdownKg} kg) <span style="margin-left:auto; color:var(--t-warm);">change →</span>`;
+      els.evapPick.innerHTML = `${evaporator.profileName} · ${evaporator.tierLabel} (${evaporator.pumpdownKg} kg) <span style="margin-left:auto; color:var(--accent-text);">change →</span>`;
       els.evapSummary.innerHTML = `Class-typical: <strong>${evaporator.pumpdownKg} kg</strong> pumpdown · ${evaporator.capacityKwLow}–${evaporator.capacityKwHigh} kW capacity range. <em style="color:var(--muted);">Verify against your actual datasheet at procurement.</em>`;
     } else {
-      els.evapPick.innerHTML = `Manual: ${evaporator.pumpdownKg ?? '?'} kg pumpdown <span style="margin-left:auto; color:var(--t-warm);">change →</span>`;
+      els.evapPick.innerHTML = `Manual: ${evaporator.pumpdownKg ?? '?'} kg pumpdown <span style="margin-left:auto; color:var(--accent-text);">change →</span>`;
       els.evapSummary.innerHTML = `From datasheet: <strong>${evaporator.pumpdownKg ?? '?'} kg</strong>${evaporator.notes ? ' · ' + evaporator.notes : ''}.`;
     }
   }
@@ -90,7 +90,7 @@
   els.ref.addEventListener('change', () => {
     // If user changed refrigerant and selected evaporator doesn't support new one, show warning
     if (evaporator?.mode === 'class' && evaporator.refrigerants && !evaporator.refrigerants.includes(els.ref.value)) {
-      els.evapSummary.innerHTML = `<span style="color:var(--t-warm);">⚠ Selected evaporator class doesn't list compatibility with ${els.ref.value} — re-pick to be safe.</span>`;
+      els.evapSummary.innerHTML = `<span style="color:var(--accent-text);">⚠ Selected evaporator class doesn't list compatibility with ${els.ref.value} — re-pick to be safe.</span>`;
     }
   });
 
@@ -156,15 +156,15 @@
 
     if (compliant) {
       els.verdict.textContent = '✓ Compliant';
-      els.verdict.style.color = 'var(--t-mid)';
+      els.verdict.style.color = 'var(--signal-text)';
       els.verdictSub.textContent = `${fmt(margin, 0)}% margin above the minimum required area.`;
     } else if (m <= mMax * 4) {
       els.verdict.textContent = '⚠ Increase room or charge';
-      els.verdict.style.color = 'var(--t-warm)';
+      els.verdict.style.color = 'var(--accent-text)';
       els.verdictSub.textContent = `Falls short by ${fmt(aMin - A, 1)} m². Mechanical ventilation + leak detection may compensate (IEC 60335-2-89 Annex HH).`;
     } else {
       els.verdict.textContent = '✗ Non-compliant';
-      els.verdict.style.color = 'var(--t-warm)';
+      els.verdict.style.color = 'var(--accent-text)';
       els.verdictSub.textContent = 'Charge exceeds 4× max even with ventilation. Split system or non-flammable refrigerant required.';
     }
 

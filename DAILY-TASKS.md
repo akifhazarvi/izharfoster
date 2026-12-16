@@ -8,6 +8,13 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-15 — Redesign and lead-flow changes live
+
+- [x] Brand-blue redesign, single WhatsApp button and confirmed-save contact form published with today's pricing work. Notes: `CONVERSION-REDESIGN-2026-12.md`, `COMPONENT-AUDIT-2026-12.md`, `LEAD-FLOW-REVIEW-2026-12.md`. To undo only the redesign: `git revert -m 1 <merge commit>`.
+- [ ] Send one real test enquiry from `/contact` and check it reaches the Sheet. The suites mock the backend.
+- [ ] Watch homepage rankings: its H1 changed from "Industrial & commercial cold stores. Delivered on time." to "Cold storage built around your business." Title and description are unchanged.
+- [ ] `_kr_scrape/verify-wa-split.mjs` still expects the removed chat widget and crashes there; update sections 3 and 3b.
+
 ## 2026-12-15 — GP§6: cold storage ranking review; sitemap build fixed
 
 Full analysis: [SEO-COLD-STORAGE-2026-12.md](SEO-COLD-STORAGE-2026-12.md). Pakistan cold storage clicks 32 → 14 (28 days, peak vs now) on flat impressions. Live position is #4 for both "manufacturers" terms, behind KoldKraft and Kooltech, although our link profile is stronger than theirs.
