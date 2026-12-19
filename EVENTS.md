@@ -68,12 +68,13 @@ Delegated click handler — fires for every WhatsApp / phone / email link, anywh
 | Event | Trigger | Params | Owner |
 |---|---|---|---|
 | `whatsapp_click` | Click on any `wa.me` / `whatsapp.com` link | `href`, `label`, `location` | track.js |
-| `phone_click` | Click on any `tel:` link | `href`, `label`, `location` | track.js |
+| `phone_click` | Click on any `tel:` link **during office hours** (Mon–Fri 09–18, Sat 09–13 PKT). After hours the tap is intercepted (see `call_after_hours`) and only "Call anyway" in the sheet fires it | `href`, `label`, `location` | track.js |
+| `call_after_hours` | After-hours tap on a `tel:` link; opens the WhatsApp sheet instead of dialling. **Not a lead, not a conversion.** The visitor's next step fires `whatsapp_click` or `phone_click` with `location: after-hours-sheet` | `href`, `location` (where the tel: link was) | main.v2.js |
 | `email_click` | Click on any `mailto:` link | `href`, `label`, `location` | track.js |
 | `lead_intent` | Fires alongside each of the above | `channel: 'whatsapp'\|'phone'\|'email'`, `location` | track.js |
 | `external_link_click` | Click on any external `https://` link (not WhatsApp) | `host`, `href`, `label` | track.js |
 
-**`location` values:** `header`, `footer`, `form`, `fab` (old WhatsApp pill), `live-chat-fab` (new chat widget), `body`, `[data-track-section]` value if set.
+**`location` values:** `header`, `footer`, `form`, `fab` (old WhatsApp pill), `live-chat-fab` (new chat widget), `body`, `[data-track-section]` value if set. Since 2026-12-19 also `after-hours-sheet` (the call sheet), and `mobile-bar` labels read "Chat on WhatsApp…" / "WhatsApp us now…" instead of "WhatsApp". Test office hours with `?hours=open` / `?hours=closed`.
 
 ### 4. CTA click intent
 

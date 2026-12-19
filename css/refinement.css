@@ -47,8 +47,9 @@ p { text-wrap: pretty; }
 .project-path-grid h3 span { float: right; color: var(--action); }
 .project-path-grid p { font-size: .92rem; line-height: 1.7; color: var(--ink-2); }
 /* One contact surface: a direct WhatsApp link on desktop, action row on mobile. */
-.engineer-contact { position: fixed; right: 24px; bottom: 24px; z-index: 1000; display: inline-flex; gap: 10px; align-items: center; padding: 15px 20px; border: 1px solid #b8d9c5; border-radius: 100px; background: #e5f7ec; color: #124d2d; font-size: .88rem; font-weight: 650; box-shadow: 0 5px 24px #071b3a1a; }
-.engineer-contact::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #187c48; }
+.engineer-contact { position: fixed; right: 24px; bottom: 24px; z-index: 1000; display: inline-flex; gap: 10px; align-items: center; padding: 13px 20px 13px 16px; border: 1px solid #25D366; border-radius: 100px; background: #25D366; color: #04240F; font-size: .9rem; font-weight: 750; text-decoration: none; box-shadow: 0 8px 24px rgba(37,211,102,.35); }
+.engineer-contact:hover { background: #1FB955; border-color: #1FB955; }
+.engineer-contact .wa-logo { width: 24px; height: 24px; }
 .contact-page .page-hero { padding-block: 40px; }
 .contact-page .page-hero h1 { font-size: clamp(2.25rem, 4vw, 3.5rem); max-width: 22ch; }
 .contact-page .page-hero .lead { font-size: 1.05rem; max-width: 68ch; }

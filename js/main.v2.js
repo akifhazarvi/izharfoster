@@ -112,6 +112,55 @@
     }, true);
   })();
 
+  // ------------------------------------------------- Office hours (PKT)
+  // Phones are answered Mon–Fri 09:00–18:00 and Sat 09:00–13:00 Pakistan time,
+  // the openingHoursSpecification in index.html and contact.html. Outside those
+  // hours a call rings out and the lead is lost, so every call surface asks for
+  // WhatsApp instead (mobile bar, the after-hours sheet below). WhatsApp is
+  // answered instantly at any hour; only the phones keep office hours.
+  // PKT is UTC+5 all year, no DST. Test with ?hours=open or ?hours=closed; the
+  // choice sticks for the tab (sessionStorage), like ?wa=a / ?wa=b.
+  (function officeHours() {
+    var OPEN = { 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 13] };
+    var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    var force = null;
+    try {
+      var q = (location.search.match(/[?&]hours=(open|closed)\b/) || [])[1];
+      if (q) sessionStorage.setItem('izhar_hours', q);
+      force = q || sessionStorage.getItem('izhar_hours');
+    } catch (e) { /* storage blocked: use the clock */ }
+    function pkt() { return new Date(Date.now() + 5 * 3600 * 1000); }   // read with getUTC*
+    function isOpen() {
+      if (force) return force === 'open';
+      var t = pkt(), h = OPEN[t.getUTCDay()];
+      if (!h) return false;
+      var m = t.getUTCHours() * 60 + t.getUTCMinutes();
+      return m >= h[0] * 60 && m < h[1] * 60;
+    }
+    // When the PHONES next open (WhatsApp never closes): "9 am today" | "9 am tomorrow" | "Monday 9 am"
+    function reopens() {
+      var t = pkt(), m = t.getUTCHours() * 60 + t.getUTCMinutes();
+      for (var i = 0; i < 8; i++) {
+        var dow = (t.getUTCDay() + i) % 7, h = OPEN[dow];
+        if (!h || (i === 0 && m >= h[0] * 60)) continue;
+        return i === 0 ? '9 am today' : i === 1 ? '9 am tomorrow' : DAYS[dow] + ' 9 am';
+      }
+      return '9 am';
+    }
+    window.IzharHours = {
+      isOpen: isOpen,
+      reopens: reopens,
+      label: 'Mon–Fri 9 am–6 pm · Sat 9 am–1 pm (Pakistan time)'
+    };
+  })();
+
+  // The official WhatsApp glyph (speech bubble + handset), as published in
+  // WhatsApp's brand assets. Show it white on WhatsApp green (#25D366) or green
+  // on white, never recoloured and never as the letters "WA". Colour is set in
+  // CSS (.wa-logo); every WhatsApp button on the site uses this one constant.
+  var WA_LOGO = '<svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
+  if (window.IzharWA) window.IzharWA.logo = WA_LOGO;
+
   // Tracking is loaded directly via <script src="js/track.js" defer> on every
   // page (see vercel.json + page templates). Do not inject here — the prior
   // fallback double-loaded the script (~12 KB wasted per visit).
@@ -124,7 +173,10 @@
     a.href = window.IzharWA.link('Hi Izhar Foster — I would like to discuss: ' + subject);
     a.target = '_blank'; a.rel = 'noopener';
     a.dataset.trackSection = 'engineer-shortcut';
-    a.textContent = 'WhatsApp an engineer';
+    const openNow = !window.IzharHours || window.IzharHours.isOpen();
+    if (!openNow) a.classList.add('is-closed');
+    a.innerHTML = WA_LOGO + '<span>' + (openNow ? 'WhatsApp an engineer'
+      : 'WhatsApp us \u00b7 instant reply') + '</span>';
     document.body.appendChild(a);
     const main = document.querySelector('main, .hp-hero, .page-hero, .ifx-hero, .calc-shell, .shell-content');
     if (main) {
@@ -527,7 +579,7 @@
       waEl.target = '_blank';
       waEl.rel = 'noopener';
       waEl.setAttribute('aria-label', 'Send this estimate on WhatsApp');
-      waEl.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 8L0 32l8.3-2.1c2.3 1.3 5 2.1 7.7 2.1 8.8 0 16-7.2 16-16S24.8 0 16 0zm7.3 22.6c-.3.9-1.9 1.8-2.7 1.9-.7.1-1.6.1-2.5-.2-.6-.2-1.3-.4-2.3-.8-4-1.7-6.7-5.8-6.9-6.1-.2-.3-1.6-2.2-1.6-4.2s1-2.9 1.4-3.4c.4-.4.8-.5 1.1-.5h.8c.2 0 .6-.1.9.7.3.8 1.2 2.8 1.2 3 .1.2.2.4 0 .7-.1.3-.2.4-.4.7l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.8 1.5 1.4 2.8 1.8 3.2 2 .4.2.6.2.9-.1.2-.3 1-1.2 1.3-1.6.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.8 1.3.4.2.7.3.8.5 0 .2 0 1-.3 1.9z"/></svg><span>WhatsApp</span>';
+      waEl.innerHTML = WA_LOGO + '<span>WhatsApp</span>';
       function syncWa() {
         const src = resultEl.querySelector('#cta-wa, #wib-wa');
         const h = src && src.getAttribute('href');
@@ -665,23 +717,112 @@
       ? window.IzharWA.link(msg)
       : 'https://wa.me/923215383544?text=' + encodeURIComponent(msg);
 
-    const ICO_WA = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.003 0C7.166 0 .003 7.163.003 16c0 2.808.729 5.55 2.116 7.964L.003 32l8.262-2.083C10.605 31.241 13.273 32 16.003 32c8.837 0 16-7.163 16-16S24.84 0 16.003 0zm0 29.333c-2.475 0-4.9-.665-7.012-1.928l-.503-.299-5.232 1.319 1.339-5.105-.328-.523A13.246 13.246 0 012.67 16c0-7.353 5.98-13.333 13.333-13.333S29.336 8.647 29.336 16 23.355 29.333 16.003 29.333zm7.349-9.99c-.403-.201-2.382-1.175-2.751-1.31-.369-.134-.638-.201-.906.202-.268.402-1.04 1.31-1.275 1.578-.235.268-.469.302-.872.101-.403-.201-1.702-.627-3.242-2-1.199-1.069-2.008-2.39-2.243-2.792-.235-.403-.025-.62.176-.821.181-.18.403-.469.604-.704.201-.235.268-.403.402-.671.134-.268.067-.503-.034-.704-.101-.201-.906-2.185-1.242-2.992-.327-.785-.66-.678-.906-.691l-.772-.014c-.268 0-.704.101-1.073.503-.369.402-1.41 1.378-1.41 3.361s1.444 3.9 1.645 4.168c.201.268 2.841 4.338 6.882 6.083.961.415 1.711.663 2.296.848.965.307 1.843.264 2.537.16.774-.116 2.382-.974 2.717-1.913.335-.939.335-1.745.235-1.913-.101-.168-.369-.268-.772-.469z"/></svg>';
+    const ICO_WA = WA_LOGO;
     const ICO_TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1C10.85 21 3 13.15 3 3.5a1 1 0 011-1H7.5a1 1 0 011 1c0 1.24.2 2.45.57 3.57a1 1 0 01-.24 1.02l-2.21 2.2z"/></svg>';
     const ICO_DOC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>';
 
+    // Office hours: WhatsApp · Call · Quote. After hours the Call button goes
+    // (nobody picks up the phone) and WhatsApp takes its width. WhatsApp itself
+    // is answered instantly at any hour, so it never mentions a wait.
+    const open = !window.IzharHours || window.IzharHours.isOpen();
+    const waSub = open
+      ? '<i class="mact-dot" aria-hidden="true"></i>Engineers online'
+      : '<i class="mact-dot" aria-hidden="true"></i>Instant reply, day or night';
+
     const bar = document.createElement('nav');
-    bar.className = 'mact';
+    bar.className = 'mact' + (open ? '' : ' mact--closed');
     bar.setAttribute('aria-label', 'Contact Izhar Foster');
     bar.setAttribute('data-track-section', 'mobile-bar');
     bar.innerHTML =
       '<a class="mact-btn mact-wa" href="' + waHref + '" target="_blank" rel="noopener">' +
-        ICO_WA + '<span>WhatsApp</span></a>' +
-      '<a class="mact-btn" href="tel:+923004842467">' +
-        ICO_TEL + '<span>Call</span></a>' +
+        ICO_WA + '<span class="mact-wa-txt"><b>' + (open ? 'Chat on WhatsApp' : 'WhatsApp us now') +
+        '</b><small>' + waSub + '</small></span></a>' +
+      (open ? '<a class="mact-btn" href="tel:+923004842467">' + ICO_TEL + '<span>Call now</span></a>' : '') +
       '<a class="mact-btn" href="' + quoteHref + '">' +
         ICO_DOC + '<span>Get quote</span></a>';
 
     document.body.appendChild(bar);
+  })();
+
+  // --- After-hours calls -> WhatsApp ----------------------------------------
+  // 170+ pages print tel: links (header, footer, contact, banners). Outside
+  // office hours a tap on any of them opens this sheet instead of dialling:
+  // WhatsApp first, "Call anyway" kept as a small link.
+  //
+  // Registered on window in the capture phase, so it runs before js/track.js
+  // (document, capture) and the intercepted tap is NOT logged as phone_click.
+  // That keeps unanswered night-time taps out of the Ads CONTACT conversion.
+  // What the visitor does next is tracked normally: the sheet's WhatsApp is a
+  // plain wa.me link (whatsapp_click) and "Call anyway" a plain tel: link
+  // (phone_click), both with location "after-hours-sheet".
+  (function afterHoursCalls() {
+    if (!window.IzharHours) return;
+    let sheet = null, lastFocus = null;
+    const subject = () => ((document.querySelector('h1')?.textContent || document.title) || '')
+      .replace(/\s+/g, ' ').trim().slice(0, 72);
+
+    function build() {
+      sheet = document.createElement('div');
+      sheet.className = 'ahs';
+      sheet.setAttribute('data-track-section', 'after-hours-sheet');
+      sheet.innerHTML =
+        '<div class="ahs-backdrop" data-ahs-close></div>' +
+        '<div class="ahs-card" role="dialog" aria-modal="true" aria-labelledby="ahs-title">' +
+          '<button class="ahs-x" type="button" aria-label="Close" data-ahs-close>&times;</button>' +
+          '<p class="ahs-eyebrow">Office closed right now</p>' +
+          '<h2 class="ahs-title" id="ahs-title">Our phones are off. WhatsApp isn\u2019t.</h2>' +
+          '<p class="ahs-body">Calls aren\u2019t answered outside office hours. WhatsApp is: send your requirement now and get an <strong>instant reply</strong>, day or night.</p>' +
+          '<a class="ahs-wa" target="_blank" rel="noopener" href="#">' + WA_LOGO + '<span>Send a WhatsApp instead</span></a>' +
+          '<p class="ahs-hours"></p>' +
+          '<a class="ahs-call" data-call-anyway href="#">Call anyway</a>' +
+        '</div>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', (e) => {
+        if (e.target.closest('[data-ahs-close]')) close();
+        else if (e.target.closest('.ahs-wa, .ahs-call')) setTimeout(close, 400);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sheet.classList.contains('is-open')) close();
+      });
+    }
+    function open(tel, from) {
+      if (!sheet) build();
+      sheet.querySelector('.ahs-hours').textContent =
+        'Phones reopen ' + window.IzharHours.reopens() + ' \u00b7 ' + window.IzharHours.label;
+      const msg = 'Hi Izhar Foster — I tried to call after hours. I\u2019m enquiring about: ' + subject() +
+                  '\n\n— Sent from izharfoster.com';
+      sheet.querySelector('.ahs-wa').href = window.IzharWA
+        ? window.IzharWA.link(msg) : 'https://wa.me/923215383544?text=' + encodeURIComponent(msg);
+      sheet.querySelector('.ahs-call').href = tel;
+      lastFocus = document.activeElement;
+      sheet.classList.add('is-open');
+      document.documentElement.classList.add('ahs-lock');
+      sheet.querySelector('.ahs-wa').focus({ preventScroll: true });
+      try { window.IzharTrack && window.IzharTrack.track('call_after_hours', { href: tel, location: from }); } catch (_) {}
+    }
+    function close() {
+      sheet.classList.remove('is-open');
+      document.documentElement.classList.remove('ahs-lock');
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }
+    window.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+      if (!a || a.hasAttribute('data-call-anyway') || window.IzharHours.isOpen()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const sec = a.closest('[data-track-section]');
+      open(a.getAttribute('href'), sec ? sec.dataset.trackSection
+        : a.closest('header') ? 'header' : a.closest('footer') ? 'footer' : 'body');
+    }, true);
+  })();
+
+  // Static "WhatsApp our team" buttons (60+ pages) shipped as text only.
+  // Give every WhatsApp button the real logo. (The old .fab-wa link, which
+  // printed the letters "WA" under the footer, was removed from the HTML.)
+  (function waButtonLogos() {
+    document.querySelectorAll('a.btn[href*="wa.me/"]').forEach((a) => {
+      if (!a.querySelector('svg')) a.insertAdjacentHTML('afterbegin', WA_LOGO);
+    });
   })();
 
   /* ── In-content WhatsApp (2026-09-24) ───────────────────────────────────
@@ -706,7 +847,7 @@
   function waLink(msg) {
     return window.IzharWA ? window.IzharWA.link(msg) : 'https://wa.me/923215383544?text=' + encodeURIComponent(msg);
   }
-  const ICO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 0C7.2 0 0 7.2 0 16c0 2.8.7 5.5 2.1 8L0 32l8.3-2.1c2.3 1.3 5 2.1 7.7 2.1 8.8 0 16-7.2 16-16S24.8 0 16 0zm7.3 22.6c-.3.9-1.9 1.8-2.7 1.9-.7.1-1.6.1-2.5-.2-.6-.2-1.3-.4-2.3-.8-4-1.7-6.7-5.8-6.9-6.1-.2-.3-1.6-2.2-1.6-4.2s1-2.9 1.4-3.4c.4-.4.8-.5 1.1-.5h.8c.2 0 .6-.1.9.7.3.8 1.2 2.8 1.2 3 .1.2.2.4 0 .7-.1.3-.2.4-.4.7l-.6.7c-.2.2-.4.4-.2.8.2.4 1 1.7 2.2 2.8 1.5 1.4 2.8 1.8 3.2 2 .4.2.6.2.9-.1.2-.3 1-1.2 1.3-1.6.3-.4.5-.3.9-.2.4.1 2.3 1.1 2.8 1.3.4.2.7.3.8.5 0 .2 0 1-.3 1.9z"/></svg>';
+  const ICO = WA_LOGO;
 
   (function inContentCtas() {
     if (/\/(contact|privacy|terms)(\.html)?\/?$/.test(location.pathname) || /\/tools\//.test(location.pathname)) return;

@@ -7031,7 +7031,7 @@ body:has(#wizard) .section { padding-top: 18px !important; }
 
   .mact {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;   /* WhatsApp carries the weight */
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);   /* WhatsApp carries the weight */
     gap: 6px;
     position: fixed;
     left: 0; right: 0; bottom: 0;
@@ -7078,6 +7078,18 @@ body:has(#wizard) .section { padding-top: 18px !important; }
   }
   .mact-wa:active { background: #1FB955; border-color: #1FB955; }
 
+  /* WhatsApp: logo beside a two-line label ("Chat on WhatsApp" / "Engineers
+     online"). After office hours the Call button is dropped (.mact--closed)
+     and WhatsApp takes its width, saying when we reply. */
+  .mact--closed { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+  .mact-wa { flex-direction: row; gap: 8px; padding: 6px 10px; }
+  .mact-wa .wa-logo { width: 24px; height: 24px; }
+  .mact-wa-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+  .mact-wa-txt b { font-weight: 800; font-size: .8rem; line-height: 1.05; letter-spacing: -.005em; }
+  .mact-wa-txt small { display: inline-flex; align-items: center; gap: 5px; font: 600 .62rem/1 var(--font-display); opacity: .88; }
+  .mact-dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px rgba(4, 36, 15, .25); animation: mact-pulse 2s ease-in-out infinite; }
+  @keyframes mact-pulse { 50% { opacity: .35; } }
+
   /* One bottom-anchored thing at a time. The bar replaces the FABs. */
   .ifc-fab, .ifc-panel, .lc-root, .lc-backdrop, .fab-wa {
     display: none !important;
@@ -7098,10 +7110,14 @@ body:has(#wizard) .section { padding-top: 18px !important; }
 @media (max-width: 380px) {
   .mact-btn { font-size: .66rem; }
   .mact-btn svg { width: 17px; height: 17px; }
+  .mact-wa { gap: 6px; padding: 6px 8px; }
+  .mact-wa .wa-logo { width: 22px; height: 22px; }
+  .mact-wa-txt b { font-size: .74rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mact { transition: none; }
+  .mact-dot { animation: none; }
 }
 
 @media print {
@@ -7450,3 +7466,72 @@ body:has(#wizard) .section { padding-top: 18px !important; }
 }
 .inline-cta-wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter, 24px); }
 @media (max-width: 720px) { .inline-cta-wrap { padding: 0 var(--mb-x, 16px); } }
+
+/* ============================================================
+   OFFICIAL WHATSAPP LOGO  —  .wa-logo  (js/main.v2.js WA_LOGO)
+   White on WhatsApp green, WhatsApp green on anything else. Never
+   recoloured, never the letters "WA". Always sized: the global
+   `svg { max-width: 100% }` reset would otherwise blow an unsized
+   one up to the width of its container.
+   ============================================================ */
+.wa-logo { flex: 0 0 auto; width: 1.2em; height: 1.2em; }
+.btn > .wa-logo { color: #25D366; margin-right: .5em; vertical-align: -.22em; }
+.btn-primary > .wa-logo,
+.mact-wa .wa-logo, .inline-cta-wa .wa-logo, .btn-wa > .wa-logo, .tool-quick-wa .wa-logo,
+.tool-title-wa .wa-logo, .calc-result-sheet-wa .wa-logo, .ahs-wa .wa-logo,
+.engineer-contact .wa-logo { color: #fff; }
+
+/* ============================================================
+   AFTER-HOURS CALL SHEET  —  .ahs  (js/main.v2.js afterHoursCalls)
+   Outside Mon–Fri 9–6 / Sat 9–1 PKT a tap on any tel: link opens this
+   instead of dialling: WhatsApp first, "Call anyway" as a small link.
+   Bottom sheet on phones, centred card on desktop.
+   ============================================================ */
+.ahs { position: fixed; inset: 0; z-index: 10001; display: none; }
+.ahs.is-open { display: block; }
+.ahs-backdrop { position: absolute; inset: 0; background: rgba(7, 27, 58, .58); }
+.ahs-card {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(440px, calc(100vw - 32px));
+  padding: 30px 24px 16px; border-radius: 18px;
+  background: #fff; color: var(--ink, #0E141F); text-align: center;
+  box-shadow: 0 24px 60px rgba(7, 27, 58, .35);
+}
+.ahs-x {
+  position: absolute; top: 6px; right: 6px; width: 44px; height: 44px;
+  border: 0; background: none; cursor: pointer;
+  font-size: 1.7rem; line-height: 1; color: var(--ink-2, #33404F);
+}
+.ahs-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px; margin: 0 0 10px;
+  font: 600 .7rem/1 var(--font-mono, ui-monospace, monospace);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2, #33404F);
+}
+.ahs-eyebrow::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--t-warm, #E36A1E); }
+.ahs-title { margin: 0 0 10px; font: 700 1.4rem/1.2 var(--font-display); letter-spacing: -.02em; color: var(--t-cold, #0A1F3D); }
+.ahs-body { margin: 0 0 20px; font-size: .95rem; line-height: 1.5; color: var(--ink-2, #33404F); }
+.ahs-body strong { color: var(--t-cold, #0A1F3D); white-space: nowrap; }
+.ahs-wa {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 0 20px; border-radius: 999px;
+  background: #25D366; color: #04240F !important;              /* 8.9:1 */
+  font-weight: 800; font-size: 1.02rem; text-decoration: none !important;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, .35);
+}
+.ahs-wa:hover { background: #1FB955; }
+.ahs-wa:focus-visible { outline: 3px solid var(--t-cold, #0A1F3D); outline-offset: 3px; }
+.ahs-wa .wa-logo { width: 26px; height: 26px; }
+.ahs-hours { margin: 14px 0 0; font: 500 .72rem/1.45 var(--font-mono, ui-monospace, monospace); color: var(--ink-2, #33404F); }
+.ahs-call {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-size: .85rem; color: var(--ink-2, #33404F) !important; text-decoration: underline;
+}
+html.ahs-lock, html.ahs-lock body { overflow: hidden; }
+@media (max-width: 720px) {
+  .ahs-card {
+    left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto;
+    padding: 28px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-radius: 20px 20px 0 0;
+  }
+  .ahs-title { font-size: 1.3rem; }
+}

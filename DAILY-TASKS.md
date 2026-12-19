@@ -8,6 +8,21 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-19 — GP§13: after-hours calls go to WhatsApp; official WhatsApp logo; mobile bar copy
+
+Owner brief: calls outside Pakistani office hours aren't picked up, so ask for WhatsApp then. WhatsApp itself is answered instantly at any hour. Use the real WhatsApp logo, and make the mobile CTA copy convert.
+
+- [x] `window.IzharHours` in `js/main.v2.js`: Mon–Fri 09–18, Sat 09–13 PKT (matches the `openingHoursSpecification`). Test switch `?hours=open|closed`.
+- [x] **Mobile bar.** In hours: "Chat on WhatsApp / Engineers online" · "Call now" · "Get quote". After hours: Call removed, WhatsApp widened to "WhatsApp us now / Instant reply, day or night".
+- [x] **After-hours call sheet.** Any `tel:` tap (170+ links) opens "Our phones are off. WhatsApp isn't." with a WhatsApp button first and "Call anyway" as a small link. The intercepted tap no longer logs `phone_click`, so unanswered night calls stop counting as Ads CONTACT conversions. New event `call_after_hours` (EVENTS.md §3).
+- [x] **Official WhatsApp glyph everywhere** (`WA_LOGO`): mobile bar, in-article cards, calculator buttons, closing banners, 60+ static "WhatsApp our team" buttons, desktop pill (now green with the logo). Removed the "WA" text link printed under the footer on 83 pages, and the hand-drawn icon.
+- [x] **Google Ads:** the account-level call asset (042-35383543), shown on every campaign 24/7, is now scheduled Mon–Fri 00:00–08:00 and Sat 00:00–03:00 account time (New York), i.e. 10:00–18:00 / 10:00–13:00 PKT in winter and 09:00–17:00 / 09:00–12:00 in summer. It stays inside office hours through the US DST switch. Rollback: clear `call_asset.ad_schedule_targets` on asset 402543125006.
+- [x] Cache versions bumped to `?v=20261219wa` (main.v2.js is served `immutable`).
+- [x] Tests: `verify-ads-tracking.mjs` all 50 checks pass, with 3 new after-hours checks; tracking pins `?hours=open` so it passes at any time of day. `verify-door-price.mjs` 66/66. `verify-wa-split.mjs` hits the same live-chat timeout before and after this change (open item above).
+- [ ] Owner: set the same hours on the Google Business Profile, so the map-pack "Call" button matches.
+
+---
+
 ## 2026-12-19 — GP§6: PIR sandwich panel ranking fix
 
 Diagnosis (GSC): the price terms are healthy (`sandwich panel price in pakistan` #2.4, `puf panel price` #1.5, `pir sandwich panel` #1.9). Three gaps:

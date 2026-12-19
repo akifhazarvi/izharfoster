@@ -94,7 +94,10 @@ await ctx.route('**/api/leads', async r => { if (r.request().method() !== 'POST'
     body: JSON.stringify({ ok: true, saved: true, lead_id: body.lead_id }) });
 });
 const p2 = await ctx.newPage();
-await p2.goto(`${BASE}/contact.html`, { waitUntil: 'domcontentloaded' });
+// Pin office hours open: after hours a tel: tap opens the WhatsApp sheet instead
+// of logging phone_click (checked separately below), and this suite must not
+// pass or fail by the time of day it runs.
+await p2.goto(`${BASE}/contact.html?hours=open`, { waitUntil: 'domcontentloaded' });
 await p2.waitForFunction(() => !!window.IzharTrack);
 
 check('click ref persists to a new page via localStorage',
@@ -116,6 +119,24 @@ await p2.evaluate(() => {
 ls = await leads(p2);
 check('email click logged as a lead', ls.some(l => l.channel === 'email'),
   JSON.stringify(ls.map(l => l.channel)));
+
+
+// After hours: a tel: tap must NOT log a phone lead (the call would ring out);
+// it opens the WhatsApp sheet. "Call anyway" in the sheet does log one.
+{
+  const p3 = await ctx.newPage();
+  await p3.goto(`${BASE}/contact.html?hours=closed`, { waitUntil: 'domcontentloaded' });
+  await p3.waitForFunction(() => !!window.IzharTrack);
+  const before = (await leads(p3)).filter(l => l.channel === 'phone').length;
+  await p3.evaluate(() => { const a = document.querySelector('a[href^="tel:"]'); a.removeAttribute('target'); a.click(); });
+  const after = (await leads(p3)).filter(l => l.channel === 'phone').length;
+  check('after hours: tel tap is not logged as a phone lead', after === before, `${before} -> ${after}`);
+  check('after hours: WhatsApp sheet opens instead', await p3.evaluate(() => !!document.querySelector('.ahs.is-open .ahs-wa[href*="wa.me/"]')));
+  await p3.waitForTimeout(2100);
+  await p3.evaluate(() => { const a = document.querySelector('.ahs-call'); a.addEventListener('click', e => e.preventDefault(), { once: true }); a.click(); });
+  check('after hours: "Call anyway" is logged as a phone lead', (await leads(p3)).some(l => l.channel === 'phone'));
+  await p3.close();
+}
 
 // ---------------------------------------------------------------------------
 // 5. Programmatic window.open(wa.me) — the concept-wizard / chat-widget path

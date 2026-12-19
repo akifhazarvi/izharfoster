@@ -10,6 +10,8 @@
 
 **WhatsApp lead routing:** two sales lines share the load — `923215383544` (line 1, what the static HTML ships) and `923004842467` (line 2). `waRouting()` at the top of `js/main.v2.js` assigns each visitor one line, sticky in `localStorage`, and rewrites every `wa.me` href + printed number at runtime. Anything that builds a WhatsApp URL must read `window.IzharWA.number()` with a line-1 fallback — never hard-code the number again. Anchors marked `data-wa-fixed` (the contact-page rows listing both lines) are exempt. Re-balance via `weight` in the `LINES` array; test with `?wa=a` / `?wa=b`. Regression suite: `node _kr_scrape/verify-wa-split.mjs` (32 checks; needs `python3 -m http.server 8090`).
 
+**Office hours + WhatsApp logo (2026-12-19):** phones are answered Mon–Fri 09:00–18:00 and Sat 09:00–13:00 PKT; WhatsApp is answered instantly at any hour, so WhatsApp copy never mentions a wait. `window.IzharHours` (top of `js/main.v2.js`) drives it: after hours the mobile bar drops Call, and any `tel:` tap opens the WhatsApp sheet (`.ahs`) instead of dialling, without logging `phone_click`. Test with `?hours=open` / `?hours=closed`. The only WhatsApp icon allowed is the official glyph in `WA_LOGO` / `window.IzharWA.logo` (white on #25D366, green on white). Never draw one by hand or print "WA". The Google Ads account-level call asset (Lahore landline) is scheduled to office hours too.
+
 **Priority pillars (grow):** Cold Stores · PIR Sandwich Panels (FireSafe PIR) · Refrigeration Systems
 **Secondary:** CA Stores · Insulated Doors · Refrigerated Vehicles · CEA Greenhouses
 **Deprioritize (keep on site, low visibility):** Plant Factories · Smart Cabins · Prefabricated Steel Buildings (PEB)
