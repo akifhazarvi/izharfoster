@@ -20,7 +20,30 @@ GSC, 16 months: "cold storage panels" 23 imp pos 4.0, "cold room panels" 8 imp p
   - Elsewhere on the page: a "Cold room panels" line in Panel types; FAQ 08 "How thick should cold room panels be?" (visible + FAQPage schema); meta description now says "wall, roof & cold room panels"; Service `dateModified` 2026-12-19. Title and H1 unchanged.
 - [x] **Contextual links to `#cold-room-panels` (7):** walk-in-cold-rooms ("PIR cold room panels"), cold-stores (existing text "cold store panels"), cold-storage-near-me, metro-ravi case study, cold room design guide (`#walls`), cost guide (panel table note, to `#cold-room-panel-thickness`), 3D cold room builder.
 - [ ] **Re-check GSC ~2027-01-16:** do the cold room/storage panel queries move from `/` to the PIR page, and does the PIR page hold pos ≤4?
-- [ ] **Owner decision still open:** the PIR page's panel table (50 mm PKR 6,500–8,500/m², 100 mm 10,500–12,500) differs from the cost guide's panel table (50 mm 4,500–7,500, 100 mm 6,500–10,500), and the PIR meta quotes the cost-guide range (4,500–15,500). The new cold room price line uses the PIR page's figures.
+- [x] **Panel prices aligned to the cost guide** (owner, 2026-12-19: "align PIR panel prices to cost guide"). See the next section.
+
+## 2026-12-19 — GP§6: panel prices aligned to the cost guide
+
+The cost guide is now canonical for panel prices as well as room prices (DECISIONS #7). Every panel-only price on the site now uses its `#panels` table (PIR 50 mm 4,500–7,500 · 75 mm 5,500–8,800 · 100 mm 6,500–10,500 · 125 mm 8,000–13,000 · 150 mm 9,500–15,500 PKR/m²) and its `#cities` premiums over Lahore.
+
+- [x] **`services/pir-sandwich-panels.html`:**
+  - Price table: the 5 cost-guide thicknesses with PKR/m² and PKR/sqft. It was 50/60/80/100/150 with 60 and 150 "project-priced". The three columns put the use under the thickness, because the 4-column version broke digits apart on phones.
+  - City table: the cost guide's percentages (Punjab +1–3%, Karachi +3–5%, Islamabad/Rawalpindi +5–8%, Peshawar/Quetta +6–10%) replace the flat Rs 150/350/450 per m² freight; Karachi and Islamabad are separate rows now.
+  - 4×8 sheet line: Rs 13,400–22,300 ex-works, 13,800–23,400 Karachi, 14,000–24,100 Islamabad/Rawalpindi.
+  - Cold room price line; Service `offers` 4,500–15,500 (was 6,500–12,500). The meta description already said 4,500–15,500.
+- [x] **Panel price calculator** (`js/tools/data-panel-prices.json`, `js/tools/panel-price.js`, `tools/panel-price.html`):
+  - Base bands set to the cost guide. 60 and 80 mm are interpolated between neighbouring rows and flagged as such; 125 and 150 mm are now publishable.
+  - Flat freight replaced by `city_premium_pct` (low % on min, high % on max); 6 zones, with Karachi split from Islamabad and coastal Sindh added. Old `karachi_islamabad` links map to Karachi.
+  - EPS multiplier 0.60 → 0.67, which reproduces the guide's EPS column; PU stays at 0.85.
+  - FAQ schema, method text, sources and the field hint rewritten. Script and JSON are loaded with `?v=20261219` so cached copies can't mix.
+- [x] **Blogs:**
+  - PUF vs EPS vs PIR: summary table, thickness table (all three cores from the guide), 4×8 sheet prices, and both FAQs (visible + schema).
+  - How-to-start: core table and PIR thickness list.
+  - PIR thermal primer: the 100 → 125 mm cost step is ~20–25% (was 15–20%, with a "18–24 month" payback). The EPS 100 → PIR 125 premium on 2,000 m³ is Rs 14–28 lakh at PKR 3,500–5,500/m² (was Rs 4–7 lakh); the 25-year saving it quotes (Rs 35–55 lakh) still exceeds it.
+- [x] **Karachi page:** "125 vs 100 mm costs PKR 350–450/m² more, pays back in 2–3 years" replaced with "about PKR 1,500–2,500 per m² at our cost guide rates", with no payback figure.
+- [x] **Styleguide sample table** updated to match.
+- [x] **Checks:** `node _kr_scrape/verify-panel-prices.mjs` (needs :8090) passes 89/89. It covers every city and thickness in the calculator, the EPS check, the legacy link, the interpolation warnings, Service offers, JSON-LD parse, no old figures, and no overflow or JS errors at 375 and 1366 px on 6 pages.
+- Not changed: the cost calculator's `panel_pkr_per_m2` (supply + install, already fitted to the guide's room totals). The cost guide's own text says "PIR's 10–15% premium over PU and 25–35% over EPS", but its table works out at ~12–18% and ~40–50%. That is a wording issue inside the canonical source, left for the owner.
 
 ## 2026-12-19 — GP§6: blast freezer ranking fix
 

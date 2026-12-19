@@ -1,5 +1,5 @@
 {
-  "$comment": "FireSafe PIR sandwich panel indicative price bands — Pakistan. Panel-only, ex-works Lahore plant. Excludes structural support, freight, installation. Izhar premium positioning at market median +15-18%, justified by FireSafe PIR (B1 fire class, lambda 0.022 W/m·K aged, eco-pentane).",
+  "$comment": "FireSafe PIR sandwich panel indicative price bands — Pakistan. Panel-only, ex-works Lahore plant, 0.5 mm pre-painted steel facings. These are the PIR rates published in the 2026 cost guide (blog/cold-storage-cost-pakistan-2026-buyers-guide#panels), which the owner made canonical on 2026-12-19: 50 mm 4,500–7,500, 75 mm 5,500–8,800, 100 mm 6,500–10,500, 125 mm 8,000–13,000, 150 mm 9,500–15,500 PKR/m². 60 and 80 mm are not cost-guide rows; they are interpolated linearly between the neighbouring rows (50/75 and 75/100). Mid = midpoint. Excludes structural support and installation.",
   "currency": "PKR",
   "unit": "per_m2",
   "uncertainty_band_pct": 15,
@@ -8,9 +8,9 @@
       "thicknessMm": 50,
       "uValueSI": 0.36,
       "label": "Ambient warehouse / prefab — most common 4×8 ft wall panel",
-      "priceMin": 6500,
-      "priceMid": 7500,
-      "priceMax": 8500,
+      "priceMin": 4500,
+      "priceMid": 6000,
+      "priceMax": 7500,
       "confidence": "medium",
       "publishable": true,
       "useCase": "Ambient warehouse, prefab buildings, light-duty rooms"
@@ -19,31 +19,33 @@
       "thicknessMm": 60,
       "uValueSI": 0.31,
       "label": "Light-duty cold rooms",
-      "priceMin": 7500,
-      "priceMid": 8500,
-      "priceMax": 9500,
+      "priceMin": 4900,
+      "priceMid": 6450,
+      "priceMax": 8000,
       "confidence": "low",
       "publishable": false,
-      "useCase": "Light-duty cold rooms +5 to +15°C"
+      "useCase": "Light-duty cold rooms +5 to +15°C",
+      "priceNote": "60 mm is not a row in our published price table. This band is interpolated between the 50 and 75 mm rates, and the final price is confirmed by quote."
     },
     {
       "thicknessMm": 80,
       "uValueSI": 0.25,
       "label": "Chillers (0 to +5°C), food processing",
-      "priceMin": 9000,
-      "priceMid": 10000,
-      "priceMax": 11000,
-      "confidence": "medium",
-      "publishable": true,
-      "useCase": "Chillers (0 to +5°C), food processing"
+      "priceMin": 5700,
+      "priceMid": 7425,
+      "priceMax": 9150,
+      "confidence": "low",
+      "publishable": false,
+      "useCase": "Chillers (0 to +5°C), food processing",
+      "priceNote": "80 mm is not a row in our published price table. This band is interpolated between the 75 and 100 mm rates, and the final price is confirmed by quote."
     },
     {
       "thicknessMm": 100,
       "uValueSI": 0.19,
       "label": "Cold stores, pharma 2–8°C",
-      "priceMin": 10500,
-      "priceMid": 11500,
-      "priceMax": 12500,
+      "priceMin": 6500,
+      "priceMid": 8500,
+      "priceMax": 10500,
       "confidence": "medium",
       "publishable": true,
       "useCase": "Cold stores (−5 to 0°C), pharma 2–8°C envelopes"
@@ -52,27 +54,27 @@
       "thicknessMm": 125,
       "uValueSI": 0.156,
       "label": "Freezers",
-      "priceMin": 12500,
-      "priceMid": 14000,
-      "priceMax": 15500,
-      "confidence": "low",
-      "publishable": false,
+      "priceMin": 8000,
+      "priceMid": 10500,
+      "priceMax": 13000,
+      "confidence": "medium",
+      "publishable": true,
       "useCase": "Walk-in freezers −18 to −25°C"
     },
     {
       "thicknessMm": 150,
       "uValueSI": 0.13,
       "label": "Freezers and blast freezers",
-      "priceMin": 14000,
-      "priceMid": 15750,
-      "priceMax": 17500,
-      "confidence": "low",
-      "publishable": false,
+      "priceMin": 9500,
+      "priceMid": 12500,
+      "priceMax": 15500,
+      "confidence": "medium",
+      "publishable": true,
       "useCase": "Freezers and blast freezers (−25 to −40°C)"
     }
   ],
   "material_multipliers": {
-    "$comment": "Multiplier vs the PIR baseline price bands. Derived from cross-validated Pakistan market data (Silver Steel Mills, Golden Steel Mill, Portaking, OLX, 2026). PIR = premium fire-rated baseline; PUF ~0.85x; EPS ~0.60x. EPS is economy/thermocol, lower fire + thermal performance.",
+    "$comment": "Multiplier vs the PIR baseline price bands, checked against the PU and EPS columns of the 2026 cost guide panel table: PU runs 0.84–0.90× the PIR rate (0.85 used), EPS 0.67–0.72× (0.67 used, which reproduces the guide's 50 mm EPS band exactly). EPS is economy/thermocol, lower fire + thermal performance.",
     "pir": {
       "multiplier": 1.0,
       "label": "FireSafe PIR — B1 fire-rated, λ 0.022 (premium)",
@@ -88,7 +90,7 @@
       "note": "Good thermal performance, lower fire class than PIR. Common for cold rooms."
     },
     "eps": {
-      "multiplier": 0.6,
+      "multiplier": 0.67,
       "label": "EPS — expanded polystyrene / thermocol (economy)",
       "fire": "E (combustible)",
       "lambda": 0.036,
@@ -166,11 +168,31 @@
       }
     ]
   },
-  "freight_pkr_per_m2": {
-    "$comment": "Indicative freight from Lahore plant per m² of panel. Linear approximation. Real freight depends on truck count, route, and palletisation.",
-    "lahore_local": 0,
-    "punjab_intercity": 150,
-    "karachi_islamabad": 350,
-    "kpk_balochistan": 450
+  "city_premium_pct": {
+    "$comment": "Premium over the Lahore ex-works price, from the 2026 cost guide city table (#cities). [low, high] %: low applies to the min band, high to the max band, midpoint to the mid. Bulk orders (1,500+ m²) usually see a smaller premium, confirmed at quote. Replaced the flat per-m² freight (150/350/450) on 2026-12-19.",
+    "lahore_local": [
+      0,
+      0
+    ],
+    "punjab_intercity": [
+      1,
+      3
+    ],
+    "karachi": [
+      3,
+      5
+    ],
+    "islamabad_rawalpindi": [
+      5,
+      8
+    ],
+    "kpk_balochistan": [
+      6,
+      10
+    ],
+    "coastal": [
+      8,
+      12
+    ]
   }
 }

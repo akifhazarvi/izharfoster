@@ -1,6 +1,6 @@
 /* ==========================================================================
    PANEL PRICE ESTIMATOR — Tool 9
-   Indicative PKR price for FireSafe PIR sandwich panels — Pakistan, Q2 2026.
+   Indicative PKR price for FireSafe PIR sandwich panels — Pakistan, 2026 cost guide rates.
    Live updates as user changes thickness / facing / length / quantity / city.
    ========================================================================== */
 
@@ -48,7 +48,8 @@
     mathBody: $('math-body'),
   };
 
-  const data = await getData('data-panel-prices');
+  // Versioned URL: the JSON and this script change together (city premium replaced flat freight, 2026-12-19)
+  const data = await fetch('../js/tools/data-panel-prices.json?v=20261219').then(r => r.json());
 
   // Populate material dropdown (PIR / PUF / EPS) — answers the puf/eps/pir price queries
   if (els.material && data.material_multipliers) {
@@ -94,10 +95,12 @@
 
   // Populate city dropdown
   const cities = [
-    { value: 'lahore_local', label: 'Lahore (ex-works — no freight)' },
-    { value: 'punjab_intercity', label: 'Punjab intercity (Faisalabad, Multan, Sialkot…)' },
-    { value: 'karachi_islamabad', label: 'Karachi / Islamabad / Rawalpindi' },
-    { value: 'kpk_balochistan', label: 'KPK / Balochistan (Peshawar, Quetta…)' },
+    { value: 'lahore_local', label: 'Lahore (ex-works)' },
+    { value: 'punjab_intercity', label: 'Faisalabad / Multan / Sialkot (+1–3%)' },
+    { value: 'karachi', label: 'Karachi (+3–5%)' },
+    { value: 'islamabad_rawalpindi', label: 'Islamabad / Rawalpindi (+5–8%)' },
+    { value: 'kpk_balochistan', label: 'Peshawar / Quetta (+6–10%)' },
+    { value: 'coastal', label: 'Gwadar / coastal Sindh (+8–12%)' },
   ];
   cities.forEach(c => {
     const opt = document.createElement('option');
@@ -149,19 +152,21 @@
     const tier = data.volume_discounts.tiers.find(t => qtyM2 >= t.minM2 && qtyM2 < t.maxM2);
     const volumeDiscount = tier?.discount || 0;
 
-    // Freight
+    // City premium over the Lahore ex-works price (2026 cost guide): low % on min, high % on max, midpoint on mid
     const cityKey = els.city.value;
-    const freightPerM2 = data.freight_pkr_per_m2[cityKey] || 0;
+    const [pLo, pHi] = (data.city_premium_pct[cityKey] || [0, 0]).map(x => x / 100);
+    const pMid = (pLo + pHi) / 2;
+    const pct = x => `${+(x * 100).toFixed(1)}%`;
 
     // Compute PKR/m² band
     const minBase = panel.priceMin * materialMult * facingMult * lengthMult * (1 - volumeDiscount);
     const midBase = panel.priceMid * materialMult * facingMult * lengthMult * (1 - volumeDiscount);
     const maxBase = panel.priceMax * materialMult * facingMult * lengthMult * (1 - volumeDiscount);
 
-    // Final per-m² band (incl freight)
-    const minPerM2 = minBase + freightPerM2;
-    const midPerM2 = midBase + freightPerM2;
-    const maxPerM2 = maxBase + freightPerM2;
+    // Final per-m² band (incl city premium)
+    const minPerM2 = minBase * (1 + pLo);
+    const midPerM2 = midBase * (1 + pMid);
+    const maxPerM2 = maxBase * (1 + pHi);
 
     // Total PKR for the order
     const totalMin = minPerM2 * qtyM2;
@@ -195,29 +200,29 @@
 
     const subtotalMid = panel.priceMid * materialMult * facingMult * lengthMult * qtyM2;
     const discountAmt = subtotalMid * volumeDiscount;
-    const freightAmt = freightPerM2 * qtyM2;
+    const freightAmt = (subtotalMid - discountAmt) * pMid;
     const totalNet = subtotalMid - discountAmt + freightAmt;
 
     els.lineSubtotal.textContent = `Rs ${fmt(subtotalMid)}`;
     els.lineDiscount.textContent = volumeDiscount > 0
       ? `−Rs ${fmt(discountAmt)} (${(volumeDiscount * 100).toFixed(0)}% — ${tier.label})`
       : '—';
-    els.lineFreight.textContent = freightPerM2 > 0
-      ? `Rs ${fmt(freightAmt)} (Rs ${freightPerM2}/m²)`
+    els.lineFreight.textContent = pHi > 0
+      ? `Rs ${fmt(freightAmt)} (+${pct(pMid)}, mid of ${pct(pLo)}–${pct(pHi)})`
       : '—';
     els.lineTotal.textContent = `Rs ${fmt(totalNet)}`;
 
     // Confidence note
     if (!panel.publishable) {
       els.publishWarning.style.display = 'block';
-      els.publishWarning.textContent = `${thicknessMm} mm is marked "Project-priced" — public market data is thin for this thickness. The estimate above uses our internal sales-team band, but the final number is confirmed by quote.`;
+      els.publishWarning.textContent = panel.priceNote || `${thicknessMm} mm is marked "Project-priced": the final number is confirmed by quote.`;
     } else {
       els.publishWarning.style.display = 'none';
     }
 
     els.confidenceNote.textContent = panel.confidence === 'medium'
-      ? 'Indicative band ±15%. Anchored to current Pakistan market data and a steel-coil cost build.'
-      : 'Indicative band ±20%. Quote-confirmed for this thickness.';
+      ? 'Indicative band, using the same PIR rates as our 2026 cost guide. Final price confirmed at quote.'
+      : 'Interpolated band. Final price confirmed at quote.';
 
     // Summary line for CTAs
     const summary = `${thicknessMm} mm ${matName} panel · ${data.facing_multipliers[facingKey].label.split(':')[0]} facing · ${fmt(qtyM2, 0)} m² · ${cities.find(c => c.value === cityKey)?.label || ''} → indicative Rs ${fmt(totalMin)} – ${fmt(totalMax)} (mid Rs ${fmt(totalMid)})`;
@@ -241,7 +246,7 @@
     // Show-the-math
     if (els.mathBody) {
       els.mathBody.innerHTML = `
-        <p><strong>Step 1 — Base PKR/m² for ${thicknessMm} mm (PIR baseline, 2026 market data):</strong><br>
+        <p><strong>Step 1 — Base PKR/m² for ${thicknessMm} mm (PIR baseline, 2026 cost guide${panel.priceNote ? ', interpolated' : ''}):</strong><br>
         Min ${fmt(panel.priceMin)} · Mid ${fmt(panel.priceMid)} · Max ${fmt(panel.priceMax)}</p>
 
         <p><strong>Step 2 — Material multiplier (${matName}, λ ${material.lambda ?? '—'}):</strong> × ${materialMult.toFixed(2)} ${materialKey !== 'pir' ? `<span style="color:var(--ink-2)">— ${material.note || ''}</span>` : ''}</p>
@@ -251,7 +256,7 @@
 
         <p><strong>Step 5 — Volume discount tier:</strong> ${tier?.label || '—'} ${volumeDiscount > 0 ? `(−${(volumeDiscount * 100).toFixed(0)}%)` : ''}</p>
 
-        <p><strong>Step 6 — Freight from Lahore (${cityKey.replace(/_/g, ' ')}):</strong> + Rs ${freightPerM2}/m²</p>
+        <p><strong>Step 6 — City premium over Lahore (${cities.find(c => c.value === cityKey)?.label || cityKey}):</strong> min +${pct(pLo)} · mid +${pct(pMid)} · max +${pct(pHi)}</p>
 
         <p><strong>Step 7 — Per-m² band after all factors:</strong><br>
         Min Rs ${fmt(minPerM2)} · Mid Rs ${fmt(midPerM2)} · Max Rs ${fmt(maxPerM2)}</p>
@@ -260,7 +265,7 @@
         Rs ${fmt(totalMin)} – Rs ${fmt(totalMax)}</p>
 
         <p style="font-size:.75em;color:var(--ink-2);margin-top:1em;border-top:1px solid var(--paper-3);padding-top:.75em;">
-        Methodology: bands derived from current Pakistan market data plus a steel-coil cost build (PPGI ~PKR 197,000/ton + PIR foam + 35% manufacturing/margin). Izhar premium positioning over PU public median justified by FireSafe PIR specification (B1 fire class, λ 0.022 W/m·K aged BS EN 14509, eco-pentane blowing agent). Indicative — final quote on application.
+        Methodology: PIR base bands and city premiums are the published rates in our 2026 cold storage cost guide; 60 and 80 mm are interpolated between neighbouring rows. FireSafe PIR specification: B1 fire class, λ 0.022 W/m·K aged BS EN 14509, eco-pentane blowing agent. Indicative — final quote on application.
         </p>
       `;
     }
@@ -279,6 +284,7 @@
 
   // Restore from URL
   const state = readState();
+  const cityKeyNow = k => (k === 'karachi_islamabad' ? 'karachi' : k);
   if (state.m && els.material) els.material.value = state.m;
   if (state.t) els.thickness.value = state.t;
   if (state.f) els.facing.value = state.f;
@@ -291,7 +297,7 @@
       btn.setAttribute('aria-pressed', 'true');
     }
   }
-  if (state.c) els.city.value = state.c;
+  if (state.c) els.city.value = cityKeyNow(state.c);
 
   // Initial compute
   compute();
@@ -329,8 +335,8 @@
         ],
         math: els.mathBody?.innerText || '',
         sources: [
-          'Indicative bands from cross-validated Pakistan market data (Silver Steel Mills, Golden Steel Mill, Portaking), 2026.',
-          'PIR baseline: BS EN 14509 aged λ 0.022 W/m·K, B1 fire class. Material multipliers: PUF ×0.85, EPS ×0.60.',
+          'PIR base bands: Izhar Foster 2026 cold storage cost guide (50, 75, 100, 125, 150 mm); 60 and 80 mm interpolated. City premiums from the same guide.',
+          'PIR baseline: BS EN 14509 aged λ 0.022 W/m·K, B1 fire class. Material multipliers: PUF ×0.85, EPS ×0.67.',
           'Final price confirmed by quote — imported PU-chemical and steel-coil inputs drift quarter to quarter.',
         ],
       }),
@@ -340,7 +346,7 @@
         if (s.facing) els.facing.value = s.facing;
         if (s.length) els.length.value = s.length;
         if (s.qty) els.qty.value = s.qty;
-        if (s.city) els.city.value = s.city;
+        if (s.city) els.city.value = cityKeyNow(s.city);
         if (s.qtyUnit) {
           const btn = els.qtyUnit.querySelector(`button[data-val="${s.qtyUnit}"]`);
           if (btn) {
