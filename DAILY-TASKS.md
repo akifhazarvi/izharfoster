@@ -8,6 +8,18 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-19 — GP§6: blast freezer ranking fix
+
+Diagnosis (GSC): `/services/blast-freezers` is climbing on its own. Mobile `blast freezer price in pakistan` went #7.1 (Sep) → #2.1 (Dec), and `blast freezer` #6.7 (Oct) → #3.8 (Dec). But the head term `blast freezer` (142 imp/90d, **0 clicks**) is split between the service page and the blog guide (#5.7). The blog guide had no body link to the service page, and only 7 pages linked it in body copy (73 anchors were the footer's "Blast Freezers"). Biggest informational gap: `how cold is a blast freezer` (100 imp, blog #27).
+
+- [x] `services/blast-freezers.html`: `#price` opens with an answer-first price summary (the page's own published bands, no new figures); "built to order" line for `for sale` queries; meta description now leads with price. Title and H1 unchanged, since the page is rising.
+- [x] Blog guide: `#how-cold` "How cold is a blast freezer?" (−35 to −40 °C air, 3–8 m/s, −18 °C core in 4–8 h, vs a normal freezer). Plus 3 links to the service page: answer, conclusion and related reading.
+- [x] 12 more contextual links: cost guide, start-a-business guide, export, demand, doors and refrigeration posts; Karachi and Lahore pages; Connect Logistics and Iceland case studies; refrigeration and PIR service pages.
+- [ ] **Owner — price conflict:** service page says batch room 2–5 t/day PKR 15–40 m; blog guide says 50–100 m³ batch PKR 18–35 m (and IQF spiral PKR 80–250 m vs service page "60 m+"); cost guide says PKR 35,000–55,000/m³, which implies far less. Pick one set and we align all three.
+- [ ] Re-check GSC around 2027-01-16: which page ranks for `blast freezer`, and `how cold is a blast freezer` position.
+
+---
+
 ## 2026-12-19 — GP§13: after-hours calls go to WhatsApp; official WhatsApp logo; mobile bar copy
 
 Owner brief: calls outside Pakistani office hours aren't picked up, so ask for WhatsApp then. WhatsApp itself is answered instantly at any hour. Use the real WhatsApp logo, and make the mobile CTA copy convert.
