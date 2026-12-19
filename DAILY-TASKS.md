@@ -20,7 +20,12 @@ Review + changes: `ADS-DOORS-2026-12.md`. Ads plan: ADS-PLAN §B8 (cap) and §B1
 - [x] Events `door_estimated` / `door_lead` documented in EVENTS.md §8.2. Not key events.
 - [x] `node _kr_scrape/verify-door-price.mjs`: 66/66 passing. `verify-ads-tracking.mjs` passes.
 - [x] **Owner (gate before deploy):** door option prices confirmed 2026-12-19: (heated frame Rs 12k/m, motor Rs 350k, vision panel Rs 45k, stainless +18%, gas-tight +15%, strip Rs 9k/m², air curtain Rs 120k + Rs 90k/m). These are estimates on top of the base door prices already in the cost calculator.
-- [ ] After deploy: Door Price ad group final URL → `/tools/door-price`; doors sitelink descriptions → "Sizes and PKR prices"; add a "Door Price Calculator" sitelink to the Cold store campaign; enable the doors campaign.
+- [x] Deployed `82bb915`. Door Price ads → `/tools/door-price`; doors sitelink now says "Sizes and PKR prices"; "Door Price Calculator" sitelink on Cold store + Doors; **doors campaign enabled** at $3/day.
+- [x] Door keyword research (Keyword Planner, 3,533 ideas): added 70 cold room/CA door keywords, a **CA & Specialist Doors** ad group (gas-tight, CA, ripening, hermetic), Zamtas, and 47 house/shop/AC-curtain negatives. 115 keywords in total, all exact or phrase.
+- [x] Own-ranking check: the big #1–3 PIR terms already get no ad impressions. Only $29.64 of $2,309 (90 days) leaked onto top-3 terms. 4 exact negatives added where we rank and the ad converts nothing.
+- [x] Competitors ad group in Cold store: KoldKraft, Cold Craft, MA Engineering, Koldware, Kooltech, Coldmax, Sultani, with a comparison ad that never names them.
+- [ ] SEO competitor fight, GP§6: "cold store manufacturers in pakistan" fell from #3.9 to #8.3 on mobile, behind KoldKraft, Kooltech and Koldware. Then sandwich panel (#7.1), blast freezer (#6), cold store (#6.1), cold storage lahore (#7.7), sandwich panel price in rawalpindi/islamabad (#9.4/#7.0).
+- [ ] 2027-01-02: first doors search-term review; check the Competitors ad group's cost per conversion (keep it if under $8).
 - [ ] **2027-01-01:** budgets Cold $24 · PIR $19 · Doors $3 ($46/day). An automated rule can do it; rules are created in the Ads UI only.
 - [ ] **2027-01-02:** check the cold store campaign under the $5 target CPA. If conversions fell more than 30%, loosen it to $7.
 - [ ] Paid form leak: 142 `form_start` → 5 `form_submit` in 30 days. Shorten the form or lead with WhatsApp on paid landings.

@@ -633,8 +633,11 @@ If CTR is fine but CVR is below 1%, the problem is the landing page, not the ads
 
 ## §B13 — Doors campaign (`GADS_SEARCH_Doors_PK`, added 2026-12-19)
 
-**Status: built and PAUSED** (campaign id 24648247389). Full review and
-rationale: `ADS-DOORS-2026-12.md`.
+**Status: ENABLED 2026-12-19** (campaign id 24648247389) after deploy `82bb915`.
+4 ad groups (Cold Room Doors · High-Speed & Industrial · Door Price → `/tools/door-price` ·
+CA & Specialist Doors), 115 exact/phrase keywords, 107 campaign negatives. Full review,
+keyword research and rationale: `ADS-DOORS-2026-12.md` (local only, not committed:
+the repo is public).
 
 - **Demand is tiny.** Keyword Planner, Pakistan: about 10–20 searches a month
   per door term. Six months of broad match matched about 30 door impressions.
@@ -654,6 +657,13 @@ rationale: `ADS-DOORS-2026-12.md`.
 - **Before enabling:** the owner confirms the door option prices
   (`js/tools/data-door-prices.json` → `options`). Then deploy, point the Door
   Price ad group at `/tools/door-price`, enable, and review after 14 days.
+- **Competitor brands** (same day, Cold store campaign → "Competitors" ad group):
+  exact and phrase match on KoldKraft, Cold Craft, MA Engineering, Koldware,
+  Kooltech, Coldmax and Sultani, with a comparison ad that never names them.
+  These searches already converted at $4–8 each through broad match.
+- **Own-ranking rule:** add an exact negative only where we rank top 3 on
+  mobile AND the ad adds no conversions. Keep paying where the ad still adds
+  cheap conversions. Re-check every quarter.
 - **Graduation:** raise the budget toward $6.50/day only if the campaign hits
   its budget on most days. Move to Maximize Conversions after about 15
   conversions.
