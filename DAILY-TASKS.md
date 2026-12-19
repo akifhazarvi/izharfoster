@@ -8,6 +8,19 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-19 — GP§6: PIR sandwich panel ranking fix
+
+Diagnosis (GSC): the price terms are healthy (`sandwich panel price in pakistan` #2.4, `puf panel price` #1.5, `pir sandwich panel` #1.9). Three gaps:
+1. **Head term `sandwich panel`** (457 imp/90d, 3 clicks): desktop #1.6–3.4 in Jun–Aug, #7.4 in Dec; mobile 6.3 → 8.5. The title was already price-led in Jun–Aug, so the title is not the cause. The page never said what a sandwich panel is.
+2. **Manufacturer terms lost:** `sandwich panel manufacturers in lahore` (253 imp/16 mo) and `… in pakistan` (203) ranked about #5 on the legacy `/pir-panels/` URL, whose H2 said "Sandwich Panels Manufactures". They have had no impressions since October; the new page never inherited them.
+3. **City price terms #6–9**, split between `/tools/panel-price` and the PIR page: Karachi (190 imp), Islamabad (179), Rawalpindi (127 + 141 for 4x8). No page gave a delivered price for those cities.
+
+- [x] `services/pir-sandwich-panels.html`: new `#what-is` ("What is a sandwich panel?"), `#price-by-city` (delivered PKR/m² for Lahore, Punjab, Karachi/Islamabad/Rawalpindi, KPK/Balochistan = page bands + the calculator's own freight rates; per-4×8-sheet figures), `#manufacturers` ("Sandwich panel manufacturers in Pakistan: what to check", 5 questions, site facts only). Title and H1 unchanged.
+- [x] Contextual links to the PIR page from 15 pages: homepage since-strip, Lahore ("sandwich panel manufacturer in Lahore"), Karachi and Islamabad (city price anchors → `#price-by-city`), prefab, CA stores, panel price tool, and 8 case studies. Before: 73 of ~100 anchors were the footer's "PIR Sandwich Panels".
+- [ ] Re-check GSC around 2027-01-16: `sandwich panel` desktop/mobile position, whether manufacturer queries return, city price terms.
+
+---
+
 ## 2026-12-19 — GP§6: "cold store manufacturers in pakistan" ranking fix
 
 Diagnosis (GSC, 16 months): Google ranks the **homepage** for this query (617 imp, avg #5.6; mobile #3.1 in Nov, #8.0 in Dec, which lines up with the December core update, before the Dec 15 changes). `/services/cold-stores` has never ranked for it (29 imp, #46.7) even after the Dec 15 retitle, because 78 of 79 internal anchors to it said "Industrial & Commercial Cold Stores" and none said "manufacturer". Competitor pages are thin (KoldKraft homepage 650 words, Kooltech 313, Koldware 827), so relevance signals, not content depth, are the gap.
