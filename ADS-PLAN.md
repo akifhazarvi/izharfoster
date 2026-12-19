@@ -671,6 +671,12 @@ the repo is public).
   Panel Prices → `/tools/panel-price` · Cold Room Panels · Wall & PIR Panels ·
   PUF Panels · Manufacturer). The non-price groups carry price/rate/cost
   negatives so price searches reach the calculator group.
+- **Cold store structure** (2026-12-19): 6 ad groups (Cost & General ·
+  Cold Room Prices → `/services/walk-in-cold-rooms` · Refrigeration Machines →
+  `/services/refrigeration-systems` · Business & Investment · Manufacturers ·
+  Competitors → `/services/cold-stores`). Cost & General carries no routing
+  negatives on purpose: the broad "cold storage cost" keyword wins
+  machine/maker/room searches at $1.30–2.90 per conversion.
 - **Own-ranking rule:** add an exact negative only where we rank top 3 on
   mobile AND the ad adds no conversions. Keep paying where the ad still adds
   cheap conversions. Re-check every quarter.
