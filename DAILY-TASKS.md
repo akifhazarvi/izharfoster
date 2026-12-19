@@ -8,6 +8,19 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-19 — GP§6: "cold store manufacturers in pakistan" ranking fix
+
+Diagnosis (GSC, 16 months): Google ranks the **homepage** for this query (617 imp, avg #5.6; mobile #3.1 in Nov, #8.0 in Dec, which lines up with the December core update, before the Dec 15 changes). `/services/cold-stores` has never ranked for it (29 imp, #46.7) even after the Dec 15 retitle, because 78 of 79 internal anchors to it said "Industrial & Commercial Cold Stores" and none said "manufacturer". Competitor pages are thin (KoldKraft homepage 650 words, Kooltech 313, Koldware 827), so relevance signals, not content depth, are the gap.
+
+- [x] **Internal links with descriptive anchors, 18 pages** (Step 2 of the Dec 15 plan). One natural sentence each, anchors varied: homepage since-strip, Lahore/Karachi/Islamabad/near-me city pages, solutions, industries, projects, pharma, refrigeration, walk-in rooms, two cold-storage blog posts, and 5 case studies (Connect Logistics, Emirates, Iceland, Sharaf, TCCEC).
+- [x] Homepage hero sub now opens "Cold storage in Pakistan, …" (exact phrase once, per Step 2).
+- [x] **`GP§6 #20` done:** `services/cold-stores.html` gains "What to ask any cold store manufacturer in Pakistan" (`#choosing`), an answer-first paragraph plus 5 buyer questions using site facts only.
+- [ ] **Owner — map pack** (shown on 10 of 14 mobile searches; we appear in 1): GBP primary category "Refrigeration equipment supplier" or "Cold storage facility" checked against KoldKraft's; ask recent clients for reviews (21 vs KoldKraft's ~100).
+- [ ] **Owner — citations:** list the business on the main Pakistani B2B directories with exactly the same name, address and phone as GBP.
+- [ ] Re-check GSC around 2027-01-16: which URL ranks for the query, and mobile position. Expect 2–4 weeks for re-crawl; a switch from homepage to the service page may dip briefly first.
+
+---
+
 ## 2026-12-19 — GP§14: door size & price calculator; Ads cut to the USD 1,500 cap; doors campaign built paused
 
 Review + changes: `ADS-DOORS-2026-12.md`. Ads plan: ADS-PLAN §B8 (cap) and §B13 (doors).
@@ -697,7 +710,7 @@ Commits: `43a05bb` (CTR fixes), `df83579` (city pages) — both on `main`.
 
 - [x] **`GP§7 #1` — pharma page commercial + informational rebuild** — added 4 new H2 sections to `services/pharmaceutical-cold-storage.html` (524 lines, +37%) targeting zero-click GSC queries: "The pharmaceutical cold chain — what it is and why every link matters" (captures `what is cold chain`, `pharma cold chain`, `cold chain meaning`, `importance of cold chain in pharmaceutical industry` — 174 imp combined, currently routed to legacy /blogs/ URLs at pos 54–84); "Pharmaceutical cold storage manufacturer in Pakistan — what we build and how we build it" (captures `cold storage manufacturer` pos 58, `cold store manufacturers in pakistan` 43 imp pos 11, `pharmaceutical cold storage manufacturer`); "Types of pharmaceutical cold rooms we build" with 8-row class table (captures `cold room in pharmaceutical industry`, `pharma cold room`, `pharmaceutical cold room`, `vaccine cold room`); "WHO GMP and the cold-chain regulatory stack" + "WHO PQS-compliant vaccine cold storage" (captures `gmp cold storage`, `WHO TRS 961`, `WHO PQS E003`). FAQ expanded 8 → 18 items covering exact-match informational queries. Service schema upgraded with `hasOfferCatalog` (8 cold-room types) and `additionalProperty` array (18 spec PropertyValues — temperature range, redundancy, panel λ, fire class, design ambient, lead times, design life, manufacturing location, operating since, installations delivered). New `MedicalWebPage` schema overlay added for pharma-authority signal. Title + meta description rewritten to lead with "GMP Cold Room Manufacturer". All 4 JSON-LD blocks parse. — **commit pending**
 - [ ] **GA4 admin UI step** (you, not me; GP§11) — create "AI Assistants" custom channel group in GA4 Admin > Channel groups matching chatgpt.com/perplexity.ai/claude.ai/copilot.microsoft.com/gemini.google.com hosts; add Vercel Singapore IP filter to drop bot traffic that is currently 28%-engagement-poisoning Direct sessions. Verification window: 7 days post-filter, re-pull `sessionDefaultChannelGroup × sessionSource` and confirm Direct engagement rate jumps above 50%. See memory `project_ga4_admin_followups.md`.
-- [ ] **`GP§6 #20` — `cold store manufacturers in pakistan` content add** (43 imp, pos 11, striking distance) — add a "Cold store manufacturer in Pakistan — what to ask any supplier" H2 + factual abstract paragraph to `services/cold-stores.html`, mirroring the manufacturer section added to pharma page. Same pattern, different keyword. Use the existing 1959/277,460 sqft/2,100 installations trust facts.
+- [x] **`GP§6 #20` — `cold store manufacturers in pakistan` content add** (done 2026-12-19, `#choosing` section) (43 imp, pos 11, striking distance) — add a "Cold store manufacturer in Pakistan — what to ask any supplier" H2 + factual abstract paragraph to `services/cold-stores.html`, mirroring the manufacturer section added to pharma page. Same pattern, different keyword. Use the existing 1959/277,460 sqft/2,100 installations trust facts.
 - [ ] **`GP§6 PIR speed`** — promote AP#3 (Google Fonts async on `services/pir-sandwich-panels.html`). It's the #2 organic landing page (39 sessions, only 5 conversions) — page speed likely the blocker. 5 min sed across `<head>` blocks.
 
 ### Day 4 — Homepage visual hierarchy (GP§13.2)
