@@ -461,9 +461,9 @@ roughly PKR 280 = USD 1 — re-check the rate before committing real budget.
 > **Hard cap (owner, 2026-12-19): USD 1,500 a month for the whole account.**
 > Google can charge up to 30.4 × the daily budget in a calendar month, so
 > **daily budgets must add up to $49 or less.** The doors campaign is capped
-> separately at $200 a month. Live split from 2027-01-01: Cold store $24 ·
-> PIR $19 · Doors $3 = $46/day (≤ ~$1,398 a month). December runs at
-> $17 + $15 to land near $1,430 after November's $2,579. Details:
+> separately at $200 a month. December runs at
+> $17 + $15 + Doors $3 + Brand $1 (worst case about $1,481 after November's $2,579).
+> From 2027-01-01: Cold $24 · PIR $19 · Doors $3 · Brand $1 = $47/day. Details:
 > `ADS-DOORS-2026-12.md`. The tiers below are the original plan and are
 > superseded by this cap.
 
@@ -661,6 +661,16 @@ the repo is public).
   exact and phrase match on KoldKraft, Cold Craft, MA Engineering, Koldware,
   Kooltech, Coldmax and Sultani, with a comparison ad that never names them.
   These searches already converted at $4–8 each through broad match.
+- **Brand** (`GADS_SEARCH_Brand_PK`, id 24648273969, live 2026-12-19): $1/day,
+  95% absolute-top impression share with a $0.50 cap, exact/phrase "izhar foster"
+  only. It is the one deliberate exception to the own-ranking rule: it defends
+  our #1 organic result against competitors bidding on our name and puts the
+  WhatsApp asset and sitelinks on brand searches. Review after 30 days: if
+  organic brand clicks fall by as much as paid brand clicks rise, pause it.
+- **PIR structure** (2026-12-19): 6 themed ad groups (Roof & General ·
+  Panel Prices → `/tools/panel-price` · Cold Room Panels · Wall & PIR Panels ·
+  PUF Panels · Manufacturer). The non-price groups carry price/rate/cost
+  negatives so price searches reach the calculator group.
 - **Own-ranking rule:** add an exact negative only where we rank top 3 on
   mobile AND the ad adds no conversions. Keep paying where the ad still adds
   cheap conversions. Re-check every quarter.
