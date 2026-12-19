@@ -8,6 +8,20 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-19 — GP§6: cold room panels ranking fix
+
+GSC, 16 months: "cold storage panels" 23 imp pos 4.0, "cold room panels" 8 imp pos 4.4, "cold store panels" 7 imp pos 6.3, "cold room panels manufacturer" 5 imp pos 1.2. All of these ranked on the **homepage**. The "price" variants ranked on the PIR page: "cold storage panels price" 8 imp pos 3.8, "cold room panel price" 3 imp pos 3.3. No page targeted the term, so Google split it between two URLs. Keyword Planner (PK) puts every variant at the 10/month floor. That is a long tail, not a head term, so this extends the PIR page rather than adding a thin new page.
+
+- [x] **`services/pir-sandwich-panels.html` gets a `#cold-room-panels` section**, placed after the cold-store routing block:
+  - Definition, naming cold storage and cold store panels as synonyms.
+  - Thickness-by-temperature table: chiller 60–80, cold chiller 80–100, pharma 100, freezer 100–125, blast 150+ mm. These bands are the cold room design guide's own.
+  - What makes a cold room panel different: cam-lock joints, freezer floor and frost heave, ceilings hung from steel past ~4 m, facings, 50 ft lengths.
+  - A price line using the page's own 80/100 mm bands, linking to `#price` (new id) and `#price-by-city`.
+  - Elsewhere on the page: a "Cold room panels" line in Panel types; FAQ 08 "How thick should cold room panels be?" (visible + FAQPage schema); meta description now says "wall, roof & cold room panels"; Service `dateModified` 2026-12-19. Title and H1 unchanged.
+- [x] **Contextual links to `#cold-room-panels` (7):** walk-in-cold-rooms ("PIR cold room panels"), cold-stores (existing text "cold store panels"), cold-storage-near-me, metro-ravi case study, cold room design guide (`#walls`), cost guide (panel table note, to `#cold-room-panel-thickness`), 3D cold room builder.
+- [ ] **Re-check GSC ~2027-01-16:** do the cold room/storage panel queries move from `/` to the PIR page, and does the PIR page hold pos ≤4?
+- [ ] **Owner decision still open:** the PIR page's panel table (50 mm PKR 6,500–8,500/m², 100 mm 10,500–12,500) differs from the cost guide's panel table (50 mm 4,500–7,500, 100 mm 6,500–10,500), and the PIR meta quotes the cost-guide range (4,500–15,500). The new cold room price line uses the PIR page's figures.
+
 ## 2026-12-19 — GP§6: blast freezer ranking fix
 
 Diagnosis (GSC): `/services/blast-freezers` is climbing on its own. Mobile `blast freezer price in pakistan` went #7.1 (Sep) → #2.1 (Dec), and `blast freezer` #6.7 (Oct) → #3.8 (Dec). But the head term `blast freezer` (142 imp/90d, **0 clicks**) is split between the service page and the blog guide (#5.7). The blog guide had no body link to the service page, and only 7 pages linked it in body copy (73 anchors were the footer's "Blast Freezers"). Biggest informational gap: `how cold is a blast freezer` (100 imp, blog #27).
