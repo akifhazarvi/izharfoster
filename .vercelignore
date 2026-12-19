@@ -64,3 +64,7 @@ scripts/check-component-states.cjs
 COMPONENT-AUDIT-*.md
 LEAD-FLOW-REVIEW-*.md
 scripts/check-lead-flows.cjs
+
+# Internal ads reviews (spend, account ids)
+ADS-DOORS-*.md
+ADS-REVIEW-*.md

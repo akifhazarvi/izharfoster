@@ -1,0 +1,123 @@
+{
+  "$status": "INDICATIVE. Door prices are anchored to door_pkr in data-pricing.json (insulated cold-store door supplier quotations 2024-25, Pakistan delivered, supply + install). The model below reproduces all six anchors within ±5% (checked by _kr_scrape/verify-door-price.mjs). Option adders marked 'estimate' are awaiting owner confirmation (DAILY-TASKS 2026-12-19). ±20% band on every output.",
+  "$last_updated": "2026-12-19",
+  "band_pct": 20,
+
+  "thickness_factor": {
+    "$comment": "Leaf cost scales with the FireSafe PIR panel price per thickness (data-pricing.json panel_pkr_per_m2, 100 mm = 1.00).",
+    "80": 0.89,
+    "100": 1.0,
+    "125": 1.14,
+    "150": 1.28,
+    "200": 1.61
+  },
+
+  "thickness_rules": {
+    "$comment": "Matches the thickness FAQ on services/insulated-doors: 80 mm chillers, 100 mm freezers (−18 to −25 °C), 125–150 mm blast freezers and CA stores. First rule whose max_c is at or above the setpoint wins.",
+    "rules": [
+      { "max_c": -32, "mm": 150 },
+      { "max_c": -27, "mm": 125 },
+      { "max_c": -0.01, "mm": 100 },
+      { "max_c": 99, "mm": 80 }
+    ],
+    "lambda_w_mk": 0.022
+  },
+
+  "types": {
+    "hinged": {
+      "label": "Hinged insulated door",
+      "base_pkr": 110000,
+      "pkr_per_m2": 48000,
+      "max_w_mm": 1200,
+      "cycle_s": 15,
+      "$comment": "Anchor: hinged_1x2_80mm = 195,000. Self-closing rising hinges."
+    },
+    "sliding": {
+      "label": "Sliding insulated door",
+      "base_pkr": 204000,
+      "pkr_per_m2": 48000,
+      "max_w_mm": 4000,
+      "cycle_s": 25,
+      "cycle_s_motorised": 15,
+      "$comment": "Least-squares fit to sliding_2x2_100mm 380,000 / sliding_3x3_125mm 720,000 / sliding_4x4_150mm 1,180,000. cycle_s per ASHRAE Refrigeration Ch. 24 (15–25 s per passage for conventional doors)."
+    },
+    "high_speed": {
+      "label": "High-speed roll-up door",
+      "base_pkr": 900000,
+      "pkr_per_m2": 61000,
+      "max_w_mm": 5000,
+      "cycle_s": 8,
+      "$comment": "Anchor: high_speed_3x3_pir_pir = 1,450,000. Hörmann high-speed range. Opens and closes in 2–4 s each way; 8 s per passage including transit."
+    }
+  },
+
+  "options": {
+    "motorised_operator_pkr": 350000,
+    "heated_frame_pkr_per_m": 12000,
+    "heavy_duty_uplift": 0.10,
+    "hermetic_seal_uplift": 0.15,
+    "stainless_leaf_uplift": 0.18,
+    "vision_panel_pkr": 45000,
+    "high_speed_freezer_uplift": 0.25,
+    "strip_curtain_pkr_per_m2": 9000,
+    "strip_curtain_min_pkr": 25000,
+    "air_curtain_base_pkr": 120000,
+    "air_curtain_pkr_per_m": 90000,
+    "$comment": "Motorised operator, heated frame and heavy-duty uplift together reproduce blast_freezer_2x2_150mm_heated (980,000) within 5%. Every other option is an estimate awaiting owner confirmation."
+  },
+
+  "protection_effectiveness": {
+    "$comment": "Fraction of open-door infiltration stopped. Same constants as the load calculator (CLAUDE.md: strip curtain F_Protection 0.10, air curtain 0.50). Literature: strip curtains 86–96% without forklifts, 82–92% with one forklift a minute; air curtains 49–83% (Foster et al., Int. J. Refrigeration 2002).",
+    "none": 0,
+    "strip": 0.90,
+    "air": 0.50
+  },
+
+  "rooms": {
+    "chiller": { "label": "Chiller / fresh produce (+2 to +8 °C)", "setpoint_c": 4, "rh": 0.90 },
+    "pharma": { "label": "Pharma cold room (+2 to +8 °C, GMP)", "setpoint_c": 5, "rh": 0.60, "seal": "hermetic" },
+    "ca": { "label": "CA fruit store (0 to +2 °C, gas-tight)", "setpoint_c": 1, "rh": 0.95, "seal": "gas-tight", "thickness_mm": 125 },
+    "dock": { "label": "Chilled loading dock / anteroom (+8 to +12 °C)", "setpoint_c": 10, "rh": 0.80 },
+    "frozen": { "label": "Frozen store (−18 to −25 °C)", "setpoint_c": -22, "rh": 0.90 },
+    "blast": { "label": "Blast freezer / deep freeze (−30 to −40 °C)", "setpoint_c": -35, "rh": 0.90 }
+  },
+
+  "traffic": {
+    "$comment": "Clear openings from published standard ranges (hinged 800×1800 to 1200×2000; sliding 1000×2000 to 2500×3000; high-speed 2×2 to 5×5 m). Wheeled loads get 300 mm clearance each side of the widest load: a 1,000 mm pallet on a hand pallet truck needs about 1,600 mm clear. standing_open_min is the default time a manual door is left open each day; motorised and high-speed doors close themselves.",
+    "people": { "label": "People / hand-carried crates", "w_mm": 900, "h_mm": 2000, "passes": 30, "standing_open_min": 5, "forklift": false },
+    "trolley": { "label": "Trolleys / roll cages", "w_mm": 1200, "h_mm": 2100, "passes": 40, "standing_open_min": 10, "forklift": false },
+    "pallet_truck": { "label": "Hand pallet truck (1,000 × 1,200 pallet)", "w_mm": 1600, "h_mm": 2200, "passes": 60, "standing_open_min": 20, "forklift": false },
+    "forklift": { "label": "Forklift / stacker", "w_mm": 2000, "h_mm": 2500, "passes": 120, "standing_open_min": 60, "forklift": true },
+    "high_stack": { "label": "Reach truck / high-stacked pallets", "w_mm": 2000, "h_mm": 3000, "passes": 150, "standing_open_min": 90, "forklift": true },
+    "dock": { "label": "Truck loading dock", "w_mm": 3000, "h_mm": 3000, "passes": 200, "standing_open_min": 120, "forklift": true }
+  },
+
+  "cities": {
+    "$comment": "Annual mean dry-bulb (°C) and relative humidity, rounded from Pakistan Meteorological Department climate normals. Used for yearly energy, not for plant sizing (that uses the 0.4% design condition in data-cities.json). Tariff comes from data-pricing.json city_tariff_pkr_per_kwh.",
+    "Lahore": { "t": 24.5, "rh": 0.55 },
+    "Karachi": { "t": 26.5, "rh": 0.68 },
+    "Islamabad": { "t": 21.5, "rh": 0.55 },
+    "Rawalpindi": { "t": 21.5, "rh": 0.55 },
+    "Faisalabad": { "t": 24.5, "rh": 0.52 },
+    "Multan": { "t": 26.0, "rh": 0.48 },
+    "Gujranwala": { "t": 24.0, "rh": 0.58 },
+    "Sialkot": { "t": 23.5, "rh": 0.60 },
+    "Peshawar": { "t": 23.0, "rh": 0.52 },
+    "Hyderabad": { "t": 27.5, "rh": 0.55 },
+    "Sukkur": { "t": 27.5, "rh": 0.50 },
+    "Quetta": { "t": 15.5, "rh": 0.40 }
+  },
+
+  "outside": {
+    "yard": { "label": "Outside / open loading bay (city climate)" },
+    "anteroom": { "label": "Chilled anteroom or corridor (+10 °C)", "t": 10, "rh": 0.75 }
+  },
+
+  "energy": {
+    "$comment": "Refrigeration COP matches tools/walkin-builder (2.6 above 0 °C, 1.5 below). Default operating days = 6 days a week.",
+    "cop_above_zero": 2.6,
+    "cop_below_zero": 1.5,
+    "operating_days": 312,
+    "years_for_total_cost": 10
+  }
+}

@@ -125,7 +125,7 @@ Also fires the **standard** events from track.js: `tool_open` (immediate), `cta_
 
 ### 8. Other engineering tools (`/tools/<n>`)
 
-The 9 engineering calculators inherit auto-tracking from track.js:
+The engineering calculators (including Tool 10, door price) inherit auto-tracking from track.js:
 
 | Event | Trigger | Params | Owner |
 |---|---|---|---|
@@ -146,6 +146,17 @@ Pre-existing tool with bespoke events on top of the generic `tool_*` set above:
 |---|---|---|---|
 | `cost_estimated` | First cost band rendered (impression-marker for the result) | tool-specific cost payload | cost-calculator.js |
 | `cost_lead` | User submits the cost-quote handoff | tool-specific lead payload | cost-calculator.js |
+
+### 8.2 Door size & price calculator (Tool 10 — `/tools/door-price`)
+
+Added 2026-12-19 (GROWTH-PLAN §14). Bespoke events on top of the generic `tool_*` set. **Neither is a GA4 key event or a Google Ads conversion.** The WhatsApp / quote / email taps on this page already fire `whatsapp_click` / `lead_intent` / `tool_quote_whatsapp` through track.js, and those are the counted conversions. Marking `door_lead` as a key event too would count each door lead twice.
+
+| Event | Trigger | Params | Owner |
+|---|---|---|---|
+| `door_estimated` | Result re-rendered after any input change (debounced 700 ms, so one event per settled estimate) | `tool, room, setpoint_c, traffic, width_mm, height_mm, passes_day, city, qty, door_option (A–E), door_type, recommended, price_pkr_mid, total_pkr_mid, energy_pkr_year, value` | door-price.js |
+| `door_lead` | Tap on the quote, WhatsApp or email CTA | `channel` (`quote_form` / `whatsapp` / `email`) + the `door_estimated` payload | door-price.js |
+
+The params carry no personal data: only the door spec and the estimate. `_kr_scrape/verify-door-price.mjs` checks this.
 
 ### 9. Contact form (`/contact`)
 

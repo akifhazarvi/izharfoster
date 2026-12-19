@@ -85,6 +85,7 @@ All tools at https://izharfoster.com/tools. Methodology: ASHRAE Refrigeration Ha
 - [Refrigerant Charge Estimator](https://izharfoster.com/tools/refrigerant-charge) — 12 refrigerants, NIST REFPROP saturated-liquid densities, 12 line sizes ¼"–3⅛" Cu Type-L.
 - [Air-Cooled Condenser Designer](https://izharfoster.com/tools/condenser-sizing) — ASHRAE Refrigeration Ch. 35 THR factor. Pakistan ambient derate. Auto-warns at SCT ≥ 55°C.
 - [Cold Storage Capacity Planner](https://izharfoster.com/tools/capacity-planner) — Tonnage-to-room-size for 24 Pakistan crops. ASHRAE Ch. 21–22 + USDA Handbook 66.
+- [Cold Room Door Size & Price Calculator](https://izharfoster.com/tools/door-price) — Recommends the clear opening for people, trolley, pallet-truck, forklift and dock traffic; prices hinged, sliding and high-speed doors in PKR (±20% band) with FireSafe PIR thickness by room temperature; compares five door and strip/air-curtain options by yearly door-loss energy (ASHRAE Refrigeration Handbook Ch. 24, Gosney–Olama) and 10-year cost for 12 Pakistan cities.
 - [CA Atmosphere Designer](https://izharfoster.com/tools/ca-atmosphere) — O₂/CO₂/N₂ recipe + chamber sizing + PSA N₂ generator sizing for 12 crops. USDA Handbook 66, ASHRAE Ch. 25.
 
 ## Industries served

@@ -70,6 +70,7 @@ MANIFEST=(
   "tools/a2l-room-area.html|/tools/a2l-room-area"
   "tools/ca-atmosphere.html|/tools/ca-atmosphere"
   "tools/panel-price.html|/tools/panel-price"
+  "tools/door-price.html|/tools/door-price"
   "tools/roi-payback.html|/tools/roi-payback"
   "tools/walkin-builder.html|/tools/walkin-builder"
   "tools/concept-wizard.html|/tools/concept-wizard"

@@ -1,12 +1,29 @@
 # Izhar Foster — Daily Task List
 
-**Last updated:** 2026-12-15
+**Last updated:** 2026-12-19
 **Score baseline:** 78/100 (ACTION-PLAN.md, 2026-05-02)
 **Canonical roadmap:** [GROWTH-PLAN.md](GROWTH-PLAN.md) | Resolved conflicts: [DECISIONS.md](DECISIONS.md)
 
 Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWTH-PLAN section it implements.
 
 ---
+
+## 2026-12-19 — GP§14: door size & price calculator; Ads cut to the USD 1,500 cap; doors campaign built paused
+
+Review + changes: `ADS-DOORS-2026-12.md`. Ads plan: ADS-PLAN §B8 (cap) and §B13 (doors).
+
+- [x] Ads, live: Cold store $30 → $17/day with a $5 target CPA; PIR $20 → $15/day. 85 new negatives (318 total); shared negative list attached to both campaigns (it was attached to none). Undo values are in the report.
+- [x] Ads: "Cold Room Doors" sitelink added to the Cold store campaign (free door exposure on paid traffic).
+- [x] Ads: `GADS_SEARCH_Doors_PK` built **PAUSED**: $3/day ($200/month cap), Maximize Clicks with a $0.80 max CPC, 3 ad groups, 41 exact/phrase keywords, 60 negatives, ads in review.
+- [x] `tools/door-price.html` + `js/tools/door-price.js` + `js/tools/data-door-prices.json`: door size from traffic, five door/curtain options with PKR price ±20%, door-loss energy (ASHRAE Ch. 24) and 10-year cost. Tool card on `/tools`, links from both door blog posts, `llms.txt`.
+- [x] `services/insulated-doors.html`: sizes & prices table, thickness and curtain tables, calculator + WhatsApp buttons in the hero (both on the first phone screen), forklift-clearance FAQ, FAQ schema rebuilt.
+- [x] Events `door_estimated` / `door_lead` documented in EVENTS.md §8.2. Not key events.
+- [x] `node _kr_scrape/verify-door-price.mjs`: 66/66 passing. `verify-ads-tracking.mjs` passes.
+- [x] **Owner (gate before deploy):** door option prices confirmed 2026-12-19: (heated frame Rs 12k/m, motor Rs 350k, vision panel Rs 45k, stainless +18%, gas-tight +15%, strip Rs 9k/m², air curtain Rs 120k + Rs 90k/m). These are estimates on top of the base door prices already in the cost calculator.
+- [ ] After deploy: Door Price ad group final URL → `/tools/door-price`; doors sitelink descriptions → "Sizes and PKR prices"; add a "Door Price Calculator" sitelink to the Cold store campaign; enable the doors campaign.
+- [ ] **2027-01-01:** budgets Cold $24 · PIR $19 · Doors $3 ($46/day). An automated rule can do it; rules are created in the Ads UI only.
+- [ ] **2027-01-02:** check the cold store campaign under the $5 target CPA. If conversions fell more than 30%, loosen it to $7.
+- [ ] Paid form leak: 142 `form_start` → 5 `form_submit` in 30 days. Shorten the form or lead with WhatsApp on paid landings.
 
 ## 2026-12-15 — Redesign and lead-flow changes live
 

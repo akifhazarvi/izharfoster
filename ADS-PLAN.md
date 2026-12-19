@@ -458,6 +458,15 @@ overwhelmingly mobile in Pakistan.
 numbers; the USD column is what you actually type into Google Ads. Conversion at
 roughly PKR 280 = USD 1 — re-check the rate before committing real budget.
 
+> **Hard cap (owner, 2026-12-19): USD 1,500 a month for the whole account.**
+> Google can charge up to 30.4 × the daily budget in a calendar month, so
+> **daily budgets must add up to $49 or less.** The doors campaign is capped
+> separately at $200 a month. Live split from 2027-01-01: Cold store $24 ·
+> PIR $19 · Doors $3 = $46/day (≤ ~$1,398 a month). December runs at
+> $17 + $15 to land near $1,430 after November's $2,579. Details:
+> `ADS-DOORS-2026-12.md`. The tiers below are the original plan and are
+> superseded by this cap.
+
 ### Budget tiers
 
 | Tier | Monthly PKR | **Monthly USD** | **Daily USD** | Use when |
@@ -619,6 +628,35 @@ If CTR is fine but CVR is below 1%, the problem is the landing page, not the ads
 | Judge the account before 3 weeks / 100 clicks per ad group | You will be reading noise |
 | Bid on the deprioritised pillars | Plant Factories / Smart Cabins / PEB are off-strategy per GROWTH-PLAN §3 — organic-only |
 | Raise budgets more than 20% at once | Resets the learning phase |
+
+---
+
+## §B13 — Doors campaign (`GADS_SEARCH_Doors_PK`, added 2026-12-19)
+
+**Status: built and PAUSED** (campaign id 24648247389). Full review and
+rationale: `ADS-DOORS-2026-12.md`.
+
+- **Demand is tiny.** Keyword Planner, Pakistan: about 10–20 searches a month
+  per door term. Six months of broad match matched about 30 door impressions.
+  Forecast: 100–300 impressions, $5–20 a month. Door sales mainly ride along
+  with cold-store buyers, so the free "Cold Room Doors" sitelink on the cold
+  store campaign and the `/tools/door-price` calculator do most of the work.
+- **Budget $3/day, hard cap $200 a month.** Maximize Clicks, max CPC $0.80,
+  Google Search only, presence-only Pakistan, 08:00–22:00 PKT.
+- **3 ad groups, exact + phrase only:** Cold Room Doors · High-Speed &
+  Industrial Doors · Door Price. The first two have price/cost/rate as
+  ad-group negatives, so price searches go to the Door Price ad group.
+- **60 campaign negatives** for household fridges, house and shop doors,
+  hardware, consumer brands, repair, marketplaces and CAD files, plus the
+  shared list.
+- **Not targeted:** dock and sectional doors (90 and 30 searches a month).
+  Add them only if Izhar supplies those doors.
+- **Before enabling:** the owner confirms the door option prices
+  (`js/tools/data-door-prices.json` → `options`). Then deploy, point the Door
+  Price ad group at `/tools/door-price`, enable, and review after 14 days.
+- **Graduation:** raise the budget toward $6.50/day only if the campaign hits
+  its budget on most days. Move to Maximize Conversions after about 15
+  conversions.
 
 ---
 
