@@ -1,12 +1,35 @@
 # Izhar Foster — Daily Task List
 
-**Last updated:** 2026-12-19
+**Last updated:** 2026-12-20
 **Score baseline:** 78/100 (ACTION-PLAN.md, 2026-05-02)
 **Canonical roadmap:** [GROWTH-PLAN.md](GROWTH-PLAN.md) | Resolved conflicts: [DECISIONS.md](DECISIONS.md)
 
 Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWTH-PLAN section it implements.
 
 ---
+
+## 2026-12-20 — GP§14: Google Ads recommendations reviewed; ad copy, negatives
+
+Owner, 2026-12-20: "review numbers and google ads is asking for too many recommendations … do what is recommended and bring us leads at low cost." Optimisation score 73.9% → 91.9%. December spend is about $1,074 of the $1,500 cap with 12 days left, so no budget can go up this month.
+
+30 days: Cold store $1,299 / 112 conversions ($11.60 each), impression share 54% (31% lost to budget). PIR $1,197 / 210 ($5.70 each), impression share 33% (35% lost to budget, 31% to rank).
+
+- [x] **9 ads rewritten** (Cold Room Doors, High-Speed & Industrial Doors, Door Price, CA & Specialist Doors, Business & Investment, Wall & PIR Panels, PIR Manufacturer, Cold Room Panels, Brand). Generic headlines ("Made in Lahore Since 1959", "Strip & Air Curtains Too") now say the searched term ("Walk-In Freezer Doors", "Gas Tight Doors", "Cold Room Sandwich Panels", "Fire Rated Sandwich Panels"). That is the "improve your ads" recommendation, done by hand rather than with Google's auto-generated text. All 9 approved; ad strength still recalculating. "Fireproof" left out on purpose: PIR is fire-rated, not fireproof. The Competitors ad stays as it is, because trademark rules keep competitor names out of ad text. Old text is backed up in the Ads workbench.
+- [x] **9 negatives** added to the shared list (all 4 campaigns): ltr, litre, liter, peb, "rock wool", eximpo, [cold storage karachi], [cold storage contact number], [cold chain].
+- [x] **Recommendations dismissed, with reasons:**
+  - Search partners on PIR, Doors, Brand: kept to Cold store only. See the partner check below.
+  - Display expansion ×2 and Performance Max: PMax was killed on 2026-08-17 for buying junk leads.
+  - Broad keyword "cold room builders": its search terms were unrelated company names.
+  - Extra ad for Roof & General: it already has an Excellent and a Good ad.
+  - Cold store budget increase: the December cap is binding.
+- [ ] **Lead form assets** (2 recommendations, still open): a form inside the ad. Worth it only if the leads land in the leads Sheet automatically (webhook). Otherwise they sit in Google Ads unread. Owner decision.
+- [x] **Search partners check, Cold store, 30 days** (owner asked "search partner might be bad idea?"):
+  - Partners: $99 (7.6% of the campaign), 220 clicks, 33 conversions = $3.00 each. 27 were WhatsApp taps, 5 phone taps, 1 form. 97% mobile.
+  - Google Search: $1,201, 79 conversions = $15.20 each. 27 of those are in-ad WhatsApp chats, which partner sites can't show. Counting site taps only, Google Search costs $23 per tap against $3 on partners.
+  - GA4: partner visitors stay 88 s against 186 s, and 66% are engaged against 76%. That is shorter visits, not bots. Bot traffic shows near-zero time and engagement.
+  - Partner share of daily spend was 10–12% on Dec 18–19, under the new $5 target CPA. It is not climbing.
+  - **Verdict: keep partners on for Cold store only.** A partner tap needs to be only about 1/8 as likely as a Google Search tap to become a real chat to pay its way. The worst case is about $100 a month.
+- [ ] **2027-01-02 partner tripwire:** turn Search partners off on Cold store if their share of spend is above 20% for the week, or if sales see empty or one-word WhatsApp chats from new numbers. The lasting fix is the conversion-quality item below (values plus offline import), so bidding learns from real leads, not taps.
 
 ## 2026-12-19 — GP§6: cold room panels ranking fix
 
@@ -123,7 +146,7 @@ Review + changes: `ADS-DOORS-2026-12.md`. Ads plan: ADS-PLAN §B8 (cap) and §B1
 - [x] **Cold store restructured** (same day, owner-approved): 6 ad groups. Cost & General keeps "cold storage cost" ($661 / 156 conv in 90 days) and the proven ad. New groups: Cold Room Prices (→ `/services/walk-in-cold-rooms`), Refrigeration Machines (→ `/services/refrigeration-systems`), Business & Investment, Manufacturers (→ `/services/cold-stores`), plus Competitors. No routing negatives on Cost & General: its machine/maker/room search terms convert at $1.30–2.90, cheaper than the dedicated keywords. 14 keywords moved and paused, 20 added. Undo: re-enable the 14 paused keywords in Cost & General and pause the 4 new groups.
 - [x] ~~**Biggest remaining lever, Quality Score:** both campaigns are one ad group each, all broad match. $396 of 30-day spend sits on QS 3 keywords ("cold storage machine price", "cold storage business in pakistan", "sandwich panel roof price") with below-average ad relevance. Split into themed ad groups (PIR: roof / wall & cold room / price; Cold store: cost & price / business & investment / machines → refrigeration page / manufacturers), each with matching headlines and landing pages. Do one campaign at a time, PIR first.~~ PIR done; see above.
 - [ ] **Conversion quality:** bidding optimises toward taps (WhatsApp 197 + phone 38) and in-ad WhatsApp messages (97); real forms/quotes are 8 a month. Next steps: give each conversion a value (quote/form > message > tap), then offline import of qualified leads (GTM-SETUP §A12). Calls from the ads' call button (CONTACT, Google-hosted) are not biddable today.
-- [ ] Brand defense: no brand campaign. "izhar engineering" has 1,000 searches a month and "izhar foster" 140. $1/day exact-match fits under the $49/day cap.
+- [x] Brand defense: done, `GADS_SEARCH_Brand_PK` (see above).
 - [ ] 2027-01-02: first doors search-term review; check the Competitors ad group's cost per conversion (keep it if under $8).
 - [ ] **2027-01-01:** budgets Cold $24 · PIR $19 · Doors $3 · Brand $1 ($47/day, at most about $1,429 a month). A session-only scheduled job will try at Dec 31 22:13 MST (= Jan 1 00:13 ET). If Claude isn't running then, do it by hand or with a Google Ads automated rule.
 - [ ] **2027-01-02:** check the cold store campaign under the $5 target CPA. If conversions fell more than 30%, loosen it to $7.
