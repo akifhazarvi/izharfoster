@@ -22,7 +22,21 @@ Owner, 2026-12-20: "review numbers and google ads is asking for too many recomme
   - Broad keyword "cold room builders": its search terms were unrelated company names.
   - Extra ad for Roof & General: it already has an Excellent and a Good ad.
   - Cold store budget increase: the December cap is binding.
-- [ ] **Lead form assets** (2 recommendations, still open): a form inside the ad. Worth it only if the leads land in the leads Sheet automatically (webhook). Otherwise they sit in Google Ads unread. Owner decision.
+- [ ] **Lead form assets** (2 recommendations, still open): a form inside the ad. Worth it only if the leads land in the leads Sheet automatically (webhook). Otherwise they sit in Google Ads unread.
+  - [x] Webhook built and live: `api/ads-lead-form.js` (`9cd37ea`, key rotated `7653135`). It checks Google's key against a SHA-256 hash in the file, because the repo is public. It maps name, phone, city and "What do you need?" into the same signed Apps Script → Sheet path as the contact form (`clean()` is reused from `api/leads.js`). Source is `google / cpc`, the tool is `ads_lead_form`, and the gclid is kept for offline import. Local tests: 228 passing, the site form path included.
+  - [x] Google accepts the form on this account (dry run passed): name, phone, city, "What do you need?" (Cold store / PIR sandwich panels / Refrigeration system / Insulated doors / Something else), "more qualified" intent, for Cold store + PIR.
+  - [ ] **Not created yet, waiting for the owner.** Once it's on: send one test lead, confirm the TEST row lands in the Sheet, then decide whether "Lead form submit" counts for bidding.
+
+**Second pass, same day** (owner: "get me most leads on cheapest ad cost"):
+- [x] Budgets moved toward the cheaper leads, total unchanged at $36/day: Cold store $17 → $14, PIR $15 → $18. PIR costs $5.70 per conversion against Cold store's $11.60, and both lose about a third of impressions to budget. Undo: put them back at 17/15.
+- [x] Jan 1 plan changed to match: Cold store $21, PIR $22, Doors $3, Brand $1 = $47/day (was 24/19). The session job was replaced.
+- [x] Paused the broad keyword "cold storage cost in pakistan" (Cost & General): $63 for 1 conversion in 30 days. It matched renters and company names ("cold storage contact number", "potato cold storage near me", "indus cold storage"). "cold storage cost" (broad, $10.60 per conversion) still covers the real queries.
+- [x] 5 phrase negatives on the shared list: "fridge", "milk chiller", "chiller for milk", "blood bank refrigerator", "pharmacy refrigerator". 90 days: $90 for 3 conversions, all appliance buyers. "near me" stays: $69 for 16 conversions.
+- [x] Checked and left alone:
+  - Devices: Cold store desktop costs $17.90 per conversion against $11 on mobile, and Smart Bidding already lowers desktop bids.
+  - Age and gender: bands too small to exclude.
+  - Cities: Karachi costs $12.50 per conversion against $8.80 in Lahore, but location bid adjustments are ignored under Maximize Conversions.
+  - Hours: the 08:00–22:00 PKT schedule works, with no spend outside it in the last 7 days. Old night-time spend ran at roughly twice the daytime cost per conversion.
 - [x] **Search partners check, Cold store, 30 days** (owner asked "search partner might be bad idea?"):
   - Partners: $99 (7.6% of the campaign), 220 clicks, 33 conversions = $3.00 each. 27 were WhatsApp taps, 5 phone taps, 1 form. 97% mobile.
   - Google Search: $1,201, 79 conversions = $15.20 each. 27 of those are in-ad WhatsApp chats, which partner sites can't show. Counting site taps only, Google Search costs $23 per tap against $3 on partners.
