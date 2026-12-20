@@ -718,6 +718,9 @@
   "functions": {
     "api/leads.js": {
       "maxDuration": 30
+    },
+    "api/ads-lead-form.js": {
+      "maxDuration": 30
     }
   }
 }

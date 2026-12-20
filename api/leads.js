@@ -100,3 +100,4 @@ function makeHandler({ env = process.env, fetchImpl = globalThis.fetch, now = Da
 
 module.exports = makeHandler();
 module.exports.makeHandler = makeHandler;
+module.exports.clean = clean; // reused by api/ads-lead-form.js
