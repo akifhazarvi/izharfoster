@@ -8,7 +8,7 @@
 const { createHash, createHmac, timingSafeEqual } = require('node:crypto');
 const { clean } = require('./leads.js');
 
-const KEY_SHA256 = 'cb3ae395269ec18b59146be9b07763884d6cfbc3818b3fd5ede08f003e73c8bd';
+const KEY_SHA256 = 'dc1a518b5ccf2825e3d761b086272a83b0fd4184c67e9ebaeb5e59176d5a1f80';
 const CAMPAIGNS = { '24142109277': 'Ads: Cold store', '24157478563': 'Ads: PIR & PUF Panels',
   '24648247389': 'Ads: Doors', '24648273969': 'Ads: Brand' };
 const FIELD = { FULL_NAME: 'name', PHONE_NUMBER: 'phone', WORK_PHONE: 'phone', EMAIL: 'email',
