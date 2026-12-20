@@ -22,10 +22,13 @@ Owner, 2026-12-20: "review numbers and google ads is asking for too many recomme
   - Broad keyword "cold room builders": its search terms were unrelated company names.
   - Extra ad for Roof & General: it already has an Excellent and a Good ad.
   - Cold store budget increase: the December cap is binding.
-- [ ] **Lead form assets** (2 recommendations, still open): a form inside the ad. Worth it only if the leads land in the leads Sheet automatically (webhook). Otherwise they sit in Google Ads unread.
+- [x] **Lead form assets** (2 recommendations): a form inside the ad. Worth it only if the leads land in the leads Sheet automatically (webhook). Otherwise they sit in Google Ads unread. **Switched on 2026-12-20 (owner: "yes switch it on")**: asset 450091268666 on Cold store + PIR, in Google review. Both recommendations dismissed as done.
   - [x] Webhook built and live: `api/ads-lead-form.js` (`9cd37ea`, key rotated `7653135`). It checks Google's key against a SHA-256 hash in the file, because the repo is public. It maps name, phone, city and "What do you need?" into the same signed Apps Script → Sheet path as the contact form (`clean()` is reused from `api/leads.js`). Source is `google / cpc`, the tool is `ads_lead_form`, and the gclid is kept for offline import. Local tests: 228 passing, the site form path included.
   - [x] Google accepts the form on this account (dry run passed): name, phone, city, "What do you need?" (Cold store / PIR sandwich panels / Refrigeration system / Insulated doors / Something else), "more qualified" intent, for Cold store + PIR.
-  - [ ] **Not created yet, waiting for the owner.** Once it's on: send one test lead, confirm the TEST row lands in the Sheet, then decide whether "Lead form submit" counts for bidding.
+  - [x] Live test: a simulated Google lead was saved to *Website Leads* (Apps Script confirmed). A re-send dedupes; a wrong key gets 403. **Delete the row named "TEST Lead Form"** (notes start "TEST lead sent from Google Ads").
+  - [x] Leads land in the *Website Leads* tab ([GOOGLE-SHEETS-LEADS.md](GOOGLE-SHEETS-LEADS.md)). Filter on Source tool = `ads_lead_form`. Campaign reads "Ads: Cold store" or "Ads: PIR & PUF Panels"; Product is the "What do you need?" answer.
+  - [x] Conversion action: Google records submits under "Old one" (id 7707455219, LEAD_FORM_SUBMIT). The API won't rename it. It is **secondary**: counted in All conversions, not used for bidding.
+  - [ ] **2027-01-02:** review the lead-form rows in the Sheet. If most are real people who answer, make "Old one" primary so bidding learns from them. If they're junk, remove the asset from both campaigns.
 
 **Second pass, same day** (owner: "get me most leads on cheapest ad cost"):
 - [x] Budgets moved toward the cheaper leads, total unchanged at $36/day: Cold store $17 → $14, PIR $15 → $18. PIR costs $5.70 per conversion against Cold store's $11.60, and both lose about a third of impressions to budget. Undo: put them back at 17/15.
