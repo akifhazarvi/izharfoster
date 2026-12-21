@@ -37,6 +37,7 @@ MANIFEST=(
   "cold-storage-karachi.html|/cold-storage-karachi"
   "cold-storage-islamabad.html|/cold-storage-islamabad"
   "cold-storage-near-me.html|/cold-storage-near-me"
+  "sandwich-panels.html|/sandwich-panels"
 
   "services/cold-stores.html|/services/cold-stores"
   "services/pir-sandwich-panels.html|/services/pir-sandwich-panels"

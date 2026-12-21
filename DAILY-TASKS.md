@@ -8,6 +8,41 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-21 — GP§6: "sandwich panel" head term: new guide page; brand SERP review
+
+Live SERP (Serper, google.com.pk, 2026-12-21). **"sandwich panel" is an informational query:** Wikipedia, Designing Buildings, Tata Steel, ScienceDirect, two "how to choose" guides, Sika Pakistan, Balex's knowledge base and an image site. No Pakistani seller ranks, and our price-led PIR page doesn't appear. GSC 90d: 455 impressions, position 7.1, 3 clicks, nearly all on the PIR page. Every commercial variant already ranks:
+
+| Search | Position |
+|---|---|
+| pir sandwich panel | #1 |
+| sandwich panel price in pakistan | #2, behind maengineeringsolution.pk |
+| sandwich panel manufacturers in pakistan | #3, behind KoldKraft and the cosapanel "9 manufacturers" list (we're in that list) |
+| sandwich panels pakistan | #3 |
+| sandwich panel lahore | #5 |
+
+The gap is page type, not the PIR page.
+
+- [x] **New `/sandwich-panels` guide** (`sandwich-panels.html`), written for the informational intent:
+  - Answer-first definition and an original SVG cross-section with numbered parts.
+  - How panels are made, and why the aged λ (BS EN 14509) matters.
+  - Core table: PIR / PU (PUF) / EPS / rock wool, with λ, fire behaviour and best use.
+  - Roof, wall, cold room and partition panels; thickness by temperature; sizes (4×8 = 2.97 m², ×32 sq ft per sheet, up to 50 ft).
+  - Comparison with brick, concrete and plain sheet; pros and cons; a 6-step buying checklist.
+  - A short 2026 price summary (cost-guide figures) linking to the PIR price list and calculator, so the PIR page keeps the price queries.
+  - The local names buyers use (PUF panel, puff sheet, sandwich sheet, thermocol panel).
+  - 8 FAQs; the visible text matches the FAQPage schema.
+  - TechArticle schema with `about` → the Wikipedia sandwich-panel entity.
+- [x] Links to it: the PIR page (`#what-is`), the PUF vs EPS vs PIR blog, the PIR thermal blog, the panel price tool, a card at the top of `/blog`, and llms.txt. Added to the sitemap manifest in `scripts/build-sitemap.sh` (sitemap.xml itself is rebuilt on deploy).
+- [x] Checked at 375 and 1280 px: no overflow, no console errors, WhatsApp line rotation works.
+- [x] Brand: `parentOrganization` on the homepage now carries Izhar Engineering's URL. `sameAs` was already complete (Maps, LinkedIn, Facebook, Instagram, YouTube).
+- [ ] **Owner, brand SERP:**
+  - "izhar foster" ranks #1 but Google shows **no knowledge panel**. Keep the Google Business Profile complete and verified, and consider a Wikidata item that cites the about page.
+  - Google ranks a second Facebook page (`facebook.com/izharfosterrefrigeration`) that isn't in our `sameAs` (`izharfosterofficial`). Merge or retire one.
+  - izharengineering.com ranks #3 for "izhar sandwich panel" with its own PU/PIR panel page. Ask the group web team to link it to `izharfoster.com/services/pir-sandwich-panels` instead of competing.
+- [ ] Site consistency: the PIR page and the PUF vs EPS vs PIR blog disagree on EPS λ (0.034 vs 0.036), PU λ (0.024 vs 0.023) and lifespan (50+ vs 20–25+ years). The new guide uses ranges that fit both; pick one set and align.
+- [ ] `_kr_scrape/verify-wa-split.mjs`: the last block waits for `a.lc-opt-wa` on the wizard. That live-chat panel no longer exists in `main.v2.js`, so the check times out. Every other check passes. Update or remove the block.
+- [ ] **Re-check ~2027-01-21:** does `/sandwich-panels` rank for "sandwich panel" / "what is sandwich panel" / "types of sandwich panel", and does the PIR page hold #2 for "sandwich panel price in pakistan" (no cannibalisation)?
+
 ## 2026-12-20 — GP§14: Google Ads recommendations reviewed; ad copy, negatives
 
 Owner, 2026-12-20: "review numbers and google ads is asking for too many recommendations … do what is recommended and bring us leads at low cost." Optimisation score 73.9% → 91.9%. December spend is about $1,074 of the $1,500 cap with 12 days left, so no budget can go up this month.
