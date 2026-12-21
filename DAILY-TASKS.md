@@ -1,6 +1,6 @@
 # Izhar Foster — Daily Task List
 
-**Last updated:** 2026-12-20
+**Last updated:** 2026-12-21
 **Score baseline:** 78/100 (ACTION-PLAN.md, 2026-05-02)
 **Canonical roadmap:** [GROWTH-PLAN.md](GROWTH-PLAN.md) | Resolved conflicts: [DECISIONS.md](DECISIONS.md)
 
@@ -34,6 +34,7 @@ The gap is page type, not the PIR page.
   - TechArticle schema with `about` → the Wikipedia sandwich-panel entity.
 - [x] Links to it: the PIR page (`#what-is`), the PUF vs EPS vs PIR blog, the PIR thermal blog, the panel price tool, a card at the top of `/blog`, and llms.txt. Added to the sitemap manifest in `scripts/build-sitemap.sh` (sitemap.xml itself is rebuilt on deploy).
 - [x] Checked at 375 and 1280 px: no overflow, no console errors, WhatsApp line rotation works.
+- [x] Live (`e466340`), in the deployed sitemap; sitemap resubmitted in Search Console. URL inspection: "unknown to Google" (just published). **Owner: click "Request indexing" on `/sandwich-panels` in Search Console**; the API can't do that step.
 - [x] Brand: `parentOrganization` on the homepage now carries Izhar Engineering's URL. `sameAs` was already complete (Maps, LinkedIn, Facebook, Instagram, YouTube).
 - [ ] **Owner, brand SERP:**
   - "izhar foster" ranks #1 but Google shows **no knowledge panel**. Keep the Google Business Profile complete and verified, and consider a Wikidata item that cites the about page.
