@@ -462,8 +462,9 @@ roughly PKR 280 = USD 1 — re-check the rate before committing real budget.
 > Google can charge up to 30.4 × the daily budget in a calendar month, so
 > **daily budgets must add up to $49 or less.** The doors campaign is capped
 > separately at $200 a month. December runs at
-> $17 + $15 + Doors $3 + Brand $1 (worst case about $1,481 after November's $2,579).
-> From 2027-01-01: Cold $24 · PIR $19 · Doors $3 · Brand $1 = $47/day. Details:
+> Cold $14 + PIR $18 + Doors $3 from 20–22 Dec (Brand paused 2026-12-22); the month ends at about $1,460 at most.
+> From 2027-01-01: Cold $18 · PIR $25 · Doors $3 · Brand paused = $46/day (max ~$1,398). This is set by
+> hand or by a Google Ads automated rule; the API can't schedule it. Details:
 > `ADS-DOORS-2026-12.md`. The tiers below are the original plan and are
 > superseded by this cap.
 

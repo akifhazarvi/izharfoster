@@ -1,10 +1,37 @@
 # Izhar Foster — Daily Task List
 
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-22
 **Score baseline:** 78/100 (ACTION-PLAN.md, 2026-05-02)
 **Canonical roadmap:** [GROWTH-PLAN.md](GROWTH-PLAN.md) | Resolved conflicts: [DECISIONS.md](DECISIONS.md)
 
 Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWTH-PLAN section it implements.
+
+---
+
+## 2026-12-22 — GP§11: GSC + GA4 + Ads review, launch to 21 Dec
+
+Full analysis: [PERFORMANCE-REPORT-2026-12.md](PERFORMANCE-REPORT-2026-12.md).
+
+Organic is ~2× pre-launch: 12.9 clicks/day against ~6 on the old site, with a 22/day peak in Jun–Aug. CTR has halved (4.7% → 2.2%) and mobile position went 5.4 → 10.3. Ads cost per conversion: $2.18 (Sep), $3.65 (Oct), $6.48 (Nov), $6.21 (Dec). November's +72% spend bought −3% conversions. The 15–20 Dec work is too new to judge. Rankings jumped in the week of 14–20 Dec (`/services/cold-stores` 24.9 → 8.6), but untouched pages rose too.
+
+- [ ] **Owner:** Cold store spent **$0 from 10 to 14 Dec**, right after a 9 Dec campaign edit from the Google Ads mobile app (owner's own login; there is no second manager). Another app edit followed on 17 Dec. Log manual app edits here so they can be read against the data. Claude's edits show as API changes (19–20 Dec).
+- [ ] **Ads (needs owner OK):** Roof & General: add the exact headline "Insulated Roof Panels" (and "Roof Panel Price in Pakistan"). The keyword "insulated roof panels" is 47% of PIR spend ($507/30d, 109 conv), QS 5, below-average ad relevance, and no ad uses its exact words.
+- [ ] **Contact form:** 27 submits and 13 `form_submit_invalid` in 90 days, so 1 attempt in 3 fails validation. Find the field (likely phone format) and loosen it.
+- [ ] **GA4 UI:** make `lead_received` a key event; add a data filter for datacenter traffic (Boardman, Council Bluffs, Chicago, ~0 s, the source of the 15–18 Dec "Other" spike).
+- [ ] **Measurement:** 75% of Ads conversions are taps, all valued at 1, and 2 of December's 179 were forms. Ask sales for a weekly count of new WhatsApp chats per line. Then plan the WhatsApp reference-code → gclid → offline import build (GTM-SETUP §A12).
+- [ ] **Pharma:** "pharmaceutical cold room" at #2.2 with 0 clicks (38 impressions/28d); the page's average position went 5.7 → 13.8. Brief first: live SERP, then title/snippet.
+- [ ] Prefab: 2,322 impressions/28d (17% of the site), and its organic visitors convert at 0.55 key events per session. Check that the prefab page links to the PIR roof and wall panels section. Build nothing new.
+- [x] **Ads, applied 2026-12-22 (owner: "yes make all three changes")**, each validated first and read back:
+  - (a) Paused the keyword "cold storage company in pakistan" in Cold store › Manufacturers (`adGroupCriteria/201675932303~958766736200`). It costs $6.37 per conversion over 90 days but $17.90 over 30; its search terms are people looking for a named cold storage to rent from (Taj, Ittefaq, Awami, Liberty Multan), not buyers. Undo: enable it.
+  - (b) Paused `GADS_SEARCH_Brand_PK` (24648273969): 1 impression in 3 days, and brand searches cost $0 in the 30 days before it. "izhar foster" stays negative in the other campaigns. Undo: enable it.
+  - (c) "Insulated Roof Panels" headline: added to Roof & General ad 822607903118 (14 → 15 headlines); in ad 821378818783 it replaces "BS EN 14509 Aged Lambda", the least shown (197 impressions in 90 days). Both still approved. Backup: `/mnt/files/izh/backup_roof_general_ads_2026-12-22.json` in the Composio workbench. Undo: swap the text back.
+  - December now runs at Cold $14 + PIR $18 + Doors $3 = $35/day; the month ends at about $1,460 at most.
+- [ ] **28 Dec:** Quality Score / ad relevance of "insulated roof panels" (was 5 / below average); Cold store conversions under the $5 target CPA (loosen to $8 if it is under 1 a day).
+- [ ] **1 Jan budgets: Cold $18, PIR $25, Doors $3, Brand paused (= $46/day, max ~$1,398)**, owner-approved 2026-12-22. Scheduled as a session-only job (e03bac14, 31 Dec 22:13 MST = 1 Jan 00:13 ET) in the 2026-12-22 session; it runs only if that session is still open. Fallback: two Google Ads automated rules (Tools → Bulk actions → Rules → Change budgets → "Set budget to", Once, 1 Jan 2027 12:00 AM), or set by hand.
+- Last 4 days (owner asked, 2026-12-22). Before = 15–18 Dec; after = 20–22 Dec (changes applied 19–20 Dec; 22 Dec partial). Account cost per conversion $8.30 → $6.05. Cold store $14.63 → $11.74. PIR $3.98 → $4.41. Conversions per day 9.3 → 4.8, because spend per day went $77 → $31 for the $1,500 cap. GA4 paid lead taps per paid session 16.1% → 15.7%. Forms: 1 in 8 days (18 Dec).
+- [ ] Paid quote-button clicks per 100 visits halved after the 15 Dec redesign (7.9 → 4.1). Check the quote button's position on the PIR and cold-stores pages on mobile.
+- [x] Negative list checked: 35 of the 48 wasteful search terms (≥$3, no conversion, 30d) are blocked by the 19–20 Dec negatives. What's left is competitor names (intended) and on-topic terms.
+- [x] Corrected: the "142 `form_start` → 5 submits" paid form leak below counted calculator inputs. Contact page alone: 298 starts → 27 submits in 90 days.
 
 ---
 
@@ -203,7 +230,7 @@ Review + changes: `ADS-DOORS-2026-12.md`. Ads plan: ADS-PLAN §B8 (cap) and §B1
 - [ ] 2027-01-02: first doors search-term review; check the Competitors ad group's cost per conversion (keep it if under $8).
 - [ ] **2027-01-01:** budgets Cold $24 · PIR $19 · Doors $3 · Brand $1 ($47/day, at most about $1,429 a month). A session-only scheduled job will try at Dec 31 22:13 MST (= Jan 1 00:13 ET). If Claude isn't running then, do it by hand or with a Google Ads automated rule.
 - [ ] **2027-01-02:** check the cold store campaign under the $5 target CPA. If conversions fell more than 30%, loosen it to $7.
-- [ ] Paid form leak: 142 `form_start` → 5 `form_submit` in 30 days. Shorten the form or lead with WhatsApp on paid landings.
+- [ ] Paid form leak: 142 `form_start` → 5 `form_submit` in 30 days. Shorten the form or lead with WhatsApp on paid landings. *(2026-12-22: `form_start` also fires on calculator inputs, so this overstates the leak. The real gap is validation: see the 2026-12-22 entry.)*
 
 ## 2026-12-15 — Redesign and lead-flow changes live
 
