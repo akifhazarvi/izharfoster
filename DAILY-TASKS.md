@@ -8,6 +8,17 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-22 — GP§6: Bing Webmaster review: 19 titles cut to ≤70 chars, IndexNow ping script
+
+**Source:** the owner's two Bing Webmaster exports dated 22 Dec (`FailingUrls`, `KeywordReport`, in Downloads, not in the repo).
+
+- [x] **The 10 failing URLs are Bing's "title too long" rule (>70 chars).** The export doesn't name the rule, so it was found from the data: 9 of the 10 had titles of 71–83 chars. The 10th, `/services/cold-stores`, was 77 until 15 Dec (now 51), so Bing scanned it earlier. Description length, H1, alt text, canonical and lang don't separate failing from passing pages. Pages at exactly 70 aren't flagged.
+- [x] **Every sitemap page over 70 rewritten (19, not just the 10 Bing has scanned so far).** Now 56–68 chars, brand suffix kept, Google's click-earning query kept at the front (GSC page×query, 22 Sep–20 Dec): *blast freezer price in pakistan* (7 clk), *sandwich panel price in pakistan* (now an exact phrase in the title), *cold storage business in pakistan*, *cold storage near me*, *pharmaceutical cold storage*. `og:title` unchanged. Max title on the site is now 70.
+  - Overlap noted, not fixed: `/services/refrigeration-systems` ranks 5.5 for *ammonia glycol refrigeration system* (69 imp, 0 clk) while the dedicated ammonia-glycol page has 0 impressions. The dedicated page's title now leads with "Ammonia & Glycol Refrigeration Systems"; the refrigeration page keeps "Ammonia, Glycol" so nothing is lost while Google re-sorts. Re-check 12 Jan.
+- [x] **`scripts/indexnow-ping.sh`.** The IndexNow key has been live since May, but nothing pinged it. Run after a deploy: `bash scripts/indexnow-ping.sh` (last commit) or `… <range>`; `--dry-run` prints only. Sends only URLs in `sitemap.xml`.
+- [ ] **After this push deploys: ping IndexNow for the 19 URLs**, then re-export the Bing "title too long" report around 5 Jan. Expect 0 URLs.
+- **Bing keyword report (what it says):** 490 queries, **779 impressions, 54 clicks (6.9% CTR)**; 99% of impressions are at positions 1–10. Bing's limit is search volume, not rank. Clicks come mostly from the engineering tools (A2L room size, refrigerant charge, 3D cold room, heat load) and the brand. Top impressions with 0 clicks: *insulated industrial doors* (21, pos 4.9), *refrigerant charge* (11, pos 7.5), *cold room price pakistan per square foot* (8, pos 2.5). Counts too small to act on one query. The keyword export has no page column; page-level data needs the Bing Webmaster connection.
+
 ## 2026-12-22 — GP§11: GSC + GA4 + Ads review, launch to 21 Dec
 
 Full analysis: [PERFORMANCE-REPORT-2026-12.md](PERFORMANCE-REPORT-2026-12.md).
@@ -45,7 +56,7 @@ Organic is ~2× pre-launch: 12.9 clicks/day against ~6 on the old site, with a 2
   - We're #1 for "pir sandwich panel", "pir panel" and "pharmaceutical cold room" with no ads above us. Clicks are near 0 on small volumes (43–110 impressions in 90 days). Left alone: changing the PIR title would risk the price terms it wins.
   - Search split between two of our pages: EPS prices (blog vs PIR page), 4×8 sheet prices (PIR page vs panel-price tool), "cold storage business in pakistan" (cost guide vs how-to-start). The primary page leads in each.
   - `/services/cold-stores` re-crawled 20 Dec (Google has the 15–19 Dec version). `/services/pir-sandwich-panels` last crawled 16 Dec, so the 19 Dec sections aren't seen yet. `/sandwich-panels` is still unknown to Google.
-  - [ ] **Owner, Search Console → URL inspection → Request indexing:** `/sandwich-panels` and `/services/pir-sandwich-panels` (the API can't do this step).
+  - [x] **Owner, Search Console → URL inspection → Request indexing:** `/sandwich-panels` and `/services/pir-sandwich-panels`. Requested 2026-12-22. Re-inspect around 28 Dec: `/sandwich-panels` indexed, and the PIR page's last crawl after 19 Dec.
 - [x] Negative list checked: 35 of the 48 wasteful search terms (≥$3, no conversion, 30d) are blocked by the 19–20 Dec negatives. What's left is competitor names (intended) and on-topic terms.
 - [x] Corrected: the "142 `form_start` → 5 submits" paid form leak below counted calculator inputs. Contact page alone: 298 starts → 27 submits in 90 days.
 
