@@ -8,6 +8,18 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-23 — GP§14: lead quality: block off-business searches
+
+**Source:** owner: of 19 leads on 21–22 Dec only 4–5 were good; the rest wrong or unrelated (Ads logged 18). Inquiry chart 12-23: Dec 1–23 = 16 WhatsApp / 31 Website / 29 Call = 76.
+
+- [x] **Overseas traffic is not from Ads.** Ads user-location report 16–22 Dec: 451/451 clicks from Pakistan; all 3 campaigns target "presence" only. The GA4 non-PK sessions (293 vs 469 PK) are ~all Direct with ~0 engagement (US 120 sessions / 10 engaged) = bots. Fix belongs to the GA4 datacenter filter (owner item).
+- [x] **13 phrase negatives added to the shared list "Izhar Negative keywords"** (69 → 82): roof ideas, aluminium, aluminum, frp, fiber, fibre, color sheet, colour sheet, building materials, construction services, construction company, business ideas, chillers for sale. "fridge" and "used" were already there. "roofing" deliberately NOT blocked: it would kill the PIR "puff sheet roofing" keyword. No conflict with any enabled keyword. Undo: remove those 13 from the shared set.
+- [x] **Broad keywords tightened:** paused broad "puff sheet roofing" (phrase copy already live) and broad "cold storage warehouse cost" (added phrase copy, Cold store › Cost & General). Undo: re-enable the two broad ones.
+- **14-day sizing (9–22 Dec, $254 search-term spend):** home roofing/building $24.93 (7 conv), logistics/renting/"near me" ~$53 (9), prefab $13.27 (5.3), fridges/for sale $9.07 (1), "business ideas" $2.20. Overlapping buckets, ≈$100 total.
+- [x] **Owner rule (23 Dec): only big commercial projects; no private buyers, no single houses.** Added 12 more phrase negatives (82 → 94): house, houses, home, ghar, residential, heat proof, heat proofing, water proof, waterproof, water proofing, waterproofing, cheap. No keyword conflicts. 60-day household searches had cost only $11 (23 clicks, 0 conv), so this is hygiene; it doesn't explain the bad leads.
+- [ ] **Owner to confirm** which searches the 4–5 good leads came from, before blocking the unclear groups: prefab, logistics/renting space, home-roof insulation.
+- [ ] **30 Dec:** search terms 23–29 Dec; ask owner for the good/bad split of that week's leads.
+
 ## 2026-12-22 — GP§6: Bing Webmaster review: 19 titles cut to ≤70 chars, IndexNow ping script
 
 **Source:** the owner's two Bing Webmaster exports dated 22 Dec (`FailingUrls`, `KeywordReport`, in Downloads, not in the repo).
