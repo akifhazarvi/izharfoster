@@ -19,3 +19,7 @@ izhargroup_logo.jpeg
 .env.*.local
 .vercel
 .env*
+
+# Local strategy docs (public repo)
+ADS-DOORS-2026-12.md
+MARKET-PLAN-2027.md
