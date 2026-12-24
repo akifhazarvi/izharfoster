@@ -79,3 +79,11 @@ GA4 → Admin → Key events: mark **`lead_received`** as a key event, next to
 Regression: `node _kr_scrape/verify-ads-tracking.mjs` (47 checks, mocks a
 confirmed save) and `node _kr_scrape/verify-wa-split.mjs` (38 checks, covers
 the WhatsApp fallback).
+
+## WhatsApp & Call Leads tab (added 2026-12-24)
+
+A second tab, **WhatsApp & Call Leads**, is filled in by hand by sales for every WhatsApp, phone, email and walk-in inquiry. Those never reach the Website Leads tab. No script writes to it, so it can be edited freely. The Website Leads headers must still never change; the Apps Script checks them.
+
+Columns: Date · Channel · Name · Company · Phone / WhatsApp · City · Business type · Product · Commercial? · Status · How they found us · Ref code (IF-…) · Quote value (PKR) · Notes. Dropdowns on Channel, Business type, Product, Commercial?, Status, How they found us.
+
+Rows with **Commercial? = Yes** (and, on Website Leads, **Qualified? = Yes**) are uploaded weekly to Google Ads as `IF – Qualified Lead (Offline)`. That only works for leads that came from a Google ad: website/lead-form rows carry the full click ID; WhatsApp rows only carry the short `IF-…` ref.
