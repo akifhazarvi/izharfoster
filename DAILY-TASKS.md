@@ -8,6 +8,13 @@ Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWT
 
 ---
 
+## 2026-12-28 — GP§11: board update page + 22 more negatives
+
+- [x] **Board update published** at `/reports/board-084d2db3.html` (noindex meta + `X-Robots-Tag` + robots `Disallow: /reports/`; not in sitemap). Covers inquiries vs spend, Google search vs ads, cities, countries, lead quality, done/next. Bots (non-PK low-engagement, Aug PMax) and 7 spam form rows excluded.
+- [x] **22 more shared negatives (94 → 116):** phrase: food processing / production / industry, industrial food, rock wool, rockwool, ppgi, sika, bituflex, polyurethane foam, styrofoam, graphite foam, loco bond, sme connect, refrigerator, business opportunities, business equipment; exact: business, businesses, business in pakistan, builders, contractors, warehouses. Source: 90-day search terms. These had cost about $300, triggered by broad "insulated roof panels", "puf insulated sheet", "cold room manufacturer", "cold storage machine price". Competitor names (MA Engineering etc.) deliberately NOT blocked: the Competitors ad group targets them.
+- [ ] **Website form spam:** 7 of 50 Website Leads rows are bot gibberish (random-letter city/capacity). Add a server-side check in `api/leads.js`.
+- [ ] **WhatsApp & Call Leads tab still empty (28 Dec).** Follow up with the owner.
+
 ## 2026-12-23 — GP§14: lead quality: block off-business searches
 
 **Source:** owner: of 19 leads on 21–22 Dec only 4–5 were good; the rest wrong or unrelated (Ads logged 18). Inquiry chart 12-23: Dec 1–23 = 16 WhatsApp / 31 Website / 29 Call = 76.
