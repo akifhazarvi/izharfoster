@@ -1,12 +1,24 @@
 # Izhar Foster — Daily Task List
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-30
 **Score baseline:** 78/100 (ACTION-PLAN.md, 2026-05-02)
 **Canonical roadmap:** [GROWTH-PLAN.md](GROWTH-PLAN.md) | Resolved conflicts: [DECISIONS.md](DECISIONS.md)
 
 Work top-to-bottom. Mark done with `[x]`. Each PR title must reference the GROWTH-PLAN section it implements.
 
 ---
+
+## 2026-12-30 — GP§14 / GP§6: Ads review; roof panel section on the PIR page
+
+**Results, 20–29 Dec against 1–19 Dec:** cost per conversion $6.21 → $3.62, cost per click $0.94 → $0.50, conversions per day 8.9 → 9.9, spend per day $55 → $36. 18 of Cold store's 44 conversions came from food-machinery searches on partner sites; without them the account is at $4.31 and Cold store at $5.82.
+
+- [x] **Paused the broad keyword "how to start cold storage business"** (Cold store › Business & Investment). 20–30 Dec: $47.67, of which $0.82 was on searches mentioning cold or storage. The phrase version stays on. Undo: enable `adGroupCriteria/201675931903~618891868744`.
+- [x] **10 phrase negatives on the shared list (116 → 126):** food product, food products, food machinery, kitchen, restaurant equipment, sme, best business, business strategy, start a business, business karne. No conflict with enabled keywords. Undo: remove those 10.
+- [x] **`services/pir-sandwich-panels#roof-panels`:** roof panel section with prices (same 50/75/100 mm rates as the main table), a worked example, and calculator + WhatsApp buttons; jump link in the hero; link from `/sandwich-panels`. Why: "insulated roof panels" is 38% of PIR spend at Quality Score 4 with a below-average landing page. Check: `node _kr_scrape/verify-roof-section.mjs`.
+- [ ] **Owner to confirm** the ribbed roof profile sells at the same per-m² rates as the main price table.
+- [ ] **1 Jan budgets:** Cold $18, PIR $25, Doors $3 (= $46/day, max ~$1,398). Not before 1 Jan: December is at $1,437 of $1,500.
+- [ ] **13 Jan:** Quality Score of "insulated roof panels" (was 4); cost per conversion without the junk searches; Yes/No marks on the 15 ad-form leads (24–30 Dec). Add budget where the Yes leads come from.
+- [ ] `verify-wa-split.mjs` stops at the live-chat check (`a.lc-opt-wa` not found). It fails the same way without this change; the test or the live-chat panel needs updating.
 
 ## 2026-12-28 — GP§11: board update page + 22 more negatives
 
